@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Si Raja · Simak, Rangkum, Jawab · SD N Bugangin</title>
+<link rel="icon" href="../logo.png">
+<style>
+  :root{--biru:#12314f;--hijau:#0f766e;--stabilo:#fde047;--latar:#fffdf7;--garis:#e5e1d3;--abu:#5b6472}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--latar);color:#1f2937;display:flex;flex-direction:column}
+  button{font:inherit;cursor:pointer}
+  header{display:flex;align-items:center;gap:14px;padding:12px 22px;background:var(--biru);color:#fff}
+  header img{width:42px;height:42px;border-radius:8px;background:#fff}
+  header h1{font-size:22px;margin:0;line-height:1.2}
+  header small{display:block;font-weight:400;opacity:.85;font-size:14px}
+  header .kanan{margin-left:auto;font-size:18px;font-weight:700;letter-spacing:.02em}
+  main{flex:1;overflow:auto;padding:22px 4vw 10px}
+  /* layar pilih */
+  .judul-pilih{font-size:clamp(22px,2.4vw,32px);margin:6px 0 14px;color:var(--biru)}
+  .kelas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}
+  .kelas button{padding:18px 6px;border-radius:16px;border:3px solid var(--garis);background:#fff;font-size:clamp(20px,2.2vw,30px);font-weight:800;color:var(--biru)}
+  .kelas button small{display:block;font-size:.55em;font-weight:600;color:var(--abu)}
+  .kelas button.pilih{border-color:var(--hijau);background:#ecfdf5}
+  .daftar{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .daftar button{text-align:left;padding:16px 18px;border-radius:14px;border:2px solid var(--garis);background:#fff;font-size:20px}
+  .daftar button b{display:block;font-size:22px;color:var(--biru)}
+  .daftar button span{color:var(--abu);font-size:16px}
+  .catatan{color:var(--abu);font-size:16px;margin-top:18px}
+  /* layar tayang */
+  .label{display:inline-block;font-weight:800;font-size:clamp(16px,1.6vw,22px);padding:4px 14px;border-radius:999px;background:#e0f2fe;color:#075985;margin-bottom:12px}
+  .label.bahas{background:#fef9c3;color:#854d0e}
+  .bacaan{background:#fff;border:3px solid var(--garis);border-radius:20px;padding:22px 28px;font-size:clamp(28px,3.4vw,52px);line-height:1.45;margin-bottom:18px}
+  .bacaan.panjang{font-size:clamp(20px,2.05vw,33px);line-height:1.5}
+  .bacaan p{margin:0 0 .5em}.bacaan p:last-child{margin:0}
+  .bacaan.panjang p{text-indent:1.5em}
+  mark{background:var(--stabilo);padding:0 .08em;border-radius:4px;box-shadow:0 0 0 3px var(--stabilo);color:inherit}
+  .soal{background:#ecfdf5;border:3px solid #6ee7b7;border-radius:20px;padding:20px 28px;font-size:clamp(28px,3.2vw,48px);font-weight:700;line-height:1.35}
+  .soal .no{display:block;font-size:.5em;font-weight:800;color:var(--hijau);letter-spacing:.04em;margin-bottom:4px}
+  .soal.besar{font-size:clamp(34px,4.2vw,64px);padding:34px 32px}
+  .jawab{margin-top:16px;background:#fefce8;border:3px dashed #facc15;border-radius:18px;padding:16px 24px;font-size:clamp(24px,2.8vw,42px)}
+  .jawab b{color:#854d0e}
+  .pesan{text-align:center;padding:5vh 2vw}
+  .pesan .ikon{font-size:clamp(56px,7vw,110px)}
+  .pesan h2{font-size:clamp(30px,3.6vw,56px);margin:.2em 0;color:var(--biru)}
+  .pesan p{font-size:clamp(20px,2.2vw,32px);color:#374151;margin:.3em 0}
+  /* bilah tombol */
+  footer{display:flex;gap:10px;align-items:center;padding:12px 22px;border-top:2px solid var(--garis);background:#fff}
+  footer button{border:0;border-radius:14px;padding:14px 22px;font-size:20px;font-weight:700;background:#eef2f7;color:var(--biru)}
+  footer .lanjut{margin-left:auto;background:var(--hijau);color:#fff;font-size:24px;padding:16px 34px}
+  footer .lanjut:disabled,footer .kembali:disabled{opacity:.35;cursor:default}
+  .titik{display:flex;gap:6px;margin:0 8px}.titik i{width:12px;height:12px;border-radius:50%;background:#d1d5db}.titik i.on{background:var(--hijau)}
+  .dua{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}
+  .dua .bacaan{margin:0;font-size:clamp(22px,2.3vw,38px)}
+  .dua .bacaan.panjang{font-size:clamp(17px,1.55vw,27px);padding:18px 22px}
+  .dua .soal{font-size:clamp(22px,2.2vw,36px);padding:16px 22px}
+  .dua .jawab{font-size:clamp(20px,2vw,32px)}
+  @media (max-width:900px){.dua{grid-template-columns:1fr}}
+  .tersembunyi{display:none!important}
+  @media (max-width:700px){.kelas{grid-template-columns:repeat(3,1fr)}footer button{padding:12px 14px;font-size:16px}footer .lanjut{font-size:18px;padding:12px 18px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../logo.png" alt="">
+  <h1>Si Raja <small>Simak · Rangkum · Jawab — SD N Bugangin</small></h1>
+  <div class="kanan" id="info"></div>
+</header>
+<main id="layar"></main>
+<footer id="bilah" class="tersembunyi">
+  <button type="button" id="b-pilih" title="Kembali ke daftar bacaan">🏠 Pilih bacaan</button>
+  <button type="button" id="b-penuh" title="Layar penuh (tombol F)">⛶ Layar penuh</button>
+  <div class="titik" id="titik"></div>
+  <button type="button" class="kembali" id="b-kembali" title="Tombol panah kiri">◀ Kembali</button>
+  <button type="button" class="lanjut" id="b-lanjut" title="Tombol panah kanan atau spasi">Lanjut ▶</button>
+</footer>
+<script src="bacaan.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var BANK = window.BACAAN_SIRAJA || [];
+  var ROMAWI = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var faseKelas = function (k) { return k <= 2 ? 'A' : k <= 4 ? 'B' : 'C'; };
+  var st = { kelas: Number(localStorage.getItem('siraja-kelas')) || 0, bacaan: null, langkah: [], i: 0 };
+
+  /* Teks bacaan dengan kutipan jawaban ditandai stabilo (kemunculan pertama, persis sama). */
+  function teksBacaan(b, kutip) {
+    var sudah = false;
+    return b.teks.map(function (p) {
+      var h = esc(p);
+      if (kutip && !sudah) {
+        var k = esc(kutip), j = h.indexOf(k);
+        if (j >= 0) { h = h.slice(0, j) + '<mark>' + k + '</mark>' + h.slice(j + k.length); sudah = true; }
+      }
+      return '<p>' + h + '</p>';
+    }).join('');
+  }
+  function kotakBacaan(b, kutip) {
+    return '<div class="bacaan' + (b.fase === 'C' ? ' panjang' : '') + '">' + teksBacaan(b, kutip) + '</div>';
+  }
+
+  /* Urutan layar satu bacaan sesuai fase. */
+  function susunLangkah(b) {
+    var L = [], n = b.soal.length;
+    if (b.fase === 'C') L.push({ jenis: 'baca' });
+    b.soal.forEach(function (s, i) { L.push({ jenis: 'soal', i: i }); });
+    L.push({ jenis: 'jeda' });
+    b.soal.forEach(function (s, i) { L.push({ jenis: 'bahas', i: i, jawab: false }); L.push({ jenis: 'bahas', i: i, jawab: true }); });
+    L.push({ jenis: 'selesai' });
+    return L;
+  }
+
+  function tampilPilih() {
+    st.bacaan = null;
+    $('bilah').classList.add('tersembunyi');
+    $('info').textContent = '';
+    var h = '<div class="judul-pilih">1. Pilih kelas</div><div class="kelas">';
+    for (var k = 1; k <= 6; k++) h += '<button type="button" data-kelas="' + k + '"' + (st.kelas === k ? ' class="pilih"' : '') + '>Kelas ' + ROMAWI[k] + '<small>Fase ' + faseKelas(k) + '</small></button>';
+    h += '</div>';
+    if (st.kelas) {
+      var f = faseKelas(st.kelas), daftar = BANK.filter(function (b) { return b.fase === f; });
+      h += '<div class="judul-pilih">2. Pilih bacaan (Fase ' + f + ')</div><div class="daftar">' + (daftar.length ? daftar.map(function (b) {
+        return '<button type="button" data-bacaan="' + esc(b.id) + '"><b>' + esc(b.judul) + '</b><span>Minggu ' + b.minggu + ' · ' + b.soal.length + ' soal</span></button>';
+      }).join('') : '<p class="catatan">Bacaan untuk fase ini belum tersedia.</p>') + '</div>';
+      h += '<p class="catatan">Kendali: <b>Lanjut ▶</b> / tombol panah kanan / spasi, <b>◀ Kembali</b> / panah kiri, <b>F</b> = layar penuh.</p>';
+    }
+    $('layar').innerHTML = h;
+  }
+
+  function mulai(id) {
+    st.bacaan = BANK.filter(function (b) { return b.id === id; })[0];
+    if (!st.bacaan) return;
+    st.langkah = susunLangkah(st.bacaan); st.i = 0;
+    $('bilah').classList.remove('tersembunyi');
+    gambar();
+  }
+
+  function gambar() {
+    var b = st.bacaan, L = st.langkah[st.i], n = b.soal.length, h = '';
+    var label = 'Kelas ' + ROMAWI[st.kelas] + ' · Fase ' + b.fase;
+    if (L.jenis === 'baca') {
+      $('info').textContent = label + ' · Simak';
+      h = '<span class="label">📖 Simak dan catat</span>' + kotakBacaan(b) +
+        '<div class="jawab">Guru membacakan bacaan. Murid <b>mencatat hal-hal penting</b> di buku. Setelah ini bacaan tidak tampil lagi.</div>';
+    } else if (L.jenis === 'soal') {
+      var s = b.soal[L.i];
+      $('info').textContent = label + ' · Soal ' + (L.i + 1) + '/' + n;
+      h = '<span class="label">✍️ Jawab di buku</span>' + (b.fase === 'C' ? '' : kotakBacaan(b)) +
+        '<div class="soal' + (b.fase === 'C' ? ' besar' : '') + '"><span class="no">SOAL ' + (L.i + 1) + ' DARI ' + n + ' · ' + esc(s.jenis.toUpperCase()) + '</span>' + esc(s.tanya) + '</div>';
+    } else if (L.jenis === 'jeda') {
+      $('info').textContent = label;
+      h = '<div class="pesan"><div class="ikon">🔍</div><h2>Saatnya pembahasan</h2><p>Kita cari jawabannya bersama di dalam bacaan.</p><p>Jawaban yang benar selalu ada di bacaan.</p></div>';
+    } else if (L.jenis === 'bahas') {
+      var t = b.soal[L.i];
+      $('info').textContent = label + ' · Pembahasan ' + (L.i + 1) + '/' + n;
+      h = '<span class="label bahas">🔍 Pembahasan soal ' + (L.i + 1) + '</span><div class="dua">' + kotakBacaan(b, L.jawab ? t.kutip : '') +
+        '<div><div class="soal"><span class="no">SOAL ' + (L.i + 1) + ' · ' + esc(t.jenis.toUpperCase()) + '</span>' + esc(t.tanya) + '</div>' +
+        (L.jawab ? '<div class="jawab">Jawaban: <b>' + esc(t.jawab) + '</b><br><small>Lihat bagian yang <mark>distabilo</mark> di bacaan.</small></div>' : '<div class="jawab">Cari dulu di bacaan, lalu tekan <b>Tampilkan jawaban ▶</b>.</div>') + '</div></div>';
+    } else {
+      $('info').textContent = label;
+      h = '<div class="pesan"><div class="ikon">👑</div><h2>Hebat, Si Raja!</h2><p>Kalian sudah menyimak, merangkum, dan menjawab.</p><p>Hitung jawaban yang benar di buku masing-masing.</p></div>';
+    }
+    $('layar').innerHTML = h;
+    $('layar').scrollTop = 0;
+    $('b-kembali').disabled = st.i === 0;
+    $('b-lanjut').textContent = L.jenis === 'selesai' ? 'Pilih bacaan lain' : (L.jenis === 'bahas' && !L.jawab ? 'Tampilkan jawaban ▶' : 'Lanjut ▶');
+    var tahap = st.langkah.map(function (x) { return x.jenis === 'bahas' ? 'b' + x.i : x.jenis + (x.i !== undefined ? x.i : ''); });
+    var unik = tahap.filter(function (x, j) { return tahap.indexOf(x) === j; });
+    $('titik').innerHTML = unik.map(function (x) { return '<i' + (x === tahap[st.i] ? ' class="on"' : '') + '></i>'; }).join('');
+  }
+
+  function lanjut() { if (!st.bacaan) return; if (st.i >= st.langkah.length - 1) return tampilPilih(); st.i++; gambar(); }
+  function kembali() { if (st.bacaan && st.i > 0) { st.i--; gambar(); } }
+  function penuh() {
+    if (document.fullscreenElement) document.exitFullscreen && document.exitFullscreen();
+    else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  }
+
+  $('layar').addEventListener('click', function (e) {
+    var k = e.target.closest('[data-kelas]'), b = e.target.closest('[data-bacaan]');
+    if (k) { st.kelas = Number(k.getAttribute('data-kelas')); localStorage.setItem('siraja-kelas', String(st.kelas)); tampilPilih(); }
+    if (b) mulai(b.getAttribute('data-bacaan'));
+  });
+  $('b-lanjut').onclick = lanjut; $('b-kembali').onclick = kembali; $('b-pilih').onclick = tampilPilih; $('b-penuh').onclick = penuh;
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0 && st.bacaan) { e.preventDefault(); lanjut(); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0 && st.bacaan) { e.preventDefault(); kembali(); }
+    else if (e.key === 'f' || e.key === 'F') penuh();
+  });
+  window.SIRAJA = { st: st, mulai: mulai, lanjut: lanjut, kembali: kembali, susunLangkah: susunLangkah };
+  tampilPilih();
+})();
+</script>
+</body>
+</html>
