@@ -18,7 +18,7 @@
   header .kanan{margin-left:auto;font-size:18px;font-weight:700;letter-spacing:.02em}
   main{flex:1;overflow:auto;padding:22px 4vw 10px}
   /* layar pilih */
-  .judul-pilih{font-size:clamp(22px,2.4vw,32px);margin:6px 0 14px;color:var(--biru)}
+  .judul-pilih{font-size:clamp(22px,2.4vw,32px);margin:2px 0 10px;color:var(--biru)}
   .kelas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:22px}
   .kelas button{padding:18px 6px;border-radius:16px;border:3px solid var(--garis);background:#fff;font-size:clamp(20px,2.2vw,30px);font-weight:800;color:var(--biru)}
   .kelas button small{display:block;font-size:.55em;font-weight:600;color:var(--abu)}
@@ -28,6 +28,9 @@
   .daftar button b{display:block;font-size:22px;color:var(--biru)}
   .daftar button span{color:var(--abu);font-size:16px}
   .catatan{color:var(--abu);font-size:16px;margin-top:18px}
+  .minggu{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:center;margin-bottom:10px}.minggu>span{font-weight:800;color:var(--hijau);font-size:18px}
+  .minggu .daftar{grid-template-columns:repeat(3,1fr)}.minggu .daftar button{padding:10px 14px}.minggu .daftar button b{font-size:19px}
+  @media (max-width:900px){.minggu{grid-template-columns:1fr}.minggu .daftar{grid-template-columns:1fr}}
   /* layar tayang */
   .label{display:inline-block;font-weight:800;font-size:clamp(16px,1.6vw,22px);padding:4px 14px;border-radius:999px;background:#e0f2fe;color:#075985;margin-bottom:12px}
   .label.bahas{background:#fef9c3;color:#854d0e}
@@ -58,6 +61,10 @@
   .dua .jawab{font-size:clamp(20px,2vw,32px)}
   @media (max-width:900px){.dua{grid-template-columns:1fr}}
   .tersembunyi{display:none!important}
+  /* Selalu satu layar tanpa gulir (3 Des 2026): isi diperkecil otomatis bila tidak muat */
+  main.tayang{overflow:hidden}
+  @media (max-height:760px){header{padding:6px 18px}header img{width:34px;height:34px}header h1{font-size:19px}header small{font-size:12px}header .kanan{font-size:16px}
+    footer{padding:7px 18px}footer button{padding:10px 16px;font-size:17px}footer .lanjut{font-size:20px;padding:11px 26px}main{padding-top:12px}}
   @media (max-width:700px){.kelas{grid-template-columns:repeat(3,1fr)}footer button{padding:12px 14px;font-size:16px}footer .lanjut{font-size:18px;padding:12px 18px}}
 </style>
 </head>
@@ -75,7 +82,7 @@
   <button type="button" class="kembali" id="b-kembali" title="Tombol panah kiri">◀ Kembali</button>
   <button type="button" class="lanjut" id="b-lanjut" title="Tombol panah kanan atau spasi">Lanjut ▶</button>
 </footer>
-<script src="bacaan.js?v=1"></script>
+<script src="bacaan.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -122,12 +129,19 @@
     h += '</div>';
     if (st.kelas) {
       var f = faseKelas(st.kelas), daftar = BANK.filter(function (b) { return b.fase === f; });
-      h += '<div class="judul-pilih">2. Pilih bacaan (Fase ' + f + ')</div><div class="daftar">' + (daftar.length ? daftar.map(function (b) {
-        return '<button type="button" data-bacaan="' + esc(b.id) + '"><b>' + esc(b.judul) + '</b><span>Minggu ' + b.minggu + ' · ' + b.soal.length + ' soal</span></button>';
-      }).join('') : '<p class="catatan">Bacaan untuk fase ini belum tersedia.</p>') + '</div>';
+      h += '<div class="judul-pilih">2. Pilih bacaan (Fase ' + f + ')</div>';
+      if (!daftar.length) h += '<p class="catatan">Bacaan untuk fase ini belum tersedia.</p>';
+      var minggu = daftar.map(function (b) { return b.minggu; }).filter(function (m, j, a) { return a.indexOf(m) === j; });
+      minggu.forEach(function (m) {
+        h += '<div class="minggu"><span>Minggu ' + m + '</span><div class="daftar">' + daftar.filter(function (b) { return b.minggu === m; }).map(function (b) {
+          return '<button type="button" data-bacaan="' + esc(b.id) + '"><b>' + esc(b.judul) + '</b><span>' + b.soal.length + ' soal</span></button>';
+        }).join('') + '</div></div>';
+      });
       h += '<p class="catatan">Kendali: <b>Lanjut ▶</b> / tombol panah kanan / spasi, <b>◀ Kembali</b> / panah kiri, <b>F</b> = layar penuh.</p>';
     }
-    $('layar').innerHTML = h;
+    $('layar').innerHTML = '<div id="isi">' + h + '</div>';
+    $('layar').classList.add('tayang');
+    pas();
   }
 
   function mulai(id) {
@@ -163,8 +177,10 @@
       $('info').textContent = label;
       h = '<div class="pesan"><div class="ikon">👑</div><h2>Hebat, Si Raja!</h2><p>Kalian sudah menyimak, merangkum, dan menjawab.</p><p>Hitung jawaban yang benar di buku masing-masing.</p></div>';
     }
-    $('layar').innerHTML = h;
+    $('layar').innerHTML = '<div id="isi">' + h + '</div>';
     $('layar').scrollTop = 0;
+    $('layar').classList.add('tayang');
+    pas();
     $('b-kembali').disabled = st.i === 0;
     $('b-lanjut').textContent = L.jenis === 'selesai' ? 'Pilih bacaan lain' : (L.jenis === 'bahas' && !L.jawab ? 'Tampilkan jawaban ▶' : 'Lanjut ▶');
     var tahap = st.langkah.map(function (x) { return x.jenis === 'bahas' ? 'b' + x.i : x.jenis + (x.i !== undefined ? x.i : ''); });
@@ -172,6 +188,17 @@
     $('titik').innerHTML = unik.map(function (x) { return '<i' + (x === tahap[st.i] ? ' class="on"' : '') + '></i>'; }).join('');
   }
 
+  /* Perkecil isi sedikit demi sedikit sampai muat satu layar (tanpa gulir); paling kecil ±50%. */
+  function pas() {
+    var m = $('layar'), isi = $('isi');
+    if (!isi) return;
+    var z = 1; isi.style.zoom = 1; m.classList.add('tayang');
+    while (m.scrollHeight > m.clientHeight + 1 && z > 0.52) { z -= 0.04; isi.style.zoom = z; }
+    /* Layar sangat kecil (mis. HP): tulisan jangan terlalu kecil; kembali ukuran biasa dan boleh digulir. */
+    if (m.scrollHeight > m.clientHeight + 1) { isi.style.zoom = 1; m.classList.remove('tayang'); }
+  }
+  window.addEventListener('resize', pas);
+  document.addEventListener('fullscreenchange', function () { setTimeout(pas, 120); });
   function lanjut() { if (!st.bacaan) return; if (st.i >= st.langkah.length - 1) return tampilPilih(); st.i++; gambar(); }
   function kembali() { if (st.bacaan && st.i > 0) { st.i--; gambar(); } }
   function penuh() {
