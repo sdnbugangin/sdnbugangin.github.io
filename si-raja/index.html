@@ -59,8 +59,33 @@
   .dua .bacaan.panjang{font-size:clamp(17px,1.55vw,27px);padding:18px 22px}
   .dua .soal{font-size:clamp(22px,2.2vw,36px);padding:16px 22px}
   .dua .jawab{font-size:clamp(20px,2vw,32px)}
-  @media (max-width:900px){.dua{grid-template-columns:1fr}}
+  @media (max-width:900px) and (orientation:portrait){.dua{grid-template-columns:1fr}}
   .tersembunyi{display:none!important}
+  /* Nomor soal besar (4 Des 2026): anak jelas menulis nomor di buku */
+  .nomor{display:flex;align-items:center;gap:.35em;margin-bottom:.25em}
+  .nomor b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--hijau);color:#fff;display:grid;place-items:center;font-size:1.25em;font-weight:900;line-height:1}
+  .nomor span{font-size:clamp(12px,.42em,30px);font-weight:800;color:var(--hijau);letter-spacing:.04em;line-height:1.25}
+  .jawab small{display:block;margin-top:.3em;font-size:clamp(14px,.8em,34px);color:#5b4a00}
+  .hitung{display:none;font-weight:800;color:var(--biru);font-size:16px;white-space:nowrap}
+  .putar{display:none}
+  footer button{white-space:nowrap}
+  /* HP tegak: tombol tetap muat satu baris, isi boleh digulir, tombol Lanjut selalu terlihat di bawah */
+  @media (max-width:700px){header{padding:8px 12px;gap:10px}header small{display:none}header h1{font-size:18px}header .kanan{font-size:13px;text-align:right}
+    footer{gap:6px;padding:8px 10px}footer .tx{display:none}footer button{padding:12px 13px}.titik{display:none}.hitung{display:block}
+    footer .lanjut{padding:13px 16px;font-size:19px}main{padding:12px 12px 8px}
+    .bacaan{padding:14px 16px;border-radius:14px}.soal{padding:14px 16px;border-radius:14px}.jawab{padding:12px 16px}
+    .putar{display:block;margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#eef6ff;color:var(--biru);font-size:15px}
+    .berdua{display:flex;flex-direction:column}.berdua .soal{order:-1;margin-bottom:12px}.dua>div:last-child{order:-1}}
+  /* HP miring: bacaan dan soal berdampingan, ukuran huruf mengikuti tinggi layar */
+  @media (orientation:landscape) and (max-height:560px){header{padding:4px 14px}header img{width:28px;height:28px}header h1{font-size:16px}header small{display:none}header .kanan{font-size:14px}
+    footer{padding:5px 12px;gap:8px}footer .tx{display:none}footer button{padding:8px 14px;font-size:16px}footer .lanjut{font-size:18px;padding:9px 22px}
+    main{padding:8px 16px 4px}.label{font-size:14px;margin-bottom:6px;padding:2px 10px}
+    .berdua,.dua{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;align-items:start}
+    .berdua .bacaan,.dua .bacaan{margin:0;font-size:clamp(15px,5.2vh,30px);padding:10px 14px}
+    .berdua .bacaan.panjang,.dua .bacaan.panjang{font-size:clamp(11px,3.1vh,20px)}
+    .soal,.berdua .soal,.dua .soal{font-size:clamp(16px,6vh,34px);padding:10px 14px}.soal.besar{font-size:clamp(20px,8vh,44px);padding:16px 18px}
+    .jawab,.dua .jawab{font-size:clamp(14px,4.6vh,26px);padding:8px 12px;margin-top:8px}
+    .pesan{padding:2vh 2vw}.pesan .ikon{font-size:12vh}.pesan h2{font-size:9vh}.pesan p{font-size:5vh}}
   /* Selalu satu layar tanpa gulir (3 Des 2026): isi diperkecil otomatis bila tidak muat */
   main.tayang{overflow:hidden}
   @media (max-height:760px){header{padding:6px 18px}header img{width:34px;height:34px}header h1{font-size:19px}header small{font-size:12px}header .kanan{font-size:16px}
@@ -76,10 +101,10 @@
 </header>
 <main id="layar"></main>
 <footer id="bilah" class="tersembunyi">
-  <button type="button" id="b-pilih" title="Kembali ke daftar bacaan">🏠 Pilih bacaan</button>
-  <button type="button" id="b-penuh" title="Layar penuh (tombol F)">⛶ Layar penuh</button>
-  <div class="titik" id="titik"></div>
-  <button type="button" class="kembali" id="b-kembali" title="Tombol panah kiri">◀ Kembali</button>
+  <button type="button" id="b-pilih" title="Kembali ke daftar bacaan">🏠<span class="tx"> Pilih bacaan</span></button>
+  <button type="button" id="b-penuh" title="Layar penuh (tombol F)">⛶<span class="tx"> Layar penuh</span></button>
+  <div class="titik" id="titik"></div><span class="hitung" id="hitung"></span>
+  <button type="button" class="kembali" id="b-kembali" title="Tombol panah kiri">◀<span class="tx"> Kembali</span></button>
   <button type="button" class="lanjut" id="b-lanjut" title="Tombol panah kanan atau spasi">Lanjut ▶</button>
 </footer>
 <script src="bacaan.js?v=3"></script>
@@ -105,6 +130,9 @@
       return '<p>' + h + '</p>';
     }).join('');
   }
+  function nomorSoal(i, n, jenis) {
+    return '<div class="nomor"><b>' + (i + 1) + '</b><span>' + (n ? 'SOAL ' + (i + 1) + ' DARI ' + n : 'SOAL ' + (i + 1)) + '<br>' + esc(jenis.toUpperCase()) + '</span></div>';
+  }
   function kotakBacaan(b, kutip) {
     return '<div class="bacaan' + (b.fase === 'C' ? ' panjang' : '') + '">' + teksBacaan(b, kutip) + '</div>';
   }
@@ -124,7 +152,7 @@
     st.bacaan = null;
     $('bilah').classList.add('tersembunyi');
     $('info').textContent = '';
-    var h = '<div class="judul-pilih">1. Pilih kelas</div><div class="kelas">';
+    var h = '<div class="putar">📱 Memakai HP? <b>Putar HP mendatar</b> agar bacaan dan soal tampil berdampingan dan lebih besar.</div><div class="judul-pilih">1. Pilih kelas</div><div class="kelas">';
     for (var k = 1; k <= 6; k++) h += '<button type="button" data-kelas="' + k + '"' + (st.kelas === k ? ' class="pilih"' : '') + '>Kelas ' + ROMAWI[k] + '<small>Fase ' + faseKelas(k) + '</small></button>';
     h += '</div>';
     if (st.kelas) {
@@ -162,8 +190,8 @@
     } else if (L.jenis === 'soal') {
       var s = b.soal[L.i];
       $('info').textContent = label + ' · Soal ' + (L.i + 1) + '/' + n;
-      h = '<span class="label">✍️ Jawab di buku</span>' + (b.fase === 'C' ? '' : kotakBacaan(b)) +
-        '<div class="soal' + (b.fase === 'C' ? ' besar' : '') + '"><span class="no">SOAL ' + (L.i + 1) + ' DARI ' + n + ' · ' + esc(s.jenis.toUpperCase()) + '</span>' + esc(s.tanya) + '</div>';
+      var kotakSoal = '<div class="soal' + (b.fase === 'C' ? ' besar' : '') + '">' + nomorSoal(L.i, n, s.jenis) + esc(s.tanya) + '</div>';
+      h = '<span class="label">✍️ Jawab di buku, tulis nomornya dulu</span>' + (b.fase === 'C' ? kotakSoal : '<div class="berdua">' + kotakBacaan(b) + kotakSoal + '</div>');
     } else if (L.jenis === 'jeda') {
       $('info').textContent = label;
       h = '<div class="pesan"><div class="ikon">🔍</div><h2>Saatnya pembahasan</h2><p>Kita cari jawabannya bersama di dalam bacaan.</p><p>Jawaban yang benar selalu ada di bacaan.</p></div>';
@@ -171,8 +199,8 @@
       var t = b.soal[L.i];
       $('info').textContent = label + ' · Pembahasan ' + (L.i + 1) + '/' + n;
       h = '<span class="label bahas">🔍 Pembahasan soal ' + (L.i + 1) + '</span><div class="dua">' + kotakBacaan(b, L.jawab ? t.kutip : '') +
-        '<div><div class="soal"><span class="no">SOAL ' + (L.i + 1) + ' · ' + esc(t.jenis.toUpperCase()) + '</span>' + esc(t.tanya) + '</div>' +
-        (L.jawab ? '<div class="jawab">Jawaban: <b>' + esc(t.jawab) + '</b><br><small>Lihat bagian yang <mark>distabilo</mark> di bacaan.</small></div>' : '<div class="jawab">Cari dulu di bacaan, lalu tekan <b>Tampilkan jawaban ▶</b>.</div>') + '</div></div>';
+        '<div><div class="soal">' + nomorSoal(L.i, 0, t.jenis) + esc(t.tanya) + '</div>' +
+        (L.jawab ? '<div class="jawab">Jawaban: <b>' + esc(t.jawab) + '</b><small>👉 Jawabannya ada di bacaan, pada tulisan yang <mark>berwarna kuning</mark>.</small></div>' : '<div class="jawab">Cari dulu di bacaan, lalu tekan <b>Lihat jawaban ▶</b>.</div>') + '</div></div>';
     } else {
       $('info').textContent = label;
       h = '<div class="pesan"><div class="ikon">👑</div><h2>Hebat, Si Raja!</h2><p>Kalian sudah menyimak, merangkum, dan menjawab.</p><p>Hitung jawaban yang benar di buku masing-masing.</p></div>';
@@ -181,10 +209,14 @@
     $('layar').scrollTop = 0;
     $('layar').classList.add('tayang');
     pas();
+    /* HP tegak (isi digulir): setelah jawaban dibuka, gulir ke tulisan kuning di bacaan */
+    var tanda = $('layar').querySelector('mark');
+    if (tanda && L.jenis === 'bahas' && !$('layar').classList.contains('tayang')) tanda.scrollIntoView({ block: 'center' });
     $('b-kembali').disabled = st.i === 0;
-    $('b-lanjut').textContent = L.jenis === 'selesai' ? 'Pilih bacaan lain' : (L.jenis === 'bahas' && !L.jawab ? 'Tampilkan jawaban ▶' : 'Lanjut ▶');
+    $('b-lanjut').textContent = L.jenis === 'selesai' ? 'Pilih bacaan lain' : (L.jenis === 'bahas' && !L.jawab ? 'Lihat jawaban ▶' : 'Lanjut ▶');
     var tahap = st.langkah.map(function (x) { return x.jenis === 'bahas' ? 'b' + x.i : x.jenis + (x.i !== undefined ? x.i : ''); });
     var unik = tahap.filter(function (x, j) { return tahap.indexOf(x) === j; });
+    $('hitung').textContent = (unik.indexOf(tahap[st.i]) + 1) + '/' + unik.length;
     $('titik').innerHTML = unik.map(function (x) { return '<i' + (x === tahap[st.i] ? ' class="on"' : '') + '></i>'; }).join('');
   }
 
