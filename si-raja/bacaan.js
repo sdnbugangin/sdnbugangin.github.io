@@ -66,7 +66,7 @@ window.BACAAN_SIRAJA = [
       { jenis: 'Siapa', tanya: 'Siapa yang memasak?', jawab: 'Ibu', kutip: 'Ibu' },
       { jenis: 'Apa', tanya: 'Apa yang dimasak Ibu?', jawab: 'Sayur sop', kutip: 'sayur sop' },
       { jenis: 'Di mana', tanya: 'Di mana Ibu memasak?', jawab: 'Di dapur', kutip: 'di dapur' },
-      { jenis: 'Kapan', tanya: 'Sayur sop itu untuk makan kapan?', jawab: 'Makan siang', kutip: 'makan siang' }
+      { jenis: 'Kapan', tanya: 'Sayur sop itu dimasak untuk kapan?', jawab: 'Untuk makan siang', kutip: 'makan siang' }
     ]
   },
   {
@@ -96,11 +96,11 @@ window.BACAAN_SIRAJA = [
   {
     id: 'A-03-2', fase: 'A', minggu: 3, judul: 'Kakek dan Masjid',
     teks: [
-      'Setelah salat Subuh, Kakek menyapu halaman masjid.'
+      'Setelah salat subuh, Kakek menyapu halaman masjid.'
     ],
     soal: [
       { jenis: 'Siapa', tanya: 'Siapa yang menyapu?', jawab: 'Kakek', kutip: 'Kakek' },
-      { jenis: 'Kapan', tanya: 'Kapan Kakek menyapu?', jawab: 'Setelah salat Subuh', kutip: 'Setelah salat Subuh' },
+      { jenis: 'Kapan', tanya: 'Kapan Kakek menyapu?', jawab: 'Setelah salat subuh', kutip: 'Setelah salat subuh' },
       { jenis: 'Apa', tanya: 'Apa yang disapu Kakek?', jawab: 'Halaman masjid', kutip: 'halaman masjid' },
       { jenis: 'Apa', tanya: 'Apa yang dilakukan Kakek?', jawab: 'Menyapu', kutip: 'menyapu' }
     ]
@@ -241,14 +241,14 @@ window.BACAAN_SIRAJA = [
   {
     id: 'B-01-2', fase: 'B', minggu: 1, judul: 'Lomba Kebersihan Kelas',
     teks: [
-      'Pada hari Kamis, sekolah mengadakan lomba kebersihan kelas. Murid kelas empat menghias kelas dengan tanaman dalam pot. Pak Kepala Sekolah menilai setiap kelas bersama dua guru. Kelas empat mendapat juara pertama.'
+      'Pada hari Kamis, sekolah mengadakan lomba kebersihan kelas. Murid kelas empat menghias kelas dengan tanaman dalam pot. Pak Kepala Sekolah menilai setiap kelas bersama dua guru. Kelas empat menjadi juara pertama.'
     ],
     soal: [
       { jenis: 'Kapan', tanya: 'Kapan lomba diadakan?', jawab: 'Pada hari Kamis', kutip: 'Pada hari Kamis' },
       { jenis: 'Apa', tanya: 'Lomba apa yang diadakan sekolah?', jawab: 'Lomba kebersihan kelas', kutip: 'lomba kebersihan kelas' },
       { jenis: 'Apa', tanya: 'Dengan apa murid kelas empat menghias kelas?', jawab: 'Tanaman dalam pot', kutip: 'tanaman dalam pot' },
       { jenis: 'Siapa', tanya: 'Siapa yang menilai setiap kelas?', jawab: 'Pak Kepala Sekolah bersama dua guru', kutip: 'Pak Kepala Sekolah' },
-      { jenis: 'Siapa', tanya: 'Kelas berapa yang mendapat juara pertama?', jawab: 'Kelas empat', kutip: 'Kelas empat' }
+      { jenis: 'Siapa', tanya: 'Kelas berapa yang menjadi juara pertama?', jawab: 'Kelas empat', kutip: 'Kelas empat' }
     ]
   },
   {
@@ -267,13 +267,13 @@ window.BACAAN_SIRAJA = [
   {
     id: 'B-02-1', fase: 'B', minggu: 2, judul: 'Pentas Seni',
     teks: [
-      'Hari Sabtu, aula sekolah ramai sekali. Murid kelas tiga menampilkan tari Gambyong di atas panggung. Para orang tua menonton sambil bertepuk tangan. Acara itu diadakan untuk merayakan ulang tahun sekolah.'
+      'Hari Sabtu, aula sekolah ramai sekali. Murid kelas tiga menampilkan tari gambyong di atas panggung. Para orang tua menonton sambil bertepuk tangan. Acara itu diadakan untuk merayakan ulang tahun sekolah.'
     ],
     soal: [
       { jenis: 'Kapan', tanya: 'Kapan aula sekolah ramai?', jawab: 'Hari Sabtu', kutip: 'Hari Sabtu' },
       { jenis: 'Di mana', tanya: 'Di mana acara itu berlangsung?', jawab: 'Di aula sekolah', kutip: 'aula sekolah' },
       { jenis: 'Siapa', tanya: 'Siapa yang menampilkan tari?', jawab: 'Murid kelas tiga', kutip: 'Murid kelas tiga' },
-      { jenis: 'Apa', tanya: 'Tari apa yang ditampilkan?', jawab: 'Tari Gambyong', kutip: 'tari Gambyong' },
+      { jenis: 'Apa', tanya: 'Tari apa yang ditampilkan?', jawab: 'Tari gambyong', kutip: 'tari gambyong' },
       { jenis: 'Siapa', tanya: 'Siapa yang menonton?', jawab: 'Para orang tua', kutip: 'Para orang tua' }
     ]
   },
@@ -293,27 +293,27 @@ window.BACAAN_SIRAJA = [
   {
     id: 'B-02-3', fase: 'B', minggu: 2, judul: 'Petugas Puskesmas Datang',
     teks: [
-      'Hari Selasa, petugas puskesmas datang ke sekolah. Mereka memeriksa gigi semua murid kelas tiga. Bu Dokter mengajari cara menyikat gigi yang benar. Murid-murid diberi sikat gigi baru.'
+      'Hari Selasa, petugas puskesmas datang ke sekolah. Mereka memeriksa gigi semua murid kelas tiga. Bu Dokter mengajarkan cara menyikat gigi yang benar. Murid-murid diberi sikat gigi baru.'
     ],
     soal: [
       { jenis: 'Kapan', tanya: 'Kapan petugas puskesmas datang?', jawab: 'Hari Selasa', kutip: 'Hari Selasa' },
       { jenis: 'Siapa', tanya: 'Siapa yang datang ke sekolah?', jawab: 'Petugas puskesmas', kutip: 'petugas puskesmas' },
       { jenis: 'Apa', tanya: 'Apa yang diperiksa?', jawab: 'Gigi semua murid kelas tiga', kutip: 'gigi semua murid kelas tiga' },
-      { jenis: 'Siapa', tanya: 'Siapa yang mengajari cara menyikat gigi?', jawab: 'Bu Dokter', kutip: 'Bu Dokter' },
+      { jenis: 'Siapa', tanya: 'Siapa yang mengajarkan cara menyikat gigi?', jawab: 'Bu Dokter', kutip: 'Bu Dokter' },
       { jenis: 'Apa', tanya: 'Apa yang diberikan kepada murid-murid?', jawab: 'Sikat gigi baru', kutip: 'sikat gigi baru' }
     ]
   },
   {
     id: 'B-03-1', fase: 'B', minggu: 3, judul: 'Genangan di Jalan Desa',
     teks: [
-      'Semalam hujan turun sangat deras. Pagi harinya, jalan di depan balai desa tergenang air. Warga bergotong royong membuka saluran yang tersumbat daun. Siang hari, air sudah surut.'
+      'Semalam hujan turun sangat deras. Pagi harinya, jalan di depan balai desa tergenang air. Warga bergotong royong membuka saluran yang tersumbat daun. Siang harinya, air sudah surut.'
     ],
     soal: [
       { jenis: 'Kapan', tanya: 'Kapan hujan turun sangat deras?', jawab: 'Semalam', kutip: 'Semalam' },
       { jenis: 'Di mana', tanya: 'Di mana air menggenang?', jawab: 'Di jalan depan balai desa', kutip: 'jalan di depan balai desa' },
       { jenis: 'Siapa', tanya: 'Siapa yang bergotong royong?', jawab: 'Warga', kutip: 'Warga' },
-      { jenis: 'Apa', tanya: 'Saluran itu tersumbat apa?', jawab: 'Daun', kutip: 'tersumbat daun' },
-      { jenis: 'Kapan', tanya: 'Kapan air sudah surut?', jawab: 'Siang hari', kutip: 'Siang hari' }
+      { jenis: 'Apa', tanya: 'Saluran itu tersumbat oleh apa?', jawab: 'Daun', kutip: 'tersumbat daun' },
+      { jenis: 'Kapan', tanya: 'Kapan air sudah surut?', jawab: 'Siang harinya', kutip: 'Siang harinya' }
     ]
   },
   {
@@ -358,25 +358,25 @@ window.BACAAN_SIRAJA = [
   {
     id: 'B-04-2', fase: 'B', minggu: 4, judul: 'Kue untuk Tetangga Baru',
     teks: [
-      'Keluarga Pak Hasan baru pindah ke kampung kami. Sore itu, Ibu membuat kue lapis. Aku dan Ibu mengantar kue itu ke rumah Pak Hasan. Pak Hasan dan istrinya senang sekali.'
+      'Keluarga Pak Hasan baru pindah ke kampung kami. Sore itu, Ibu membuat kue lapis. Aku dan Ibu mengantarkan kue itu ke rumah Pak Hasan. Pak Hasan dan istrinya senang sekali.'
     ],
     soal: [
       { jenis: 'Siapa', tanya: 'Siapa yang baru pindah ke kampung?', jawab: 'Keluarga Pak Hasan', kutip: 'Keluarga Pak Hasan' },
       { jenis: 'Kapan', tanya: 'Kapan Ibu membuat kue?', jawab: 'Sore itu', kutip: 'Sore itu' },
       { jenis: 'Apa', tanya: 'Kue apa yang dibuat Ibu?', jawab: 'Kue lapis', kutip: 'kue lapis' },
-      { jenis: 'Siapa', tanya: 'Siapa yang mengantar kue?', jawab: 'Aku dan Ibu', kutip: 'Aku dan Ibu' },
-      { jenis: 'Di mana', tanya: 'Ke mana kue itu diantar?', jawab: 'Ke rumah Pak Hasan', kutip: 'ke rumah Pak Hasan' }
+      { jenis: 'Siapa', tanya: 'Siapa yang mengantarkan kue?', jawab: 'Aku dan Ibu', kutip: 'Aku dan Ibu' },
+      { jenis: 'Di mana', tanya: 'Ke mana kue itu diantarkan?', jawab: 'Ke rumah Pak Hasan', kutip: 'ke rumah Pak Hasan' }
     ]
   },
   {
     id: 'B-04-3', fase: 'B', minggu: 4, judul: 'Kegiatan Pramuka',
     teks: [
-      'Setiap Jumat sore, murid kelas empat mengikuti kegiatan pramuka di halaman sekolah. Kak Rina mengajari cara membuat tandu dari tongkat dan tali. Regu Melati berhasil membuat tandu paling cepat.'
+      'Setiap Jumat sore, murid kelas empat mengikuti kegiatan pramuka di halaman sekolah. Kak Rina mengajarkan cara membuat tandu dari tongkat dan tali. Regu Melati berhasil membuat tandu paling cepat.'
     ],
     soal: [
       { jenis: 'Kapan', tanya: 'Kapan kegiatan pramuka diadakan?', jawab: 'Setiap Jumat sore', kutip: 'Setiap Jumat sore' },
       { jenis: 'Di mana', tanya: 'Di mana kegiatan pramuka diadakan?', jawab: 'Di halaman sekolah', kutip: 'di halaman sekolah' },
-      { jenis: 'Siapa', tanya: 'Siapa yang mengajari membuat tandu?', jawab: 'Kak Rina', kutip: 'Kak Rina' },
+      { jenis: 'Siapa', tanya: 'Siapa yang mengajarkan cara membuat tandu?', jawab: 'Kak Rina', kutip: 'Kak Rina' },
       { jenis: 'Apa', tanya: 'Tandu dibuat dari apa?', jawab: 'Tongkat dan tali', kutip: 'tongkat dan tali' },
       { jenis: 'Siapa', tanya: 'Regu apa yang membuat tandu paling cepat?', jawab: 'Regu Melati', kutip: 'Regu Melati' }
     ]
@@ -397,13 +397,13 @@ window.BACAAN_SIRAJA = [
   {
     id: 'B-05-2', fase: 'B', minggu: 5, judul: 'Menjenguk Fajar',
     teks: [
-      'Sudah tiga hari Fajar tidak masuk sekolah karena sakit demam. Sepulang sekolah, Bu Guru dan lima teman sekelas menjenguknya. Mereka membawakan buah jeruk dan buku catatan pelajaran.'
+      'Sudah tiga hari Fajar tidak masuk sekolah karena sakit demam. Sepulang sekolah, Bu Guru dan lima teman sekelasnya menjenguknya. Mereka membawakan buah jeruk dan buku catatan pelajaran.'
     ],
     soal: [
       { jenis: 'Siapa', tanya: 'Siapa yang tidak masuk sekolah?', jawab: 'Fajar', kutip: 'Fajar' },
       { jenis: 'Apa', tanya: 'Fajar sakit apa?', jawab: 'Demam', kutip: 'sakit demam' },
       { jenis: 'Kapan', tanya: 'Kapan Fajar dijenguk?', jawab: 'Sepulang sekolah', kutip: 'Sepulang sekolah' },
-      { jenis: 'Siapa', tanya: 'Siapa yang menjenguk Fajar?', jawab: 'Bu Guru dan lima teman sekelas', kutip: 'Bu Guru dan lima teman sekelas' },
+      { jenis: 'Siapa', tanya: 'Siapa yang menjenguk Fajar?', jawab: 'Bu Guru dan lima teman sekelasnya', kutip: 'Bu Guru dan lima teman sekelasnya' },
       { jenis: 'Apa', tanya: 'Apa yang mereka bawakan?', jawab: 'Buah jeruk dan buku catatan pelajaran', kutip: 'buah jeruk dan buku catatan pelajaran' }
     ]
   },
@@ -416,7 +416,7 @@ window.BACAAN_SIRAJA = [
       { jenis: 'Siapa', tanya: 'Siapa yang mengajak murid membuat pot?', jawab: 'Bu Ani', kutip: 'Bu Ani' },
       { jenis: 'Kapan', tanya: 'Kapan murid membuat pot?', jawab: 'Pada pelajaran seni', kutip: 'Pada pelajaran seni' },
       { jenis: 'Apa', tanya: 'Pot dibuat dari apa?', jawab: 'Botol plastik bekas', kutip: 'botol plastik bekas' },
-      { jenis: 'Apa', tanya: 'Setelah dipotong, botol diberi apa?', jawab: 'Dicat warna-warni', kutip: 'dicat warna-warni' },
+      { jenis: 'Apa', tanya: 'Setelah dipotong, botol diapakan?', jawab: 'Dicat warna-warni', kutip: 'dicat warna-warni' },
       { jenis: 'Di mana', tanya: 'Di mana pot buatan murid dipajang?', jawab: 'Di depan kelas', kutip: 'di depan kelas' }
     ]
   },
@@ -447,7 +447,7 @@ window.BACAAN_SIRAJA = [
     ]
   },
   {
-    id: 'B-06-3', fase: 'B', minggu: 6, judul: 'Membuat Layang-layang',
+    id: 'B-06-3', fase: 'B', minggu: 6, judul: 'Membuat Layang-Layang',
     teks: [
       'Saat liburan, Kakek mengajari Bayu membuat layang-layang. Mereka memakai bambu, kertas minyak, dan benang. Sore harinya, layang-layang itu diterbangkan di sawah.'
     ],
@@ -460,7 +460,7 @@ window.BACAAN_SIRAJA = [
     ]
   },
   {
-    id: 'C-01-1', fase: 'C', minggu: 1, judul: 'Kerja Bakti Sebelum Musim Hujan',
+    id: 'C-01-1', fase: 'C', minggu: 1, judul: 'Kerja Bakti sebelum Musim Hujan',
     teks: [
       'Minggu pagi, warga Desa Sumbersari bergotong royong membersihkan saluran air di sepanjang jalan desa. Kegiatan itu dilakukan karena musim hujan sudah dekat. Tahun lalu, saluran yang tersumbat sampah membuat air meluap ke halaman rumah warga.',
       'Pak Kepala Desa membagi warga menjadi tiga kelompok. Kelompok pertama mengangkat lumpur, kelompok kedua mengumpulkan sampah plastik, dan kelompok ketiga menanam pohon di tepi saluran. Anak-anak ikut membantu dengan membawakan air minum. Setelah selesai, saluran menjadi bersih dan air dapat mengalir dengan lancar.'
@@ -493,12 +493,12 @@ window.BACAAN_SIRAJA = [
     id: 'C-01-3', fase: 'C', minggu: 1, judul: 'Sumur Resapan',
     teks: [
       'Desa Karangrejo sering kekurangan air bersih pada musim kemarau. Air sumur warga menjadi dangkal, bahkan ada yang kering. Untuk mengatasinya, warga membuat sumur resapan di beberapa tempat.',
-      'Sumur resapan adalah lubang yang dibuat agar air hujan meresap ke dalam tanah. Dengan begitu, persediaan air tanah bertambah. Pak Sutrisno, ketua RT, memimpin pembuatan lima sumur resapan di dekat balai desa. Warga berharap musim kemarau tahun depan air sumur tidak lagi kering.'
+      'Sumur resapan adalah lubang yang dibuat agar air hujan meresap ke dalam tanah. Dengan begitu, persediaan air tanah bertambah. Pak Sutrisno, ketua RT, memimpin pembuatan lima sumur resapan di dekat balai desa. Warga berharap air sumur tidak lagi kering saat kemarau tahun depan.'
     ],
     soal: [
       { jenis: 'Kapan', tanya: 'Kapan Desa Karangrejo kekurangan air bersih?', jawab: 'Pada musim kemarau', kutip: 'pada musim kemarau' },
       { jenis: 'Apa', tanya: 'Apa yang terjadi pada air sumur warga?', jawab: 'Menjadi dangkal, bahkan ada yang kering', kutip: 'menjadi dangkal, bahkan ada yang kering' },
-      { jenis: 'Apa', tanya: 'Apa yang dimaksud sumur resapan?', jawab: 'Lubang yang dibuat agar air hujan meresap ke dalam tanah', kutip: 'lubang yang dibuat agar air hujan meresap ke dalam tanah' },
+      { jenis: 'Apa', tanya: 'Apa yang dimaksud dengan sumur resapan?', jawab: 'Lubang yang dibuat agar air hujan meresap ke dalam tanah', kutip: 'lubang yang dibuat agar air hujan meresap ke dalam tanah' },
       { jenis: 'Mengapa', tanya: 'Mengapa sumur resapan dapat membantu warga?', jawab: 'Karena persediaan air tanah bertambah', kutip: 'persediaan air tanah bertambah' },
       { jenis: 'Siapa', tanya: 'Siapa yang memimpin pembuatan sumur resapan?', jawab: 'Pak Sutrisno, ketua RT', kutip: 'Pak Sutrisno' },
       { jenis: 'Di mana', tanya: 'Di mana sumur resapan itu dibuat?', jawab: 'Di dekat balai desa', kutip: 'di dekat balai desa' }
@@ -541,7 +541,7 @@ window.BACAAN_SIRAJA = [
       'Kain yang sudah diberi lilin lalu dicelup ke dalam pewarna. Bagian yang tertutup lilin tidak terkena warna sehingga motifnya terlihat. Satu lembar batik tulis bisa selesai dalam dua minggu. Karena dikerjakan dengan tangan, batik tulis lebih mahal daripada batik cap.'
     ],
     soal: [
-      { jenis: 'Siapa', tanya: 'Siapa perajin batik tulis dalam bacaan?', jawab: 'Bu Rahayu', kutip: 'Bu Rahayu' },
+      { jenis: 'Siapa', tanya: 'Siapa perajin batik tulis dalam bacaan itu?', jawab: 'Bu Rahayu', kutip: 'Bu Rahayu' },
       { jenis: 'Di mana', tanya: 'Di mana Bu Rahayu tinggal?', jawab: 'Di Desa Sidomulyo', kutip: 'di Desa Sidomulyo' },
       { jenis: 'Apa', tanya: 'Alat apa yang dipakai untuk menutup pola dengan lilin?', jawab: 'Canting', kutip: 'menggunakan canting' },
       { jenis: 'Mengapa', tanya: 'Mengapa motif batik bisa terlihat?', jawab: 'Karena bagian yang tertutup lilin tidak terkena warna', kutip: 'Bagian yang tertutup lilin tidak terkena warna' },
@@ -553,7 +553,7 @@ window.BACAAN_SIRAJA = [
     id: 'C-03-1', fase: 'C', minggu: 3, judul: 'Kebun Gizi Sekolah',
     teks: [
       'Murid kelas lima mengelola kebun gizi di belakang sekolah. Mereka menanam bayam, kangkung, dan tomat di dalam polibag. Setiap kelompok mendapat giliran menyiram tanaman pada pagi hari sebelum pelajaran dimulai.',
-      'Setelah satu bulan, sayuran siap dipanen. Hasil panen dimasak oleh ibu-ibu komite sekolah menjadi sayur bening. Murid makan bersama di halaman sekolah. Banyak murid yang semula tidak suka sayur menjadi mau mencobanya karena sayur itu hasil tanamannya sendiri.'
+      'Setelah satu bulan, sayuran siap dipanen. Hasil panen dimasak oleh ibu-ibu komite sekolah menjadi sayur bening. Murid makan bersama di halaman sekolah. Banyak murid yang semula tidak suka sayur menjadi mau mencobanya karena sayur itu hasil tanaman mereka sendiri.'
     ],
     soal: [
       { jenis: 'Di mana', tanya: 'Di mana letak kebun gizi?', jawab: 'Di belakang sekolah', kutip: 'di belakang sekolah' },
@@ -561,7 +561,7 @@ window.BACAAN_SIRAJA = [
       { jenis: 'Kapan', tanya: 'Kapan tanaman disiram?', jawab: 'Pada pagi hari sebelum pelajaran dimulai', kutip: 'pada pagi hari sebelum pelajaran dimulai' },
       { jenis: 'Siapa', tanya: 'Siapa yang memasak hasil panen?', jawab: 'Ibu-ibu komite sekolah', kutip: 'ibu-ibu komite sekolah' },
       { jenis: 'Bagaimana', tanya: 'Bagaimana murid menikmati hasil panen?', jawab: 'Makan bersama di halaman sekolah', kutip: 'Murid makan bersama di halaman sekolah' },
-      { jenis: 'Mengapa', tanya: 'Mengapa murid yang tidak suka sayur menjadi mau mencoba?', jawab: 'Karena sayur itu hasil tanamannya sendiri', kutip: 'sayur itu hasil tanamannya sendiri' }
+      { jenis: 'Mengapa', tanya: 'Mengapa murid yang semula tidak suka sayur menjadi mau mencobanya?', jawab: 'Karena sayur itu hasil tanaman mereka sendiri', kutip: 'sayur itu hasil tanaman mereka sendiri' }
     ]
   },
   {
@@ -574,7 +574,7 @@ window.BACAAN_SIRAJA = [
       { jenis: 'Kapan', tanya: 'Kapan Nadia terpisah dari rombongan?', jawab: 'Saat karyawisata ke kebun raya', kutip: 'Saat karyawisata ke kebun raya' },
       { jenis: 'Mengapa', tanya: 'Mengapa Nadia terpisah dari rombongan?', jawab: 'Karena terlalu lama memotret bunga anggrek', kutip: 'terlalu lama memotret bunga anggrek' },
       { jenis: 'Mengapa', tanya: 'Mengapa Nadia mulai cemas?', jawab: 'Karena kebun raya itu sangat luas', kutip: 'kebun raya itu sangat luas' },
-      { jenis: 'Bagaimana', tanya: 'Bagaimana pesan Bu Guru jika terpisah?', jawab: 'Tetap tenang dan mencari petugas berseragam', kutip: 'tetap tenang dan mencari petugas berseragam' },
+      { jenis: 'Apa', tanya: 'Apa pesan Bu Guru jika terpisah dari rombongan?', jawab: 'Tetap tenang dan mencari petugas berseragam', kutip: 'tetap tenang dan mencari petugas berseragam' },
       { jenis: 'Di mana', tanya: 'Di mana pos petugas itu?', jawab: 'Di dekat kolam', kutip: 'di dekat kolam' },
       { jenis: 'Siapa', tanya: 'Siapa yang akhirnya menjemput Nadia?', jawab: 'Bu Guru', kutip: 'Bu Guru datang menjemputnya' }
     ]
@@ -582,13 +582,13 @@ window.BACAAN_SIRAJA = [
   {
     id: 'C-03-3', fase: 'C', minggu: 3, judul: 'Jembatan Baru Dusun Krajan',
     teks: [
-      'Anak-anak Dusun Krajan harus menyeberangi sungai untuk pergi ke sekolah. Dulu, jembatan bambu di sungai itu sudah lapuk dan berbahaya. Saat musim hujan, banyak anak tidak berani berangkat sekolah karena arus sungai deras.',
-      'Kepala dusun lalu mengajak warga membangun jembatan baru dari besi dan papan kayu. Warga menyumbangkan tenaga, sedangkan pemerintah desa memberikan bahan bangunan. Pembangunan selesai dalam tiga minggu. Kini anak-anak dapat berangkat sekolah dengan aman setiap hari.'
+      'Anak-anak Dusun Krajan harus menyeberangi sungai untuk pergi ke sekolah. Dulu, jembatan bambu di sungai itu sudah lapuk dan berbahaya. Saat musim hujan, banyak anak tidak berani berangkat ke sekolah karena arus sungai deras.',
+      'Kepala dusun lalu mengajak warga membangun jembatan baru dari besi dan papan kayu. Warga menyumbangkan tenaga, sedangkan pemerintah desa memberikan bahan bangunan. Pembangunan selesai dalam tiga minggu. Kini, anak-anak dapat berangkat ke sekolah dengan aman setiap hari.'
     ],
     soal: [
       { jenis: 'Siapa', tanya: 'Siapa yang harus menyeberangi sungai?', jawab: 'Anak-anak Dusun Krajan', kutip: 'Anak-anak Dusun Krajan' },
       { jenis: 'Bagaimana', tanya: 'Bagaimana keadaan jembatan bambu dulu?', jawab: 'Sudah lapuk dan berbahaya', kutip: 'sudah lapuk dan berbahaya' },
-      { jenis: 'Mengapa', tanya: 'Mengapa anak-anak tidak berani berangkat saat musim hujan?', jawab: 'Karena arus sungai deras', kutip: 'arus sungai deras' },
+      { jenis: 'Mengapa', tanya: 'Mengapa anak-anak tidak berani berangkat ke sekolah saat musim hujan?', jawab: 'Karena arus sungai deras', kutip: 'arus sungai deras' },
       { jenis: 'Apa', tanya: 'Dari apa jembatan baru dibangun?', jawab: 'Dari besi dan papan kayu', kutip: 'besi dan papan kayu' },
       { jenis: 'Siapa', tanya: 'Siapa yang memberikan bahan bangunan?', jawab: 'Pemerintah desa', kutip: 'pemerintah desa' },
       { jenis: 'Kapan', tanya: 'Berapa lama pembangunan jembatan selesai?', jawab: 'Dalam tiga minggu', kutip: 'dalam tiga minggu' }
@@ -627,13 +627,13 @@ window.BACAAN_SIRAJA = [
   {
     id: 'C-04-3', fase: 'C', minggu: 4, judul: 'Sepeda untuk Bu Sri',
     teks: [
-      'Bu Sri berjualan sayur keliling kampung dengan berjalan kaki. Setiap hari ia memikul dua keranjang berat. Murid kelas enam yang sering melihatnya merasa iba.',
+      'Bu Sri berjualan sayur keliling kampung dengan berjalan kaki. Setiap hari, ia memikul dua keranjang berat. Murid kelas enam yang sering melihatnya merasa iba.',
       'Mereka lalu mengumpulkan uang dari hasil menjual kerajinan tangan saat pasar sekolah. Uang itu dibelikan sebuah sepeda bekas yang masih bagus. Pak Guru membantu memperbaiki rem dan memasang keranjang di belakang sepeda. Bu Sri menangis haru saat menerima sepeda itu.'
     ],
     soal: [
-      { jenis: 'Siapa', tanya: 'Siapa penjual sayur dalam bacaan?', jawab: 'Bu Sri', kutip: 'Bu Sri berjualan sayur' },
+      { jenis: 'Siapa', tanya: 'Siapa penjual sayur dalam bacaan itu?', jawab: 'Bu Sri', kutip: 'Bu Sri berjualan sayur' },
       { jenis: 'Bagaimana', tanya: 'Bagaimana Bu Sri berjualan?', jawab: 'Keliling kampung dengan berjalan kaki', kutip: 'keliling kampung dengan berjalan kaki' },
-      { jenis: 'Mengapa', tanya: 'Mengapa murid kelas enam merasa iba?', jawab: 'Karena setiap hari Bu Sri memikul dua keranjang berat', kutip: 'memikul dua keranjang berat' },
+      { jenis: 'Mengapa', tanya: 'Mengapa murid kelas enam merasa iba?', jawab: 'Karena setiap hari, Bu Sri memikul dua keranjang berat', kutip: 'memikul dua keranjang berat' },
       { jenis: 'Bagaimana', tanya: 'Bagaimana murid mengumpulkan uang?', jawab: 'Menjual kerajinan tangan saat pasar sekolah', kutip: 'menjual kerajinan tangan saat pasar sekolah' },
       { jenis: 'Apa', tanya: 'Apa yang dibeli dengan uang itu?', jawab: 'Sepeda bekas yang masih bagus', kutip: 'sepeda bekas yang masih bagus' },
       { jenis: 'Siapa', tanya: 'Siapa yang membantu memperbaiki rem sepeda?', jawab: 'Pak Guru', kutip: 'Pak Guru' }
@@ -643,7 +643,7 @@ window.BACAAN_SIRAJA = [
     id: 'C-05-1', fase: 'C', minggu: 5, judul: 'Gunung Merapi',
     teks: [
       'Gunung Merapi terletak di perbatasan Jawa Tengah dan Daerah Istimewa Yogyakarta. Gunung ini termasuk gunung api yang paling aktif di Indonesia. Petugas pengamat terus memantau keadaan gunung itu siang dan malam.',
-      'Ketika status gunung naik, warga di sekitar lereng diminta mengungsi ke tempat yang lebih aman. Meskipun berbahaya, tanah di lereng Merapi sangat subur karena abu vulkanik. Karena itu, banyak petani menanam sayur dan salak di sana.'
+      'Ketika status gunung naik, warga di sekitar lereng diminta mengungsi ke tempat yang lebih aman. Meskipun Merapi berbahaya, tanah di lerengnya sangat subur karena abu vulkanik. Karena itu, banyak petani menanam sayur dan salak di sana.'
     ],
     soal: [
       { jenis: 'Di mana', tanya: 'Di mana Gunung Merapi terletak?', jawab: 'Di perbatasan Jawa Tengah dan Daerah Istimewa Yogyakarta', kutip: 'di perbatasan Jawa Tengah dan Daerah Istimewa Yogyakarta' },
@@ -673,13 +673,13 @@ window.BACAAN_SIRAJA = [
     id: 'C-05-3', fase: 'C', minggu: 5, judul: 'Penyu di Pantai Selatan',
     teks: [
       'Di sebuah pantai di selatan Jawa, sekelompok pemuda mendirikan tempat penangkaran penyu. Mereka mengumpulkan telur penyu yang ditemukan di pasir pada malam hari. Telur itu dipindahkan ke tempat penetasan yang dijaga agar tidak dicuri atau dimakan hewan.',
-      'Setelah sekitar dua bulan, telur-telur itu menetas. Tukik atau anak penyu dilepaskan ke laut pada sore hari. Pengunjung boleh ikut melepas tukik setelah mendapat penjelasan dari pemuda penjaga. Kegiatan ini membantu menjaga penyu agar tidak punah.'
+      'Setelah sekitar dua bulan, telur-telur itu menetas. Tukik, atau anak penyu, dilepaskan ke laut pada sore hari. Pengunjung boleh ikut melepas tukik setelah mendapat penjelasan dari pemuda penjaga. Kegiatan ini membantu menjaga penyu agar tidak punah.'
     ],
     soal: [
       { jenis: 'Siapa', tanya: 'Siapa yang mendirikan tempat penangkaran penyu?', jawab: 'Sekelompok pemuda', kutip: 'sekelompok pemuda' },
       { jenis: 'Kapan', tanya: 'Kapan telur penyu dikumpulkan?', jawab: 'Pada malam hari', kutip: 'pada malam hari' },
       { jenis: 'Mengapa', tanya: 'Mengapa telur dipindahkan ke tempat penetasan?', jawab: 'Agar tidak dicuri atau dimakan hewan', kutip: 'agar tidak dicuri atau dimakan hewan' },
-      { jenis: 'Apa', tanya: 'Apa yang dimaksud tukik?', jawab: 'Anak penyu', kutip: 'anak penyu' },
+      { jenis: 'Apa', tanya: 'Apa yang dimaksud dengan tukik?', jawab: 'Anak penyu', kutip: 'anak penyu' },
       { jenis: 'Kapan', tanya: 'Kapan tukik dilepaskan ke laut?', jawab: 'Pada sore hari', kutip: 'pada sore hari' },
       { jenis: 'Mengapa', tanya: 'Mengapa kegiatan ini penting?', jawab: 'Karena membantu menjaga penyu agar tidak punah', kutip: 'membantu menjaga penyu agar tidak punah' }
     ]
@@ -702,11 +702,11 @@ window.BACAAN_SIRAJA = [
   {
     id: 'C-06-2', fase: 'C', minggu: 6, judul: 'Air Bersih untuk Dusun Gunungsari',
     teks: [
-      'Warga Dusun Gunungsari dulu harus berjalan satu kilometer untuk mengambil air di mata air. Pekerjaan itu biasanya dilakukan para ibu dan anak-anak setiap pagi. Akibatnya, anak-anak sering terlambat masuk sekolah.',
-      'Tahun ini, warga memasang pipa dari mata air ke tandon besar di tengah dusun. Dari tandon itu, air dialirkan ke rumah-rumah. Biaya pemasangan berasal dari dana desa dan iuran warga. Sekarang anak-anak tidak lagi terlambat karena tidak perlu mengambil air.'
+      'Warga Dusun Gunungsari dulu harus berjalan satu kilometer untuk mengambil air di mata air. Pekerjaan itu biasanya dilakukan oleh para ibu dan anak-anak setiap pagi. Akibatnya, anak-anak sering terlambat masuk sekolah.',
+      'Tahun ini, warga memasang pipa dari mata air ke tandon besar di tengah dusun. Dari tandon itu, air dialirkan ke rumah-rumah. Biaya pemasangan berasal dari dana desa dan iuran warga. Sekarang, anak-anak tidak lagi terlambat karena tidak perlu mengambil air.'
     ],
     soal: [
-      { jenis: 'Apa', tanya: 'Berapa jauh warga dulu berjalan untuk mengambil air?', jawab: 'Satu kilometer', kutip: 'satu kilometer' },
+      { jenis: 'Apa', tanya: 'Seberapa jauh warga dulu berjalan untuk mengambil air?', jawab: 'Satu kilometer', kutip: 'satu kilometer' },
       { jenis: 'Siapa', tanya: 'Siapa yang biasanya mengambil air?', jawab: 'Para ibu dan anak-anak', kutip: 'para ibu dan anak-anak' },
       { jenis: 'Apa', tanya: 'Apa akibat pekerjaan itu bagi anak-anak?', jawab: 'Anak-anak sering terlambat masuk sekolah', kutip: 'anak-anak sering terlambat masuk sekolah' },
       { jenis: 'Bagaimana', tanya: 'Bagaimana air sekarang sampai ke dusun?', jawab: 'Lewat pipa dari mata air ke tandon besar di tengah dusun', kutip: 'memasang pipa dari mata air ke tandon besar di tengah dusun' },
