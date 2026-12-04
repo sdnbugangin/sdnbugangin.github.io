@@ -132,8 +132,8 @@ function doPost(e) {
 function layani_(req) {
   switch (req.aksi) {
     case 'catat': return catat_(req);
-    case 'dasbor': return dasbor_(String(req.pin || ''), Number(req.kelas) || 0);
-    case 'versi': return { ok: true, versi: 1 };
+    case 'dasbor': return dasbor_(String(req.pin || ''), Number(req.kelas) || 0, String(req.tiket || ''));
+    case 'versi': return { ok: true, versi: 2 };
     default: return { ok: false, pesan: 'Permintaan tidak dikenal.' };
   }
 }
@@ -183,8 +183,37 @@ function cekPinGuru_(pin) {
   return '';
 }
 
-function dasbor_(pin, kelas) {
-  var salah = cekPinGuru_(pin);
+/* ---------- tiket dari Dashboard Guru (sama dengan RPP SUPER) ----------
+   RAHASIA_TIKET ada di berkas Rahasia.js yang HANYA ada di proyek Apps Script (tidak di repo). */
+function hex_(bytes) { return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join(''); }
+function bacaTiket_(tiket, rahasia, sekarang) {
+  var t = String(tiket || '');
+  if (!rahasia || !/^[A-Za-z0-9_-]+={0,2}\.[0-9a-f]{64}$/.test(t)) return null;
+  var bag = t.split('.');
+  if (hex_(Utilities.computeHmacSha256Signature(bag[0], rahasia)) !== bag[1]) return null;
+  var isi;
+  try { isi = JSON.parse(Utilities.newBlob(Utilities.base64DecodeWebSafe(bag[0])).getDataAsString()); } catch (e) { return null; }
+  if (!isi || !isi.n || !(isi.e > (sekarang || Date.now()))) return null;
+  return { nama: String(isi.n), peran: String(isi.p || '') };
+}
+/** Kepala Sekolah selalu boleh. Bila "Nama Guru PAI" diisi, hanya nama itu; bila kosong, semua Guru Mapel. */
+function bolehTiket_(g, daftarNama) {
+  if (!g) return false;
+  if (/kepala/i.test(g.peran)) return true;
+  var nama = String(daftarNama || '').split(/[,;\n]/).map(function (x) { return x.trim().toLowerCase(); }).filter(String);
+  if (nama.length) return nama.indexOf(g.nama.trim().toLowerCase()) >= 0;
+  return /mapel/i.test(g.peran);
+}
+
+function dasbor_(pin, kelas, tiket) {
+  var salah;
+  if (tiket) {
+    var g = bacaTiket_(tiket, typeof RAHASIA_TIKET !== 'undefined' ? RAHASIA_TIKET : '');
+    if (!g) return { ok: false, tiket: true, pesan: 'Sesi berakhir. Buka lagi dari Dashboard Guru.' };
+    if (!bolehTiket_(g, pengaturan_()['Nama Guru PAI'])) return { ok: false, tiket: true, pesan: 'Dashboard PAI hanya untuk guru PAI dan Kepala Sekolah.' };
+  } else {
+    salah = cekPinGuru_(pin);
+  }
   if (salah) return { ok: false, pesan: salah };
   var sh = db_().getSheetByName('Aktivitas'), v = sh.getDataRange().getValues(), judul = v[0];
   var baris = v.slice(1).map(function (r) { var o = {}; judul.forEach(function (j, i) { o[j] = r[i]; }); return o; });
@@ -207,7 +236,8 @@ function setupAwal() {
   var atur = ss.insertSheet('Pengaturan');
   atur.getRange(1, 1, 2, 3).setValues([
     ['Kunci', 'Nilai', 'Keterangan'],
-    ['PIN Guru PAI', '', 'Isi minimal 6 karakter. Hanya untuk guru PAI membuka Dashboard Guru. Jangan dibagikan ke siswa.']
+    ['PIN Guru PAI', '', 'Isi minimal 6 karakter. Hanya untuk guru PAI membuka Dashboard Guru. Jangan dibagikan ke siswa.'],
+    ['Nama Guru PAI', '', 'Nama persis seperti di Dashboard Guru (pisahkan dengan koma). Kosong = semua Guru Mapel boleh membuka Dashboard PAI.']
   ]);
   atur.getRange(1, 1, 1, 3).setFontWeight('bold');
   atur.getRange('B2').setNumberFormat('@');
@@ -216,5 +246,5 @@ function setupAwal() {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { periksaKiriman_: periksaKiriman_, ringkas_: ringkas_, EVENT_BOLEH: EVENT_BOLEH };
+  module.exports = { periksaKiriman_: periksaKiriman_, ringkas_: ringkas_, EVENT_BOLEH: EVENT_BOLEH, bacaTiket_: bacaTiket_, bolehTiket_: bolehTiket_ };
 }

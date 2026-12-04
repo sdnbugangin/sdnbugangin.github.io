@@ -304,6 +304,7 @@ nav button{font-weight:700}
       <button data-l="jurnal"><i>📒</i>Jurnal</button>
       <button data-l="koku"><i>🌱</i>Kokurikuler</button>
       <button data-l="ks" id="menu-ks" class="hidden"><i>🧭</i>Ruang KS</button>
+      <button data-l="pai" id="menu-pai" class="hidden" title="Dashboard Belajar PAI"><i>📗</i>Belajar PAI</button>
     </nav>
 
     <!-- Hari Ini -->
@@ -509,6 +510,7 @@ function mulai(){
   $('#l-masuk').classList.add('hidden'); $('#l-isi').classList.remove('hidden');
   $('#u-nama').textContent = GURU.nama;
   $('#menu-ks').classList.toggle('hidden', GURU.peran !== 'Kepala Sekolah');
+  $('#menu-pai').classList.toggle('hidden', !(GURU.peran === 'Kepala Sekolah' || (GURU.peran === 'Guru Mapel' && /PAI|Agama Islam/i.test(GURU.mapel || ''))));
   $('#u-peran').textContent = GURU.peran + (GURU.peran === 'Guru Kelas' ? ' ' + GURU.kelas.join(', ') : GURU.peran === 'Guru Mapel' ? ' · ' + GURU.mapel : '');
   const opsiKelas = ROMAWI.map(k => '<option value="' + k + '">Kelas ' + k + '</option>').join('');
   $('#h-kelas').innerHTML = '<option value="">Jadwal saya</option>' + opsiKelas;
@@ -738,7 +740,7 @@ $('#kk-kirim').addEventListener('click', async e => {
   pesan('#m-koku', r.pesan, r.ok);
   if (r.ok) $('#kk-ket').textContent = 'Terakhir dikirim: ' + r.terakhirKirim + '.';
 });
-$('#menu').addEventListener('click', e => { const l = e.target.closest('button')?.dataset.l; if (!l) return; if (l === 'rpp') return bukaRPP(''); buka(l); });
+$('#menu').addEventListener('click', e => { const l = e.target.closest('button')?.dataset.l; if (!l) return; if (l === 'rpp') return bukaRPP(''); if (l === 'pai') return bukaPAI(); buka(l); });
 
 /* ---------- RPP SUPER (aplikasi terpisah, dibuka di tab baru dengan tiket) ---------- */
 document.addEventListener('visibilitychange', () => {
@@ -754,6 +756,19 @@ async function bukaRPP(unit){
   const r = await api({ aksi: 'tiketRPP', sesi: SESI, unit });
   if (!r.ok) { if (w) w.close(); return alert(r.pesan || 'Gagal membuka RPP SUPER.'); }
   if (w) w.location = r.url; else location.href = r.url;
+}
+
+/* ---------- Dashboard Belajar PAI (halaman pai/guru.html, masuk dengan tiket yang sama dengan RPP SUPER) ---------- */
+async function bukaPAI(){
+  if (RPP_MEMBUKA) return;
+  RPP_MEMBUKA = true; setTimeout(() => { RPP_MEMBUKA = false; }, 5000);
+  const w = window.open('about:blank', '_blank');
+  if (w) w.document.write('<p style="font-family:sans-serif;padding:24px">Membuka Dashboard Belajar PAI…</p>');
+  const r = await api({ aksi: 'tiketRPP', sesi: SESI, unit: '' });
+  const t = r.ok && (String(r.url).match(/[?&]tiket=([^&]+)/) || [])[1];
+  if (!t) { if (w) w.close(); return alert(r.pesan || 'Gagal membuka Dashboard Belajar PAI.'); }
+  const url = new URL('../pai/guru.html', location.href).href + '#tiket=' + t;
+  if (w) w.location = url; else location.href = url;
 }
 
 /* ---------- Hari Ini ---------- */

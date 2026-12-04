@@ -68,3 +68,39 @@ test('ringkasan: langkah, buka materi, riwayat nilai, butir salah, simulasi, pos
   assert.equal(h.rataMateri.m1.persen, Math.round((9 / 12 * 100 + 100) / 2));
   assert.equal(P.ringkas_(b, 0).siswa.length, 3); // semua kelas, IPAS tetap tidak ikut
 });
+
+// ---------- tiket dari Dashboard Guru (tiruan Utilities dengan crypto; rahasia buatan) ----------
+const crypto = require('node:crypto');
+global.Utilities = {
+  computeHmacSha256Signature: (isi, k) => [...crypto.createHmac('sha256', k).update(isi).digest()].map(b => (b > 127 ? b - 256 : b)),
+  base64DecodeWebSafe: s => [...Buffer.from(s, 'base64url')],
+  newBlob: b => ({ getDataAsString: () => Buffer.from(b.map(x => x & 0xff)).toString('utf8') })
+};
+const RAHASIA = 'rahasia-uji-buatan';
+function buatTiket(o, k) { // sama dengan tiketRPP_ di Program Terintegrasi
+  const isi = Buffer.from(JSON.stringify(o)).toString('base64').replace(/\+/g, '-').replace(/\//g, '_');
+  return isi + '.' + crypto.createHmac('sha256', k || RAHASIA).update(isi).digest('hex');
+}
+const T = NOW.getTime();
+
+test('tiket sah dibaca; tiket palsu, kedaluwarsa, atau tanpa rahasia ditolak', () => {
+  const ok = buatTiket({ n: 'Guru Contoh', p: 'Guru Mapel', k: [], e: T + 3600e3 });
+  assert.deepEqual(P.bacaTiket_(ok, RAHASIA, T), { nama: 'Guru Contoh', peran: 'Guru Mapel' });
+  assert.equal(P.bacaTiket_(buatTiket({ n: 'X', p: 'Guru Mapel', e: T + 3600e3 }, 'kunci-lain'), RAHASIA, T), null);
+  assert.equal(P.bacaTiket_(buatTiket({ n: 'X', p: 'Guru Mapel', e: T - 1 }), RAHASIA, T), null);
+  assert.equal(P.bacaTiket_(ok, '', T), null);
+  assert.equal(P.bacaTiket_('bukan.tiket', RAHASIA, T), null);
+  const [isi, ttd] = ok.split('.'); // isi diubah → tanda tangan tidak cocok
+  assert.equal(P.bacaTiket_(isi.slice(0, -2) + 'AA.' + ttd, RAHASIA, T), null);
+});
+
+test('siapa boleh membuka Dashboard PAI lewat tiket', () => {
+  const ks = { nama: 'Kepala Contoh', peran: 'Kepala Sekolah' }, pai = { nama: 'Guru PAI Contoh', peran: 'Guru Mapel' },
+    pjok = { nama: 'Guru PJOK Contoh', peran: 'Guru Mapel' }, kelas = { nama: 'Guru Kelas Contoh', peran: 'Guru Kelas' };
+  assert.equal(P.bolehTiket_(ks, 'Guru PAI Contoh'), true);
+  assert.equal(P.bolehTiket_(pai, ' guru pai contoh , Lain'), true);
+  assert.equal(P.bolehTiket_(pjok, 'Guru PAI Contoh'), false);
+  assert.equal(P.bolehTiket_(kelas, ''), false);
+  assert.equal(P.bolehTiket_(pjok, ''), true); // daftar kosong → semua Guru Mapel
+  assert.equal(P.bolehTiket_(null, ''), false);
+});
