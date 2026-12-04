@@ -360,7 +360,7 @@ const icon=(i,c='#0e6b52')=>`<svg viewBox="0 0 40 40" width="44" height="44" ari
 
 /* ============ SIMPAN ============ */
 /* Siswa yang masuk diingat di perangkat. Kemajuan disimpan per siswa (beberapa anak bisa memakai HP yang sama). */
-const PAI_API='';      // alamat server Belajar PAI (Apps Script /exec). Kosong = catatan disimpan dulu di perangkat.
+const PAI_API='https://script.google.com/macros/s/AKfycbzJVE9r_dDAVKHdfHTfTjTAGECWeT2RhPSiz7QUgIICLnEHkGXty14K7AVazQNN-E__/exec';      // alamat server Belajar PAI (Apps Script /exec). Kosong = catatan disimpan dulu di perangkat.
 const PANTAU_API='https://script.google.com/macros/s/AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_/exec';
 const KELAS_ADA=[3];    // kelas yang materinya sudah tersedia
 let SISWA=null;try{SISWA=JSON.parse(localStorage.getItem('paiSiswa')||'null')}catch(e){SISWA=null}
