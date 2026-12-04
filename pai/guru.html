@@ -58,11 +58,13 @@
   var PAI_API = 'https://script.google.com/macros/s/AKfycbzJVE9r_dDAVKHdfHTfTjTAGECWeT2RhPSiz7QUgIICLnEHkGXty14K7AVazQNN-E__/exec';  // alamat server Belajar PAI (sama dengan di index.html)
   var PANTAU_API = 'https://script.google.com/macros/s/AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_/exec';
   var MATERI_KELAS = {
+    2: [['m1','Huruf Hijaiyah Bersambung'],['m2','Q.S. An-Nas dan Al-Falaq'],['m3','Asmaulhusna'],['m4','Hidup Bersih dan Sehat'],['m5','Salat Fardu'],['m6','Kisah Nabi Nuh a.s.']],
     3: [['m1', 'Q.S. Al-Kausar'], ['m2', 'Hukum Bacaan Mad'], ['m3', 'Sifat Wajib, Mustahil, Jaiz Allah'], ['m4', 'Perilaku Terpuji'], ['m5', 'Azan & Ikamah'], ['m6', 'Kisah Nabi Muhammad saw.']],
     4: [['m1', 'Q.S. An-Nasr'], ['m2', 'Idgham Bighunnah'], ['m3', 'Asmaul Husna'], ['m4', 'Akhlak terhadap Keluarga'], ['m5', 'Salat Sunah'], ['m6', 'Kisah Nabi Periode Makkah']],
-    5: [['m1', 'Q.S. al-‘Asr'], ['m2', 'Hukum Bacaan Mim Sukun'], ['m3', 'Asmaulhusna'], ['m4', 'Ikhtiar, Doa, dan Tawakal'], ['m5', 'Ibadah Puasa'], ['m6', 'Hijrah dan Masyarakat Madinah']]
+    5: [['m1', 'Q.S. al-‘Asr'], ['m2', 'Hukum Bacaan Mim Sukun'], ['m3', 'Asmaulhusna'], ['m4', 'Ikhtiar, Doa, dan Tawakal'], ['m5', 'Ibadah Puasa'], ['m6', 'Hijrah dan Masyarakat Madinah']],
+    6: [['m1','Q.S. Al-Insyirah'],['m2','Hukum Bacaan Ghunnah'],['m3','Asmaul Husna'],['m4','Akhlak terhadap Tetangga'],['m5','Zakat, Infak, dan Sedekah'],['m6','Khulafaur Rasyidin']]
   };
-  var JUMLAH_SIM = { 3: 37, 4: 45, 5: 45 }; // jumlah soal simulasi = jumlah nomor kisi-kisi
+  var JUMLAH_SIM = { 2: 35, 3: 37, 4: 45, 5: 45, 6: 45 }; // jumlah soal simulasi = jumlah nomor kisi-kisi
   var MATERI = MATERI_KELAS[3];
   function aturKelas() { MATERI = MATERI_KELAS[st.kelas] || MATERI_KELAS[3]; }
   function nSim() { return JUMLAH_SIM[st.kelas] || 37; }
