@@ -57,12 +57,19 @@
   'use strict';
   var PAI_API = 'https://script.google.com/macros/s/AKfycbzJVE9r_dDAVKHdfHTfTjTAGECWeT2RhPSiz7QUgIICLnEHkGXty14K7AVazQNN-E__/exec';  // alamat server Belajar PAI (sama dengan di index.html)
   var PANTAU_API = 'https://script.google.com/macros/s/AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_/exec';
-  var MATERI = [['m1', 'Q.S. Al-Kausar'], ['m2', 'Hukum Bacaan Mad'], ['m3', 'Sifat Wajib, Mustahil, Jaiz Allah'], ['m4', 'Perilaku Terpuji'], ['m5', 'Azan & Ikamah'], ['m6', 'Kisah Nabi Muhammad saw.']];
+  var MATERI_KELAS = {
+    3: [['m1', 'Q.S. Al-Kausar'], ['m2', 'Hukum Bacaan Mad'], ['m3', 'Sifat Wajib, Mustahil, Jaiz Allah'], ['m4', 'Perilaku Terpuji'], ['m5', 'Azan & Ikamah'], ['m6', 'Kisah Nabi Muhammad saw.']],
+    4: [['m1', 'Q.S. An-Nasr'], ['m2', 'Idgham Bighunnah'], ['m3', 'Asmaul Husna'], ['m4', 'Akhlak terhadap Keluarga'], ['m5', 'Salat Sunah'], ['m6', 'Kisah Nabi Periode Makkah']]
+  };
+  var JUMLAH_SIM = { 3: 37, 4: 45 }; // jumlah soal simulasi = jumlah nomor kisi-kisi
+  var MATERI = MATERI_KELAS[3];
+  function aturKelas() { MATERI = MATERI_KELAS[st.kelas] || MATERI_KELAS[3]; }
+  function nSim() { return JUMLAH_SIM[st.kelas] || 37; }
   var NAMA_EVENT = { masuk: 'masuk', buka_materi: 'buka', selesai_baca: 'selesai baca', selesai_hafal: 'selesai hafal', buka_kartu_hafalan: 'kartu hafalan', mulai_soal: 'mulai soal', selesai_soal: 'koreksi', selesai_simulasi: 'simulasi', keluar: 'keluar' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var st = { pin: '', tiket: '', kelas: 3, data: null, nama: {}, daftar: [] };
-  function namaMateri(id) { if (id === 'simulasi') return 'Simulasi 37 soal'; var m = MATERI.filter(function (x) { return x[0] === id; })[0]; return m ? (MATERI.indexOf(m) + 1) + '. ' + m[1] : (id || '-'); }
+  function namaMateri(id) { if (id === 'simulasi') return 'Simulasi ' + nSim() + ' soal'; var m = MATERI.filter(function (x) { return x[0] === id; })[0]; return m ? (MATERI.indexOf(m) + 1) + '. ' + m[1] : (id || '-'); }
   function waktu(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
   function menit(dt) { return dt ? Math.round(dt / 60) + ' mnt' : '-'; }
   function post(url, data) {
@@ -87,7 +94,7 @@
     var pin = $('pin').value.trim(); if (!pin) { $('msg').textContent = 'Isi PIN.'; return; }
     st.pin = pin; muat();
   }
-  function muat() {
+  function muat() { aturKelas();
     $('layar').innerHTML = '<p class="hint">Memuat data kelas ' + st.kelas + '…</p>';
     Promise.all([post(PAI_API, { aksi: 'dasbor', pin: st.pin, tiket: st.tiket, kelas: st.kelas }), post(PANTAU_API, { aksi: 'daftarKelas' })]).then(function (h) {
       var d = h[0], p = h[1];
@@ -129,9 +136,9 @@
         }).join('') + '<td>' + (x && x.sim.best != null ? x.sim.best + '/' + x.sim.total : '–') + '</td><td class="kiri">' + (x && x.posisi ? esc(namaMateri(x.posisi.materi)) + ' · ' + esc(x.posisi.langkah) : (x ? 'beranda' : '<span class="no">belum mulai</span>')) + '</td><td>' + (x ? esc(waktu(x.terakhir)) : '–') + '</td></tr>';
       }).join('') + '</table></div><div id="detail"></div>', true);
     // 3. Analisis butir
-    var butir = []; for (var n = 1; n <= 37; n++) { var b = d.butir[n] || { benar: 0, salah: 0 }; butir.push({ n: n, b: b, p: b.benar + b.salah ? Math.round(b.salah / (b.benar + b.salah) * 100) : null }); }
+    var butir = []; for (var n = 1; n <= nSim(); n++) { var b = d.butir[n] || { benar: 0, salah: 0 }; butir.push({ n: n, b: b, p: b.benar + b.salah ? Math.round(b.salah / (b.benar + b.salah) * 100) : null }); }
     var urut = butir.filter(function (x) { return x.p != null; }).sort(function (a, b) { return b.p - a.p || b.b.salah - a.b.salah; });
-    h += bagian('🔎 Analisis butir soal (kisi-kisi 1–37)', tanya('butir', '<ul><li>Dihitung dari centang <b>Benar/Belum tepat</b> siswa pada setiap soal, dari latihan materi dan simulasi.</li><li>Urutan teratas = nomor kisi-kisi yang paling sering salah. Cocok untuk diulas bersama di kelas.</li></ul>') +
+    h += bagian('🔎 Analisis butir soal (kisi-kisi 1–' + nSim() + ')', tanya('butir', '<ul><li>Dihitung dari centang <b>Benar/Belum tepat</b> siswa pada setiap soal, dari latihan materi dan simulasi.</li><li>Urutan teratas = nomor kisi-kisi yang paling sering salah. Cocok untuk diulas bersama di kelas.</li></ul>') +
       (urut.length ? '<div class="gulir"><table><tr><th>No. kisi-kisi</th><th>Salah</th><th>Benar</th><th style="min-width:140px">% salah</th></tr>' + urut.map(function (x) {
         return '<tr><td><b>' + x.n + '</b></td><td>' + x.b.salah + '</td><td>' + x.b.benar + '</td><td><div class="batang"><i style="width:' + x.p + '%"></i></div>' + x.p + '%</td></tr>';
       }).join('') + '</table></div>' : '<p class="hint">Belum ada soal yang dikoreksi.</p>'), false);
@@ -167,7 +174,7 @@
           (x.riwayat.length ? x.riwayat.join(' → ') : '–') + '</td><td>' + (x.best != null ? x.best + '/' + x.total : '–') + '</td><td>' + (x.last != null ? x.last + '/' + x.total : '–') + '</td><td>' + (x.salah.length ? esc(x.salah.join(', ')) : '–') + '</td></tr>';
       }).join('') + '</table></div>' +
       jawabTerakhir(s) +
-      '<p><b>Simulasi 37 soal:</b> ' + (s.sim.riwayat.length ? s.sim.riwayat.join(' → ') + ' (terbaik ' + s.sim.best + '/' + s.sim.total + ')' + (s.sim.salah.length ? '; nomor salah terakhir: ' + esc(s.sim.salah.join(', ')) : '') : 'belum dicoba') + '</p>' +
+      '<p><b>Simulasi ' + nSim() + ' soal:</b> ' + (s.sim.riwayat.length ? s.sim.riwayat.join(' → ') + ' (terbaik ' + s.sim.best + '/' + s.sim.total + ')' + (s.sim.salah.length ? '; nomor salah terakhir: ' + esc(s.sim.salah.join(', ')) : '') : 'belum dicoba') + '</p>' +
       '<details><summary style="cursor:pointer;font-weight:800;color:var(--g)">🕘 Riwayat kegiatan (' + s.jejak.length + ')</summary><ol class="jejak">' + s.jejak.slice().reverse().map(function (j) {
         var t = NAMA_EVENT[j.e] || j.e, dd = j.d || {};
         var ket = dd.materi ? ' ' + namaMateri(dd.materi) : '';
