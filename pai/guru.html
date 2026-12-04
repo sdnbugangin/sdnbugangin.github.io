@@ -61,7 +61,7 @@
   var NAMA_EVENT = { masuk: 'masuk', buka_materi: 'buka', selesai_baca: 'selesai baca', selesai_hafal: 'selesai hafal', buka_kartu_hafalan: 'kartu hafalan', mulai_soal: 'mulai soal', selesai_soal: 'koreksi', selesai_simulasi: 'simulasi', keluar: 'keluar' };
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var st = { pin: '', kelas: 3, data: null, nama: {}, daftar: [] };
+  var st = { pin: '', tiket: '', kelas: 3, data: null, nama: {}, daftar: [] };
   function namaMateri(id) { if (id === 'simulasi') return 'Simulasi 37 soal'; var m = MATERI.filter(function (x) { return x[0] === id; })[0]; return m ? (MATERI.indexOf(m) + 1) + '. ' + m[1] : (id || '-'); }
   function waktu(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
   function menit(dt) { return dt ? Math.round(dt / 60) + ' mnt' : '-'; }
@@ -75,8 +75,10 @@
 
   function tampilMasuk(galat) {
     $('layar').innerHTML = '<div class="kartu"><h2>🔐 Masuk Dashboard Guru PAI</h2><p class="hint" style="margin:4px 0 0">Khusus guru PAI dan admin sekolah. PIN diberikan Kepala Sekolah.</p>' +
+      '<p style="margin:10px 0 0"><a class="btn" href="../guru/">👩‍🏫 Masuk lewat Dashboard Guru</a></p><p class="hint" style="margin:6px 0 0">Masuk Dashboard Guru, lalu tekan <b>📗 Dashboard Belajar PAI</b>. Tidak perlu PIN.</p>' +
+      '<details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Masuk dengan PIN Guru PAI (cadangan)</summary>' +
       '<label for="pin">PIN Guru PAI</label><input id="pin" type="password" autocomplete="off" style="width:100%">' +
-      '<button class="btn" id="masuk" style="margin-top:12px">Masuk</button><div class="msg err" id="msg">' + esc(galat || '') + '</div>' +
+      '<button class="btn" id="masuk" style="margin-top:12px">Masuk</button></details><div class="msg err" id="msg">' + esc(galat || '') + '</div>' +
       (PAI_API ? '' : '<p class="msg err">Server Belajar PAI belum dipasang.</p>') + '</div>';
     $('pin').onkeydown = function (e) { if (e.key === 'Enter') masuk(); };
     $('masuk').onclick = masuk;
@@ -87,9 +89,9 @@
   }
   function muat() {
     $('layar').innerHTML = '<p class="hint">Memuat data kelas ' + st.kelas + '…</p>';
-    Promise.all([post(PAI_API, { aksi: 'dasbor', pin: st.pin, kelas: st.kelas }), post(PANTAU_API, { aksi: 'daftarKelas' })]).then(function (h) {
+    Promise.all([post(PAI_API, { aksi: 'dasbor', pin: st.pin, tiket: st.tiket, kelas: st.kelas }), post(PANTAU_API, { aksi: 'daftarKelas' })]).then(function (h) {
       var d = h[0], p = h[1];
-      if (!d.ok) { st.pin = ''; return tampilMasuk(d.pesan); }
+      if (!d.ok) { st.pin = ''; if (d.tiket) { st.tiket = ''; try { sessionStorage.removeItem('paiTiket'); } catch (e) {} } return tampilMasuk(d.pesan); }
       st.data = d; st.nama = {}; st.daftar = [];
       ((p && p.kelas) || []).forEach(function (r) {
         var k = Number((String(r.nama).match(/\d+/) || [])[0]);
@@ -137,7 +139,7 @@
     pasangTanya();
     $('kelas').onchange = function () { st.kelas = Number(this.value); muat(); };
     $('muat').onclick = muat;
-    $('keluar').onclick = function () { st.pin = ''; st.data = null; tampilMasuk(); };
+    $('keluar').onclick = function () { st.pin = ''; st.tiket = ''; try { sessionStorage.removeItem('paiTiket'); } catch (e) {} st.data = null; tampilMasuk(); };
     $('csv').onclick = function () { unduh(semua); };
     document.querySelectorAll('tr.klik').forEach(function (tr) { tr.onclick = function () { detail(tr.getAttribute('data-id')); }; });
   }
@@ -187,7 +189,11 @@
     a.download = 'PAI-Sumatif-Kelas-' + st.kelas + '.csv'; a.click();
   }
 
-  tampilMasuk();
+  /* Dibuka dari Dashboard Guru: guru.html#tiket=… (tiket 6 jam). Tiket disimpan untuk tab ini saja, lalu dihapus dari alamat. */
+  var m = location.hash.match(/tiket=([A-Za-z0-9_.=-]+)/);
+  if (m) { st.tiket = decodeURIComponent(m[1]); try { sessionStorage.setItem('paiTiket', st.tiket); } catch (e) {} history.replaceState(null, '', location.pathname); }
+  else { try { st.tiket = sessionStorage.getItem('paiTiket') || ''; } catch (e) {} }
+  if (st.tiket && PAI_API) muat(); else tampilMasuk();
   window.PAI_GURU = { st: st };
 })();
 </script>
