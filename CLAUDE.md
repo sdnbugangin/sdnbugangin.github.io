@@ -12,7 +12,7 @@ Situs statis GitHub Pages. Layanan yang butuh data berjalan sebagai aplikasi Goo
 | Update Nomor WA | `1UPX-pcnR8qEpkcUI0EqBqcRh1Bju3D_n5z8bp09h2UPZDWE5RlW69Kng` | `AKfycbxYn87T_TmCMIT30VdE7M_zNERwLIxMin_ILewdt2OT4_z4fu9MviA5mQmTmJ3szYHD` | — |
 | Pantau Belajar Anak | `15Zy0e4sRWSmcld2FV7Y_9PVoamAhmB7m3qjCZ2j_XGnQp-xZXs_x22YL` | `AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_` | spreadsheet DB Pantau Belajar SD N Bugangin (dibuat `setupAwal()`); membaca spreadsheet rapor sekolah |
 | Pendampingan Pengimbasan (`pengimbasan/pendampingan.html`) | `1lVU0xGtFvvvAJWGKwZYT60SyOyIUJbs24G5LvrlhI6-t-FTYCFgOEnT-` | `AKfycbwHX2UisnVP8LKwDJIykvd10W8Jz-Mma-Tw84mT3uPmBc78-zLQD3lsQEN7JsUtA8Wx` | spreadsheet Data Pendampingan Pengimbasan (terikat); kata sandi bersama di kode server (bukan di repo); aksi `ambilLaporan` untuk unduh laporan Word |
-| Belajar PAI (`pai/`, Dashboard `pai/guru.html`) | `12TG1Sm7spi3HGaCgQIkBGU-D0CGiyzJ5lM0erkKGl8FXqE2I__nLVBuf` | `AKfycbzJVE9r_dDAVKHdfHTfTjTAGECWeT2RhPSiz7QUgIICLnEHkGXty14K7AVazQNN-E__` | spreadsheet DB Belajar PAI SD N Bugangin (dibuat `setupAwal()`, sheet Aktivitas + Pengaturan berisi PIN Guru PAI, bukan di repo); daftar nama dari Pantau `daftarKelas` (hanya baca); kode `pai/apps-script/Kode.gs`, tes `node --test pai/tes/*.test.js` |
+| Belajar PAI (`pai/`, Dashboard `pai/guru.html`) | `12TG1Sm7spi3HGaCgQIkBGU-D0CGiyzJ5lM0erkKGl8FXqE2I__nLVBuf` | `AKfycbzJVE9r_dDAVKHdfHTfTjTAGECWeT2RhPSiz7QUgIICLnEHkGXty14K7AVazQNN-E__` | spreadsheet DB Belajar PAI SD N Bugangin (dibuat `setupAwal()`, sheet Aktivitas + Pengaturan berisi PIN Guru PAI cadangan dan Nama Guru PAI, bukan di repo); Dashboard PAI dibuka dari tombol 📗 Belajar PAI di Dashboard Guru dengan tiket `tiketRPP` (Rahasia.js hanya di proyek Apps Script); daftar nama dari Pantau `daftarKelas` (hanya baca); kode `pai/apps-script/Kode.gs`, tes `node --test pai/tes/*.test.js` |
 
 ## Mengubah kode Apps Script lewat clasp
 
@@ -101,7 +101,7 @@ Perbarui tabel ini setiap kali memasang versi baru. Petugas Pemelihara membandin
 | Program Terintegrasi | @19 (Kirim kokurikuler selalu menulis 4 kegiatan dan 5 subdimensi, capaian hanya dari pengamatan; titik kembali @18) | 28/11/2026 |
 | RPP SUPER | @13 | 21/11/2026 |
 | Pendampingan Pengimbasan | @5 (unduh laporan Word per kunjungan; titik kembali @4) | 04/12/2026 |
-| Belajar PAI | @1 (aplikasi baru, tayang 4 Des 2026; tanpa titik kembali) | 04/12/2026 |
+| Belajar PAI | @2 (masuk lewat tiket Dashboard Guru, `Rahasia.js` sama dengan Program Terintegrasi; titik kembali @1) | 04/12/2026 |
 
 ## Arsip kode
 

@@ -96,6 +96,13 @@ mark{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 3px;box
 .opts li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
 .opts li .ar{font-size:1.45em;line-height:1.6}
 .opts li.right{border-color:var(--g);background:var(--gl)}.opts li.right b{background:var(--g);color:#fff}
+.opts li.wrong{border-color:var(--red);background:light-dark(#fdecec,#3a1818)}.opts li.wrong b{background:var(--red);color:#fff}
+.opts.klik li{cursor:pointer;min-height:56px;transition:transform .1s}.opts.klik li:active{transform:scale(.98)}
+.opts.klik li.pilih{border-color:var(--b,#2563eb);background:light-dark(#e8f0ff,#16233d);box-shadow:0 0 0 3px light-dark(#bfd3ff,#24406e)}.opts.klik li.pilih b{background:var(--b,#2563eb);color:#fff}
+.hasil-jwb{font-weight:800;margin:10px 0 0;font-size:1.05em}.hasil-jwb .ok{color:var(--g)}.hasil-jwb .x{color:var(--red)}
+.rekap-jwb{width:100%;border-collapse:collapse;margin:12px 0;text-align:left}.rekap-jwb td,.rekap-jwb th{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}.rekap-jwb .ar{font-size:1.2em}
+.ketik{width:100%;font:inherit;font-size:clamp(18px,2vw,22px);padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);margin-top:14px}.ketik:focus{outline:3px solid var(--gl);border-color:var(--g)}textarea.ketik{min-height:140px;resize:vertical}
+.lompat{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.lompat button{border:2px solid var(--red);background:var(--paper);color:var(--red);border-radius:10px;padding:6px 12px;font-weight:800;min-height:44px}
 .blank{display:inline-block;min-width:120px;border-bottom:3px dotted var(--soft)}
 .qt td,.qt th{border:1px solid var(--line);text-align:center}
 .split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"src q" "src a";grid-template-rows:auto 1fr;column-gap:18px;align-items:start}.sp-src{grid-area:src}.sp-q{grid-area:q}.sp-a{grid-area:a}.sp-a .ans:first-child{margin-top:14px}
@@ -377,10 +384,10 @@ let R=null; // run state
 function home(){
   R=null;LASTM=null;document.getElementById('topr').textContent='Semester 1 · 2026/2027';
   const nm=DB.nama||'';
-  app.innerHTML=`<section class="band hero"><div><h1>Assalamu'alaikum${nm?', '+esc(nm):''}!</h1><p>Ada <b>6 materi</b> untuk asesmen semester ini. Setiap materi punya 4 langkah, persis seperti bermain Si Raja.</p>
-  <div class="flow"><span>1 Baca</span><span>2 Trik hafal</span><span>3 Jawab di buku</span><span>4 Koreksi sendiri</span></div>
+  app.innerHTML=`<section class="band hero"><div><h1>Assalamu'alaikum${nm?', '+esc(nm):''}!</h1><p>Ada <b>6 materi</b> untuk asesmen semester ini. Kamu boleh langsung mengerjakan soal. Baca dan Trik Hafal membantu bila ingin belajar dulu.</p>
+  <div class="flow"><span>1 Baca</span><span>2 Trik hafal</span><span>3 Ketuk jawaban</span><span>4 Pembahasan</span></div>
   ${(()=>{const i=M.findIndex((m,k)=>nextStep(k));if(i<0)return `<button class="resume" data-sim="1"><span>${crown().replace('class="big"','width="44" height="44"')}</span><span><b>Semua materi selesai!</b>Coba Simulasi Asesmen 37 soal ▶</span></button>`;const n=nextStep(i);
-   return `<button class="resume" id="resume" data-i="${i}" data-g="${n}">${icon(i)}<span><b>${Object.keys(DB).some(k=>k[0]==='m')?'Lanjutkan belajar':'Mulai belajar'} ▶</b>Materi ${i+1}: ${M[i].judul} · ${({baca:'Baca',hafal:'Trik Hafal',soal:'Jawab di Buku'})[n]}</span></button>`})()}
+   return `<button class="resume" id="resume" data-i="${i}" data-g="${n}">${icon(i)}<span><b>${Object.keys(DB).some(k=>k[0]==='m')?'Lanjutkan belajar':'Mulai belajar'} ▶</b>Materi ${i+1}: ${M[i].judul} · ${({baca:'Baca',hafal:'Trik Hafal',soal:'Kerjakan Soal'})[n]}</span></button>`})()}
   <p class="siapa">Masuk sebagai <b>${esc(SISWA?SISWA.nama:'')}</b> · Kelas ${SISWA?SISWA.kelas:''} <button type="button" class="link" id="ganti">Bukan aku? Ganti nama</button></p></div>
   <svg viewBox="0 0 360 230" role="img" aria-label="Peta enam pos belajar" style="width:100%;max-height:260px">
    <path d="M30 190 C90 190 80 120 150 120 S220 190 280 160 S330 60 250 50 S120 70 90 40" fill="none" stroke="var(--g)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
@@ -392,7 +399,7 @@ function home(){
    <div class="pills"><span class="pill ${d.baca?'ok':''}">Baca</span><span class="pill ${d.hafal?'ok':''}">Hafal</span><span class="pill ${d.best!=null?'ok':''}">Soal${d.best!=null?' '+d.best+'/'+d.total:''}</span>${s!=null?`<span class="stars" aria-label="bintang">${'★'.repeat(s>=90?3:s>=70?2:1)}</span>`:''}</div></button>`}).join('')}
    <button class="card sim" data-sim="1"><div class="no">37</div><div style="flex:1;min-width:200px"><h3>Simulasi Asesmen Sumatif</h3><p>37 soal persis urutan kisi-kisi: 25 pilihan ganda, 10 isian, 2 uraian. Kerjakan setelah semua materi selesai.</p></div><span class="pill">${DB.sim?'Terakhir '+DB.sim.best+'/'+DB.sim.total:'Belum dicoba'}</span></button></div>
   <details class="ortu"><summary>Untuk Ayah dan Bunda: peta kisi-kisi dan cara pakai</summary>
-   <p>Anak membaca materi, berlatih trik hafalan, lalu menulis jawaban di buku tulis. Setelah semua soal selesai, layar pembahasan menyorot jawaban dengan warna kuning di bacaan, dan anak mencentang sendiri jawaban yang benar. Kendali: tombol Lanjut, panah kanan atau spasi; Kembali atau panah kiri; huruf F untuk layar penuh di PID.</p>
+   <p>Anak boleh langsung mengerjakan soal dengan mengetuk jawaban (bacaan dan trik hafal tersedia untuk belajar dulu). Setelah semua soal selesai, pembahasan menampilkan jawaban anak dan jawaban yang benar satu per satu, dengan sorotan kuning di bacaan. Soal uraian ditulis di buku dan dicentang sendiri. Kendali: tombol Lanjut, panah kanan atau spasi; Kembali atau panah kiri; huruf F untuk layar penuh di PID.</p>
    <div class="scroll"><table><tr><th>Materi</th><th>Nomor soal kisi-kisi</th><th>Sumber bacaan</th></tr>${M.map((m,i)=>`<tr><td>${i+1}. ${m.judul}</td><td>${m.kisi}</td><td>${m.src}</td></tr>`).join('')}</table></div>
    <p style="font-size:15px;color:var(--soft)">Catatan: bacaan utama mengikuti Rangkuman Materi PAI Kelas III dari guru kelas (kalimat, istilah, dan contoh tokohnya sama). Bagian bertanda “Tambahan” atau “Pengayaan” diambil dari buku SIBI PAI Kelas III edisi 2022 (Bab II dan Bab V) atau teks Al-Qur’an standar, sebagai pelengkap saja. Kisi-kisi nomor 3–5 menyebut halaman 2 naskah tidak terlampir, jadi soal nomor itu dibuat dari indikatornya. Murattal Al-Kausar bisa didengar di <a href="https://quran.com/108">quran.com/108</a>.</p>
    <button class="link" id="reset">Hapus semua catatan kemajuan di perangkat ini</button></details></section>`;
@@ -407,14 +414,14 @@ function home(){
 /* ============ HALAMAN MATERI ============ */
 function materi(i){
   R=null;const m=M[i],d=st(m.id);if(LASTM!==i)lapor('buka_materi',{materi:m.id});LASTM=i;document.getElementById('topr').textContent='Materi '+(i+1)+' dari 6';
-  const canSoal=d.baca&&d.hafal,nx=nextStep(i);
+  const canSoal=true,nx=nextStep(i);
   app.innerHTML=`<section class="band"><button class="link" id="back">← Beranda (semua materi)</button>
   <div class="mhead">${icon(i)}<div><h1>${m.judul}</h1><p style="margin:.2em 0;color:var(--soft)">${m.sub}</p><span class="src">${m.src}</span> <span class="src">Kisi-kisi no. ${m.kisi}</span></div></div>
   <div class="steps">
    <button class="step ${d.baca?'done':''} ${nx==='baca'?'here':''}" data-go="baca"><span class="n">1</span><b>Baca</b><span>${m.bacaan.length} halaman bacaan</span></button>
    <button class="step ${d.hafal?'done':''} ${nx==='hafal'?'here':''}" data-go="hafal"><span class="n">2</span><b>Trik Hafal</b><span>${m.hafal.length} trik + tulisan Arab</span></button>
-   <button class="step ${d.best!=null?'done':''} ${nx==='soal'?'here':''}" data-go="soal" ${canSoal?'':'disabled'}><span class="n">3</span><b>Jawab di Buku</b><span>${canSoal?m.soal.length+' soal, satu per satu':'🔒 Selesaikan langkah 1 dan 2 dulu'}</span></button>
-   <button class="step" data-go="koreksi" ${d.soal?'':'disabled'}><span class="n">4</span><b>Koreksi</b><span>${d.best!=null?'Nilai terbaik '+d.best+'/'+d.total:d.soal?'Cari jawaban di bacaan':'🔒 Setelah mengerjakan soal'}</span></button>
+   <button class="step ${d.best!=null?'done':''} ${nx==='soal'?'here':''}" data-go="soal" ${canSoal?'':'disabled'}><span class="n">3</span><b>Kerjakan Soal</b><span>${m.soal.length} soal, ketuk jawabanmu</span></button>
+   <button class="step" data-go="koreksi" ${d.soal?'':'disabled'}><span class="n">4</span><b>Pembahasan</b><span>${d.best!=null?'Nilai terbaik '+d.best+'/'+d.total+' · lihat jawabanmu':d.soal?'Lihat jawabanmu':'🔒 Setelah mengerjakan soal'}</span></button>
   </div>
   ${canSoal?'':'<p style="color:var(--soft)">Soal terbuka setelah kamu selesai membaca dan berlatih trik hafal. <button class="link" id="force">Orang tua: buka sekarang</button></p>'}
   <nav class="mnav">${i>0?`<button class="btn ghost" data-mm="${i-1}">◀ Materi ${i}</button>`:'<span></span>'}<button class="btn ghost" id="home2">⌂ Beranda</button>${i<5?`<button class="btn ghost" data-mm="${i+1}">Materi ${i+2} ▶</button>`:'<span></span>'}</nav>
@@ -427,20 +434,109 @@ function materi(i){
   window.scrollTo(0,0);
 }
 
+/* ============ JAWAB DENGAN KLIK ============
+   Pilihan ganda: A–D seperti biasa. Isian: 3 tombol (jawaban benar + 2 pengecoh dari istilah materi yang sama).
+   Uraian: tetap ditulis di buku, dikoreksi sendiri di pembahasan. */
+const PENGECOH={
+ 'Lengkapilah potongan ayat berikut!':['@'+SYANI,'@'+K3.split(' ').pop()],
+ 'Bersyukur artinya berterima kasih kepada … atas nikmat-Nya.':['Ayah dan ibu','Teman'],
+ 'Hukum bacaan Al-Qur’an yang berarti memanjangkan suara disebut …':['Fathah','Kasrah'],
+ 'Mad thabi’i terjadi jika fathah diikuti huruf …':['ya sukun','wawu sukun'],
+ 'Sifat wajib Allah Swt. yang berarti “ada” adalah …':['Qidam','Baqa’'],
+ 'Sifat mustahil Allah Swt. yang merupakan kebalikan dari sifat Wujud adalah …':['Fana’ (rusak/binasa)','Baqa’ (kekal)'],
+ 'Sifat wajib Qidam artinya …':['kekal (tidak ada akhirnya)','ada'],
+ 'Sikap berprasangka baik kepada Allah Swt. disebut …':['Ikhtiar','Bersyukur'],
+ 'Usaha sungguh-sungguh untuk mencapai tujuan disebut …':['Husnuzan','Bersyukur'],
+ 'Berdoa artinya memohon kepada …':['Ayah dan ibu','Teman'],
+ 'Lengkapilah lafaz azan berikut!':['@'+AA.split(' ')[1],'@'+AS2.split(' ').slice(-2).join(' ')],
+ 'Orang yang mengumandangkan azan disebut …':['Imam','Makmum'],
+ 'Setelah ibunya wafat, Nabi Muhammad saw. diasuh oleh kakeknya yang bernama …':['Abu Thalib','Abdullah'],
+ 'Nabi Muhammad saw. dilahirkan di Kota …':['Madinah','Thaif'],
+ 'Ibu kandung Nabi Muhammad saw. bernama …':['Halimah Sa’diyah','Khadijah'],
+ 'Nama lengkap Nabi Muhammad saw. adalah Muhammad bin …':['Abdul Muttalib','Abu Thalib']
+};
+function acakTetap(arr,kunci){let h=0;for(const c of kunci)h=(h*31+c.charCodeAt(0))>>>0;const a=arr.slice();for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+/** Pilihan yang ditampilkan untuk satu soal: {o:[teks], a:indeks benar}. null = uraian (tulis di buku). */
+function pilihan(q){
+  if(q.t==='pg')return{o:q.o,a:q.a};
+  if(q.t==='is'&&PENGECOH[q.q]){const benar=q.aa?'@'+q.a:q.a,o=acakTetap([benar,...PENGECOH[q.q]],q.q);return{o,a:o.indexOf(benar)}}
+  return null;
+}
+/* Kelas 3–6 mengetik isian (huruf latin) dan uraian; kelas 1–2 mengetuk pilihan. Isian berhuruf Arab tetap pilihan. */
+const bisaKetik=()=>!!(SISWA&&SISWA.kelas>=3);
+const ketik=q=>bisaKetik()&&((q.t==='is'&&!q.aa)||q.t==='ur');
+const klik=q=>!ketik(q)&&!!pilihan(q);
+const DITERIMA={ // jawaban lain yang juga benar (selain kunci), ditulis kecil tanpa tanda baca
+ 'Bersyukur artinya berterima kasih kepada … atas nikmat-Nya.':['allah','allah swt','allah subhanahu wa taala'],
+ 'Berdoa artinya memohon kepada …':['allah','allah swt','allah subhanahu wa taala'],
+ 'Mad thabi’i terjadi jika fathah diikuti huruf …':['alif','huruf alif'],
+ 'Sifat mustahil Allah Swt. yang merupakan kebalikan dari sifat Wujud adalah …':['adam','tidak ada','adam tidak ada'],
+ 'Sifat wajib Qidam artinya …':['terdahulu','tidak ada awalnya','terdahulu tidak ada awalnya'],
+ 'Sikap berprasangka baik kepada Allah Swt. disebut …':['husnuzan','husnuzzan','husnudzon','husnuzon','husnuzhan'],
+ 'Usaha sungguh-sungguh untuk mencapai tujuan disebut …':['ikhtiar','ikhtiyar'],
+ 'Orang yang mengumandangkan azan disebut …':['muazin','muadzin','muazzin'],
+ 'Setelah ibunya wafat, Nabi Muhammad saw. diasuh oleh kakeknya yang bernama …':['abdul muttalib','abdul mutalib','abdul muthalib','abdul muththalib','abdulmuttalib'],
+ 'Nabi Muhammad saw. dilahirkan di Kota …':['mekah','makkah','mekkah','makah','kota mekah'],
+ 'Ibu kandung Nabi Muhammad saw. bernama …':['aminah','siti aminah','aminah binti wahab'],
+ 'Nama lengkap Nabi Muhammad saw. adalah Muhammad bin …':['abdullah','abdulah']
+};
+const rapi=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+function jarak(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+/** Isian ketik: benar bila sama dengan kunci/jawaban lain setelah dirapikan; salah ketik 1 huruf dimaafkan (kata ≥5 huruf). */
+function cocok(q,t){const x=rapi(t);if(!x)return false;const k=[rapi(q.a),rapi(String(q.a).replace(/\(.*?\)/g,'')),...(DITERIMA[q.q]||[])].filter(Boolean);
+  return k.some(y=>y===x||(y.length>=5&&jarak(x,y)<=1))}
+function teksPilihan(q,k){const p=pilihan(q);if(!p||k==null)return'';return L[k]+'. '+String(p.o[k]).replace(/^@/,'')}
+function opsiHTML(s,mode){ // mode: 'jawab' | 'bahas'
+  const q=s.x.q,p=pilihan(q),j=R.jawab[s.j];
+  return `<ul class="opts${mode==='jawab'?' klik':''}" ${mode==='jawab'?'role="listbox" aria-label="Pilih jawaban"':''}>${p.o.map((o,k)=>{
+    let c='';if(mode==='jawab'){if(j===k)c='pilih'}else{if(k===p.a)c='right';else if(j===k)c='wrong'}
+    return `<li class="${c}" ${mode==='jawab'?`data-pilih="${k}" role="option" aria-selected="${j===k}" tabindex="0"`:''}><b>${L[k]}</b><span>${opt(o)}</span></li>`}).join('')}</ul>`;
+}
+function kotakSoal(s,mode){
+  const q=s.x.q,no=num(s);const typ={pg:'Pilihan ganda',is:'Isian singkat',ur:'Uraian'}[q.t];
+  return `<div class="qcard"><div class="qno"><i>${no}</i><div><small>SOAL ${s.j+1} DARI ${s.n} · ${typ.toUpperCase()}${s.sim?' · '+esc(s.x.m.judul.toUpperCase()):''}</small></div></div>
+  <div class="qtext">${q.q}</div>${q.qa?`<div class="qar ar" lang="ar">${q.qa}</div>`:''}${opsiHTML(s,mode)}</div>`;
+}
+function hasilKlik(s){
+  const q=s.x.q,p=pilihan(q),j=R.jawab[s.j],ok=j===p.a;
+  return `<div class="ans"><p class="hasil-jwb">${j==null?'<span class="x">Kamu belum menjawab soal ini.</span>':`Jawabanmu: ${L[j]}. ${opt(p.o[j])} ${ok?'<span class="ok">✅ Benar</span>':'<span class="x">❌ Belum tepat</span>'}`}</p>
+  ${ok?'':`<p class="hasil-jwb">Jawaban benar: ${L[p.a]}. ${opt(p.o[p.a])}</p>`}
+  <p style="margin:.6em 0 0;font-size:.95em">Penjelasan: ${q.bh}</p><p style="margin:.3em 0 0;font-size:.9em;color:var(--soft)">Lihat tulisan berwarna kuning di bacaan.</p></div>`;
+}
+function hasilKetik(s,key){
+  const q=s.x.q,t=R.jawab[s.j]||'',ok=R.mark[key];
+  return `<div class="ans"><p class="hasil-jwb">${t?`Jawabanmu: ${esc(t)} ${ok?'<span class="ok">✅ Benar</span>':'<span class="x">❌ Belum tepat</span>'}`:'<span class="x">Kamu belum menjawab soal ini.</span>'}</p>
+  <p class="hasil-jwb">Jawaban benar: ${esc(q.a)}</p><p style="margin:.6em 0 0;font-size:.95em">Penjelasan: ${q.bh}</p><p style="margin:.3em 0 0;font-size:.9em;color:var(--soft)">Lihat tulisan berwarna kuning di bacaan.</p></div>`;
+}
+function hitungNilai(){ // isi R.mark untuk soal klik (kunci = indeks slide pembahasan)
+  R.sl.forEach((x,i)=>{if(x.k!=='bahas')return;const q=x.x.q;
+    if(klik(q)){const p=pilihan(q);R.mark[i]=R.jawab[x.j]===p.a}
+    else if(ketik(q)&&q.t==='is')R.mark[i]=cocok(q,R.jawab[x.j])});
+}
+function rekapHTML(){
+  const baris=R.sl.filter(x=>x.k==='bahas').map(x=>{const q=x.x.q,i=R.sl.indexOf(x);let jw,bn,ok=R.mark[i];
+    if(klik(q)){const p=pilihan(q),j=R.jawab[x.j];jw=j==null?'<i>belum dijawab</i>':L[j]+'. '+opt(p.o[j]);bn=L[p.a]+'. '+opt(p.o[p.a])}
+    else if(ketik(q)){const t=R.jawab[x.j]||'';jw=t?esc(t.length>80?t.slice(0,80)+'…':t):'<i>belum dijawab</i>';bn=q.t==='ur'?'<i>lihat contoh di pembahasan</i>':esc(q.a)}
+    else{jw='<i>di buku</i>';bn='<i>lihat pembahasan</i>'}
+    return `<tr><td>${num(x)}</td><td>${jw}</td><td>${bn}</td><td>${ok===true?'✅':ok===false?'❌':'–'}</td></tr>`}).join('');
+  return `<details open style="text-align:left;margin-top:14px"><summary style="cursor:pointer;font-weight:800">📋 Jawabanmu dan jawaban yang benar</summary><div class="scroll"><table class="rekap-jwb"><tr><th>No</th><th>Jawabanmu</th><th>Jawaban benar</th><th></th></tr>${baris}</table></div></details>`;
+}
+function simpanJawab(){if(R.sim){DB.simJawab=Object.assign({},R.jawab)}else{st(M[R.mi].id).jawab=Object.assign({},R.jawab)}save()}
+
 /* ============ PEMUTAR SLIDE ============ */
 function start(mi,mode){
   const m=M[mi];let sl=[];
   if(mode==='baca'){sl=m.bacaan.map((b,j)=>({k:'baca',b,j}));sl.push({k:'endBaca'})}
   else if(mode==='hafal'){sl=m.hafal.map((h,j)=>({k:'hafal',h,j}));sl.push({k:'endHafal'})}
   else{sl=buildQuiz(m.soal.map(q=>({q,m})),m.judul)}
-  R={mi,mode,sl,i:mode==='koreksi'?sl.findIndex(s=>s.k==='gap'):0,rev:{},mark:{},sim:false};
+  R={mi,mode,sl,i:mode==='koreksi'?sl.findIndex(s=>s.k==='gap'):0,rev:{},mark:{},sim:false,jawab:mode==='koreksi'?Object.assign({},st(m.id).jawab||{}):{},ulas:mode==='koreksi'};
   if(mode==='koreksi')R.mode='soal';
   R.t0=Date.now();R.sent={};R.nk=0;if(mode==='soal')lapor('mulai_soal',{materi:m.id});
   draw();
 }
 function startSim(){
   const list=[];M.forEach(m=>m.soal.forEach(q=>{if(q.k)list.push({q,m})}));list.sort((a,b)=>a.q.k-b.q.k);
-  R={mi:-1,mode:'soal',sl:buildQuiz(list,'Simulasi Asesmen Sumatif',true),i:0,rev:{},mark:{},sim:true};R.t0=Date.now();R.sent={};lapor('mulai_soal',{materi:'simulasi'});draw();
+  R={mi:-1,mode:'soal',sl:buildQuiz(list,'Simulasi Asesmen Sumatif',true),i:0,rev:{},mark:{},sim:true,jawab:{}};R.t0=Date.now();R.sent={};lapor('mulai_soal',{materi:'simulasi'});draw();
 }
 function buildQuiz(list,title,sim){
   const sl=[{k:'intro',title,n:list.length,sim}];
@@ -488,23 +584,25 @@ function draw(){
   if(s.k==='baca'){body=`<span class="tag">Halaman ${s.j+1} dari ${m.bacaan.length} · baca pelan-pelan, keras-keras</span>${bacaHTML(s.b)}`}
   else if(s.k==='hafal'){body=`<span class="tag">Trik ${s.j+1} dari ${m.hafal.length}</span><div class="sheet"><h2>${s.h.h}</h2>${s.h.b}</div>`}
   else if(s.k==='endBaca'){st(m.id).baca=true;save();sekali('baca',()=>lapor('selesai_baca',{materi:m.id,durasi:durasi()}));body=`<div class="center">${crown()}<h2>Bacaan selesai!</h2><p>Kamu sudah membaca semua halaman. Sekarang kita latih hafalannya dengan trik seru.</p>${acts([['hafal','Lanjut Trik Hafal ▶',1],['baca','Baca lagi dari awal'],['materi','Halaman materi']])}</div>`;nextTxt='Trik Hafal ▶'}
-  else if(s.k==='endHafal'){st(m.id).hafal=true;save();sekali('hafal',()=>{kirimKartu();lapor('selesai_hafal',{materi:m.id,durasi:durasi()})});body=`<div class="center">${crown()}<h2>Trik hafal selesai!</h2><p>Siapkan buku tulis dan pensil. Saatnya mengerjakan soal.</p>${acts([['soal','Kerjakan soal ▶',1],['hafal','Ulangi trik hafal'],['baca','Baca lagi']])}</div>`;nextTxt='Kerjakan soal ▶'}
-  else if(s.k==='intro'){body=`<div class="center">${pencil()}<h2>${esc(s.title)}</h2><p>Siapkan buku tulis. Tulis judul <b>${esc(s.title)}</b> dan tanggal hari ini.</p><p>Ada <b>${s.n} soal</b>. Soal tampil satu per satu. Tulis <b>nomor soal</b>, lalu jawabannya. Untuk pilihan ganda, cukup tulis hurufnya.</p>${s.sim?'<p>Nomor 1–25 pilihan ganda, 26–35 isian, 36–37 uraian.</p>':''}<p style="color:var(--soft)">Bacaan tidak ditampilkan saat menjawab. Ingat-ingat ya!</p></div>`}
-  else if(s.k==='q'){body=`<span class="tag w">✍ Jawab di buku, tulis nomornya dulu</span>${qHTML(s,false)}`}
-  else if(s.k==='gap'){if(!R.sim){st(m.id).soal=true;save()}body=`<div class="center">${glass()}<h2>Saatnya pembahasan</h2><p>Kita cari jawabannya bersama di dalam bacaan. Jawaban yang benar selalu ada di bacaan.</p><p>Setelah melihat jawaban, centang <b>Jawabanku benar</b> atau <b>Belum tepat</b> sesuai tulisan di bukumu.</p></div>`}
-  else if(s.k==='bahas'){const q=s.x.q,b=s.x.m.bacaan.find(x=>x.id===q.ref),key=R.i,rv=R.rev[key];
-    body=`<span class="tag">🔍 Pembahasan soal ${num(s)}${R.sim?' · '+esc(s.x.m.judul):''}</span><div class="split"><div id="src" class="sp-src">${bacaHTML(b)}</div><div class="sp-q">${qHTML(s,rv)}</div><div class="sp-a">${rv?ansHTML(s,key):`<div class="ans">Cari dulu di bacaan, lalu tekan <b>Lihat jawaban ▶</b>.</div>`}</div></div>`;
+  else if(s.k==='endHafal'){st(m.id).hafal=true;save();sekali('hafal',()=>{kirimKartu();lapor('selesai_hafal',{materi:m.id,durasi:durasi()})});body=`<div class="center">${crown()}<h2>Trik hafal selesai!</h2><p>Saatnya mengerjakan soal. Ketuk jawaban yang menurutmu benar.</p>${acts([['soal','Kerjakan soal ▶',1],['hafal','Ulangi trik hafal'],['baca','Baca lagi']])}</div>`;nextTxt='Kerjakan soal ▶'}
+  else if(s.k==='intro'){body=`<div class="center">${pencil()}<h2>${esc(s.title)}</h2><p>Ada <b>${s.n} soal</b>, tampil satu per satu. ${bisaKetik()?'Pilihan ganda: <b>ketuk jawaban</b>. Isian dan uraian: <b>ketik jawabanmu</b>, lalu tekan Lanjut.':'<b>Ketuk jawaban</b> yang menurutmu benar, lalu soal berikutnya muncul.'}</p><p>Salah ketuk? Tekan <b>◀ Kembali</b> dan ganti jawabanmu.</p>${s.sim?`<p>Nomor 1–25 pilihan ganda, 26–35 isian, 36–37 uraian${bisaKetik()?'':' (uraian ditulis di buku)'}.</p>`:''}<p style="color:var(--soft)">Benar atau salahnya terlihat di <b>pembahasan</b> setelah semua soal selesai.</p></div>`}
+  else if(s.k==='q'){body=ketik(s.x.q)?`<span class="tag">⌨️ ${s.x.q.t==='ur'?'Ketik jawabanmu dengan kalimat lengkap':'Ketik jawabanmu'}</span>${qHTML(s,true).replace(/<\/div>$/,'')}${s.x.q.t==='ur'?`<textarea id="isian" class="ketik" placeholder="Tulis jawabanmu di sini…">${esc(R.jawab[s.j]||'')}</textarea>`:`<input id="isian" class="ketik" autocomplete="off" autocapitalize="sentences" placeholder="Ketik jawaban di sini…" value="${esc(R.jawab[s.j]||'')}">`}</div>`:klik(s.x.q)?`<span class="tag">👆 Ketuk jawabanmu</span>${kotakSoal(s,'jawab')}`:`<span class="tag w">✍ Soal uraian: tulis jawabanmu di buku dengan kalimat lengkap</span>${qHTML(s,false)}`;if(s.j===s.n-1)nextTxt='Selesai ▶'}
+  else if(s.k==='gap'){hitungNilai();if(!R.ulas){if(!R.sim)st(m.id).soal=true;simpanJawab()}
+    const kosong=R.sl.filter(x=>x.k==='q'&&(klik(x.x.q)||ketik(x.x.q))&&(R.jawab[x.j]==null||R.jawab[x.j]==='')),adaUr=R.sl.some(x=>x.k==='q'&&x.x.q.t==='ur');
+    body=`<div class="center">${glass()}<h2>Saatnya pembahasan</h2>${kosong.length&&!R.ulas?`<p><b>Ada ${kosong.length} soal yang belum kamu jawab.</b> Ketuk nomornya untuk menjawab:</p><div class="lompat">${kosong.map(x=>`<button data-ke="${R.sl.indexOf(x)}">Soal ${num(x)}</button>`).join('')}</div>`:''}<p>Sekarang kita lihat <b>jawabanmu</b> dan <b>jawaban yang benar</b> satu per satu. Jawaban yang benar selalu ada di bacaan.</p>${adaUr?`<p>Untuk soal uraian, bandingkan ${bisaKetik()?'jawabanmu':'tulisan di bukumu'} dengan contoh jawaban, lalu centang sendiri.</p>`:''}</div>`}
+  else if(s.k==='bahas'){const q=s.x.q,b=s.x.m.bacaan.find(x=>x.id===q.ref),key=R.i,kl=klik(q),ki=ketik(q)&&q.t==='is',rv=kl||ki||R.rev[key],jur=ketik(q)&&q.t==='ur'?`<div class="ans" style="border-style:solid"><b>Jawabanmu:</b> ${R.jawab[s.j]?esc(R.jawab[s.j]):'<i>belum diisi</i>'}</div>`:'';
+    body=`<span class="tag">🔍 Pembahasan soal ${num(s)}${R.sim?' · '+esc(s.x.m.judul):''}</span><div class="split"><div id="src" class="sp-src">${bacaHTML(b)}</div><div class="sp-q">${kl?kotakSoal(s,'bahas'):qHTML(s,rv)}</div><div class="sp-a">${kl?hasilKlik(s):ki?hasilKetik(s,key):jur+(rv?ansHTML(s,key):'')}${kl||ki||rv?'':`<div class="ans">Cari dulu di bacaan, lalu tekan <b>Lihat jawaban ▶</b>.</div>`}</div></div>`;
     if(!rv)nextTxt='Lihat jawaban ▶'}
   else if(s.k==='end'){const v=Object.values(R.mark),b=v.filter(x=>x).length,nm=DB.nama;
-    if(v.length){if(R.sim){if(!DB.sim||b>=DB.sim.best)DB.sim={best:b,total:s.n}}else{const d=st(m.id);if(d.best==null||b>=d.best){d.best=b;d.total=s.n}}save();sekali('akhir',()=>laporAkhir(s,b))}
-    body=`<div class="center">${crown()}<h2>Hebat, ${nm?esc(nm):'Si Raja'}!</h2><p>Kamu sudah membaca, menghafal, menjawab, dan mengoreksi sendiri.</p>
-    ${v.length?`<div class="score">${b}<span style="font-size:.45em;color:var(--soft)"> / ${s.n}</span></div><p>jawaban benar${v.length<s.n?` (${s.n-v.length} soal belum dicentang)`:''}</p><p>${b/s.n>=.9?'Masya Allah, luar biasa!':b/s.n>=.7?'Bagus sekali! Ulangi trik hafal untuk soal yang belum tepat.':'Tidak apa-apa. Baca lagi bacaannya, lalu coba sekali lagi. Ingat 3B!'}</p>`:'<p>Hitung jawaban yang benar di bukumu masing-masing.</p>'}
+    if(v.length&&!R.ulas){if(R.sim){if(!DB.sim||b>=DB.sim.best)DB.sim={best:b,total:s.n}}else{const d=st(m.id);if(d.best==null||b>=d.best){d.best=b;d.total=s.n}}save();sekali('akhir',()=>laporAkhir(s,b))}
+    body=`<div class="center">${crown()}<h2>Hebat, ${nm?esc(nm):'Si Raja'}!</h2><p>${R.ulas?'Ini pembahasan jawabanmu yang terakhir.':'Kamu sudah menjawab semua soal dan melihat pembahasannya.'}</p>
+    ${v.length?`<div class="score">${b}<span style="font-size:.45em;color:var(--soft)"> / ${s.n}</span></div><p>jawaban benar${v.length<s.n?` (${s.n-v.length} soal belum dicentang)`:''}</p><p>${b/s.n>=.9?'Masya Allah, luar biasa!':b/s.n>=.7?'Bagus sekali! Ulangi trik hafal untuk soal yang belum tepat.':'Tidak apa-apa. Baca lagi bacaannya, lalu coba sekali lagi. Ingat 3B!'}</p>`:''}${rekapHTML()}
     ${R.sim?acts([['sim','Ulangi simulasi'],['home','⌂ Beranda',1]]):acts([...(R.mi<5?[['next','Materi '+(R.mi+2)+' ▶',1]]:[['simgo','Simulasi 37 soal ▶',1]]),['soal','Ulangi soal'],['hafal','Lihat trik hafal lagi'],['home','⌂ Beranda']])}</div>`;nextTxt=R.sim?'⌂ Beranda':'Halaman materi'}
   const pct=Math.round(R.i/(tot-1)*100);
   let label=s.k==='q'?`Soal ${s.j+1}/${s.n}`:s.k==='bahas'?`Pembahasan ${s.j+1}/${s.n}`:`${R.i+1}/${tot}`;
   let chips='';
   if(!R.sim){const d=st(m.id),cur=s.k==='bahas'||s.k==='gap'||s.k==='end'?'koreksi':R.mode;
-    chips=`<div class="chips" aria-label="Langkah belajar">${[['baca','1 Baca',1],['hafal','2 Hafal',1],['soal','3 Soal',d.baca&&d.hafal],['koreksi','4 Koreksi',d.soal]].map(c=>`<button data-step="${c[0]}" class="${c[0]===cur?'on':''}" ${c[2]?'':'disabled'}>${c[1]}</button>`).join('')}</div>`}
+    chips=`<div class="chips" aria-label="Langkah belajar">${[['baca','1 Baca',1],['hafal','2 Hafal',1],['soal','3 Soal',1],['koreksi','4 Pembahasan',d.soal]].map(c=>`<button data-step="${c[0]}" class="${c[0]===cur?'on':''}" ${c[2]?'':'disabled'}>${c[1]}</button>`).join('')}</div>`}
   app.innerHTML=`<div class="run"><div class="stage" id="stage">${chips}${body}</div>
   <nav class="bar"><button class="btn ghost" id="exit">⌂ ${R.sim?'Beranda':'Materi'}</button><button class="btn ghost hide" id="fs">Layar penuh</button>
   <div class="grow"><span>${label}</span><div class="prog"><i style="width:${pct}%"></i></div></div>
@@ -515,13 +613,18 @@ function draw(){
     const go={hafal:()=>start(mi,'hafal'),baca:()=>start(mi,'baca'),soal:()=>start(mi,'soal'),materi:()=>materi(mi),next:()=>materi(mi+1),home,sim:startSim,simgo:startSim}[a];quit(go)});
   document.getElementById('fs').onclick=fullscreen;
   document.getElementById('prev').onclick=prev;document.getElementById('next').onclick=next;
-  if(s.k==='bahas'&&R.rev[R.i]){highlight(document.getElementById('src'),s.x.q.hl);
+  app.querySelectorAll('[data-ke]').forEach(b=>b.onclick=()=>{R.i=+b.dataset.ke;draw()});
+  app.querySelectorAll('[data-pilih]').forEach(li=>{const pilih=()=>{R.jawab[s.j]=+li.dataset.pilih;app.querySelectorAll('[data-pilih]').forEach(x=>{const on=x===li;x.classList.toggle('pilih',on);x.setAttribute('aria-selected',on)});
+    clearTimeout(R.maju);R.maju=setTimeout(()=>{if(R&&R.sl[R.i]===s)next()},450)};li.onclick=pilih;li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pilih()}}});
+  if(s.k==='bahas'&&(klik(s.x.q)||(ketik(s.x.q)&&s.x.q.t==='is')))highlight(document.getElementById('src'),s.x.q.hl);
+  const isian=document.getElementById('isian');if(isian&&s.k==='q'){isian.oninput=()=>{R.jawab[s.j]=isian.value.slice(0,600)};if(isian.tagName==='INPUT')isian.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();next()}};setTimeout(()=>isian.focus({preventScroll:true}),50)}
+  if(s.k==='bahas'&&!klik(s.x.q)&&!(ketik(s.x.q)&&s.x.q.t==='is')&&R.rev[R.i]){highlight(document.getElementById('src'),s.x.q.hl);
     app.querySelectorAll('.self button').forEach(b=>b.onclick=()=>{R.mark[R.i]=b.dataset.y==='1';app.querySelectorAll('.self button').forEach(x=>x.classList.toggle('on',x===b))})}
   widgets(document.getElementById('stage'));
   window.scrollTo(0,0);
 }
 function next(){const s=R.sl[R.i];
-  if(s.k==='bahas'&&!R.rev[R.i]){R.rev[R.i]=1;draw();return}
+  if(s.k==='bahas'&&!klik(s.x.q)&&!(ketik(s.x.q)&&s.x.q.t==='is')&&!R.rev[R.i]){R.rev[R.i]=1;draw();return}
   if(R.i<R.sl.length-1){R.i++;draw();return}
   if(s.k==='endBaca')return start(R.mi,'hafal');
   if(s.k==='endHafal')return start(R.mi,'soal');
@@ -538,10 +641,10 @@ function askLeave(fn){
   o.onclick=e=>{const a=e.target.dataset.a;if(a==='go'){o.remove();quit(fn)}else if(a==='stay'||e.target===o)o.remove()};
 }
 function leave(){const mi=R.mi,sim=R.sim;askLeave(()=>sim||mi<0?home():materi(mi))}
-function nextStep(i){const d=st(M[i].id);return !d.baca?'baca':!d.hafal?'hafal':d.best==null?'soal':null}
+function nextStep(i){const d=st(M[i].id);return d.best==null?'soal':null}
 document.getElementById('homeBtn').onclick=()=>R?askLeave(home):home();
 function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
-document.addEventListener('keydown',e=>{if(!R||e.target.tagName==='INPUT')return;
+document.addEventListener('keydown',e=>{if(!R||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
   if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}else if(e.key==='ArrowLeft'){prev()}else if(e.key==='f'||e.key==='F'){fullscreen()}});
 
 /* ============ WIDGET HAFALAN ============ */
@@ -562,6 +665,7 @@ function pencil(){return `<svg class="big" viewBox="0 0 110 110" aria-hidden="tr
 function glass(){return `<svg class="big" viewBox="0 0 110 110" aria-hidden="true"><circle cx="48" cy="46" r="26" fill="var(--gl)" stroke="var(--g)" stroke-width="7"/><path d="M68 66 L92 90" stroke="#7a4fa3" stroke-width="12" stroke-linecap="round"/><path d="M36 40h22" stroke="var(--hl)" stroke-width="8" stroke-linecap="round"/></svg>`}
 
 /* cek otomatis: setiap sorotan jawaban harus ada di bacaannya */
+window.__pai={M,start:(i,m)=>start(i,m),siswa:()=>SISWA}; // untuk uji otomatis
 window.__cekSorotan=()=>{const bad=[];const box=document.createElement('div');M.forEach(m=>m.soal.forEach((q,i)=>{const b=m.bacaan.find(x=>x.id===q.ref);if(!b){bad.push(m.id+' #'+(i+1)+' ref?');return}box.innerHTML=bacaHTML(b);const t=box.textContent;q.hl.forEach(h=>{if(!t.includes(h))bad.push(m.id+' #'+(i+1)+': '+h)})}));return bad};
 /* ============ CATATAN BELAJAR (dikirim ke server sekolah untuk Dashboard Guru PAI) ============
    Hanya kegiatan penting. Bila belum tersambung/gagal, antre di perangkat lalu dikirim ulang saat online. */
@@ -588,10 +692,11 @@ function durasi(){return R&&R.t0?Math.round((Date.now()-R.t0)/1000):0}
 function kirimKartu(){if(R&&R.nk&&R.mi>=0){lapor('buka_kartu_hafalan',{materi:M[R.mi].id,jumlah:R.nk});R.nk=0}}
 function laporAkhir(s,b){
   const isi=Object.keys(R.mark).map(i=>({x:R.sl[i].x,j:R.sl[i].j,benar:R.mark[i]}));
-  isi.forEach(z=>lapor('koreksi_soal',{materi:z.x.m.id,k:z.x.q.k||null,benar:z.benar}));
+  isi.forEach(z=>lapor('koreksi_soal',{materi:z.x.m.id,k:z.x.q.k||null,benar:z.benar,jawab:klik(z.x.q)?(R.jawab[z.j]==null?'':L[R.jawab[z.j]]):ketik(z.x.q)?String(R.jawab[z.j]||'').slice(0,200):'buku'}));
   const salah=isi.filter(z=>!z.benar).map(z=>R.sim?z.x.q.k:(z.x.q.k||'#'+(z.j+1)));
-  if(R.sim){DB.simCoba=(DB.simCoba||0)+1;save();lapor('selesai_simulasi',{skor:b,total:s.n,salah,percobaan:DB.simCoba,durasi:durasi()})}
-  else{const m=M[R.mi],d=st(m.id);d.coba=(d.coba||0)+1;save();lapor('selesai_soal',{materi:m.id,skor:b,total:s.n,percobaan:d.coba,salah,durasi:durasi()})}
+  const jawab=isi.map(z=>(R.sim?z.x.q.k:z.j+1)+':'+(klik(z.x.q)?(R.jawab[z.j]==null?'–':L[R.jawab[z.j]]):ketik(z.x.q)?('"'+(String(R.jawab[z.j]||'').slice(0,z.x.q.t==='ur'?40:25)||'–')+'"'):'buku')+(z.benar?'✓':'✗'));
+  if(R.sim){DB.simCoba=(DB.simCoba||0)+1;save();lapor('selesai_simulasi',{skor:b,total:s.n,salah,jawab,percobaan:DB.simCoba,durasi:durasi()})}
+  else{const m=M[R.mi],d=st(m.id);d.coba=(d.coba||0)+1;save();lapor('selesai_soal',{materi:m.id,skor:b,total:s.n,percobaan:d.coba,salah,jawab,durasi:durasi()})}
 }
 function posisi(){if(R)return{materi:R.sim?'simulasi':M[R.mi].id,langkah:R.mode};return LASTM!=null?{materi:M[LASTM].id,langkah:'halaman materi'}:{materi:'',langkah:'beranda'}}
 let keluarTerkirim=false;
