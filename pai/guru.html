@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard Guru PAI · SD N Bugangin</title>
+<link rel="icon" href="../logo.png">
+<style>
+  :root{--g:#0e6b52;--gd:#0a4a39;--gl:#e3f3ec;--latar:#fbf7ee;--garis:#e6dcc6;--abu:#5b6b65;--merah:#c0392b;--kuning:#fefce8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Nunito,"Segoe UI",Roboto,Arial,sans-serif;background:var(--latar);color:#1d2b27;font-size:17px;line-height:1.5}
+  button,input,select{font:inherit}
+  header{display:flex;align-items:center;gap:12px;padding:10px 18px;background:var(--gd);color:#fff;position:sticky;top:0;z-index:2}
+  header img{width:36px;height:36px;border-radius:8px;background:#fff}
+  header h1{font-size:19px;margin:0;line-height:1.2}header small{display:block;font-weight:400;opacity:.85;font-size:13px}
+  main{max-width:1000px;margin:0 auto;padding:14px 12px 40px}
+  h2{color:var(--g);margin:0;font-size:21px}
+  .kartu{background:#fff;border:2px solid var(--garis);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+  label{display:block;font-weight:700;margin:10px 0 4px}
+  input,select{padding:10px 12px;border:2px solid var(--garis);border-radius:12px;font-size:18px;background:#fff}
+  .btn{display:inline-block;border:0;border-radius:12px;padding:10px 16px;font-weight:800;background:var(--g);color:#fff;cursor:pointer;text-decoration:none}
+  .btn.ghost{background:var(--gl);color:var(--g)}.btn.kecil{padding:6px 11px;font-size:14px;border-radius:10px}.btn:disabled{opacity:.45}
+  .msg{margin-top:8px;font-weight:700}.msg.err{color:var(--merah)}
+  .hint{color:var(--abu);font-size:14px}
+  .label-mandiri{display:inline-block;background:var(--kuning);border:1px solid #facc15;color:#854d0e;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:800}
+  details.bagian{background:#fff;border:2px solid var(--garis);border-radius:16px;margin-bottom:12px}
+  details.bagian>summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g);font-size:19px}
+  details.bagian>summary::-webkit-details-marker{display:none}
+  details.bagian>summary::after{content:"▼ Buka";margin-left:auto;font-size:13px;color:var(--g);background:var(--gl);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  details.bagian[open]>summary::after{content:"▲ Tutup"}
+  details.bagian>.isi{padding:0 16px 14px}
+  .tanya{border:2px solid #facc15;background:var(--kuning);color:#854d0e;border-radius:999px;padding:3px 11px;font-weight:800;font-size:13px;cursor:pointer}
+  .petunjuk{background:var(--kuning);border:2px dashed #facc15;border-radius:12px;padding:9px 13px;margin:6px 0 10px;font-size:15px}
+  .petunjuk ul{margin:4px 0 4px 1.2em;padding:0}
+  .angka{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .angka div{background:var(--gl);border-radius:14px;padding:10px 12px}.angka b{display:block;font-size:26px;color:var(--g)}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}td,th{border:1px solid var(--garis);padding:5px 6px;text-align:center;vertical-align:top}th{background:#f6f2e6}
+  td.kiri,th.kiri{text-align:left}
+  tr.klik{cursor:pointer}tr.klik:hover{background:#f0fdf9}
+  .ok{color:var(--g);font-weight:800}.no{color:#b8b0a0}
+  .batang{height:10px;background:#eee;border-radius:6px;overflow:hidden}.batang i{display:block;height:100%;background:var(--merah)}
+  .gulir{overflow:auto}
+  .jejak li{margin:2px 0}
+  .tersembunyi{display:none!important}
+  @media (max-width:600px){header small{display:none}header h1{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="../logo.png" alt="SD N Bugangin">
+  <h1>Dashboard Guru PAI <small>BELAJAR PAI SIAP SUMATIF AKHIR SEMESTER 1 · SD N Bugangin</small></h1>
+</header>
+<main id="layar"></main>
+<script>
+(function () {
+  'use strict';
+  var PAI_API = '';  // alamat server Belajar PAI (sama dengan di index.html)
+  var PANTAU_API = 'https://script.google.com/macros/s/AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_/exec';
+  var MATERI = [['m1', 'Q.S. Al-Kausar'], ['m2', 'Hukum Bacaan Mad'], ['m3', 'Sifat Wajib, Mustahil, Jaiz Allah'], ['m4', 'Perilaku Terpuji'], ['m5', 'Azan & Ikamah'], ['m6', 'Kisah Nabi Muhammad saw.']];
+  var NAMA_EVENT = { masuk: 'masuk', buka_materi: 'buka', selesai_baca: 'selesai baca', selesai_hafal: 'selesai hafal', buka_kartu_hafalan: 'kartu hafalan', mulai_soal: 'mulai soal', selesai_soal: 'koreksi', selesai_simulasi: 'simulasi', keluar: 'keluar' };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var st = { pin: '', kelas: 3, data: null, nama: {}, daftar: [] };
+  function namaMateri(id) { if (id === 'simulasi') return 'Simulasi 37 soal'; var m = MATERI.filter(function (x) { return x[0] === id; })[0]; return m ? (MATERI.indexOf(m) + 1) + '. ' + m[1] : (id || '-'); }
+  function waktu(iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  function menit(dt) { return dt ? Math.round(dt / 60) + ' mnt' : '-'; }
+  function post(url, data) {
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, pesan: 'Tidak tersambung. Periksa internet, lalu coba lagi.' }; });
+  }
+  function tanya(id, isi) { return '<button type="button" class="tanya" data-tanya="' + id + '">❓ Petunjuk</button><div class="petunjuk tersembunyi" id="p-' + id + '">' + isi + '</div>'; }
+  function pasangTanya() { document.querySelectorAll('[data-tanya]').forEach(function (b) { b.onclick = function (e) { e.preventDefault(); var p = $('p-' + b.getAttribute('data-tanya')); var buka = p.classList.contains('tersembunyi'); p.classList.toggle('tersembunyi', !buka); b.textContent = buka ? '✖ Sembunyikan' : '❓ Petunjuk'; }; }); }
+  function bagian(judul, isi, buka) { return '<details class="bagian"' + (buka ? ' open' : '') + '><summary>' + judul + '</summary><div class="isi">' + isi + '</div></details>'; }
+
+  function tampilMasuk(galat) {
+    $('layar').innerHTML = '<div class="kartu"><h2>🔐 Masuk Dashboard Guru PAI</h2><p class="hint" style="margin:4px 0 0">Khusus guru PAI dan admin sekolah. PIN diberikan Kepala Sekolah.</p>' +
+      '<label for="pin">PIN Guru PAI</label><input id="pin" type="password" autocomplete="off" style="width:100%">' +
+      '<button class="btn" id="masuk" style="margin-top:12px">Masuk</button><div class="msg err" id="msg">' + esc(galat || '') + '</div>' +
+      (PAI_API ? '' : '<p class="msg err">Server Belajar PAI belum dipasang.</p>') + '</div>';
+    $('pin').onkeydown = function (e) { if (e.key === 'Enter') masuk(); };
+    $('masuk').onclick = masuk;
+  }
+  function masuk() {
+    var pin = $('pin').value.trim(); if (!pin) { $('msg').textContent = 'Isi PIN.'; return; }
+    st.pin = pin; muat();
+  }
+  function muat() {
+    $('layar').innerHTML = '<p class="hint">Memuat data kelas ' + st.kelas + '…</p>';
+    Promise.all([post(PAI_API, { aksi: 'dasbor', pin: st.pin, kelas: st.kelas }), post(PANTAU_API, { aksi: 'daftarKelas' })]).then(function (h) {
+      var d = h[0], p = h[1];
+      if (!d.ok) { st.pin = ''; return tampilMasuk(d.pesan); }
+      st.data = d; st.nama = {}; st.daftar = [];
+      ((p && p.kelas) || []).forEach(function (r) {
+        var k = Number((String(r.nama).match(/\d+/) || [])[0]);
+        r.siswa.forEach(function (s) { st.nama[s.id] = s.nama; if (k === st.kelas) st.daftar.push({ id: s.id, nama: s.nama, rombel: r.nama }); });
+      });
+      tampil();
+    });
+  }
+
+  function tampil() {
+    var d = st.data, byId = {}; d.siswa.forEach(function (s) { byId[s.id] = s; });
+    var sudah = st.daftar.filter(function (s) { return byId[s.id]; }), belum = st.daftar.filter(function (s) { return !byId[s.id]; });
+    var lemah = Object.keys(d.rataMateri).sort(function (a, b) { return d.rataMateri[a].persen - d.rataMateri[b].persen; })[0];
+    var h = '<div class="kartu" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><label for="kelas" style="margin:0">Kelas</label><select id="kelas">' +
+      [1, 2, 3, 4, 5, 6].map(function (k) { return '<option value="' + k + '"' + (k === st.kelas ? ' selected' : '') + '>Kelas ' + k + '</option>'; }).join('') + '</select>' +
+      '<button class="btn ghost kecil" id="muat">🔃 Muat ulang</button><button class="btn ghost kecil" id="csv">⬇️ Unduh Excel (CSV)</button>' +
+      '<span class="label-mandiri">nilai koreksi mandiri</span><button class="btn ghost kecil" id="keluar" style="margin-left:auto">🚪 Keluar</button></div>';
+    // 1. Ringkasan
+    h += bagian('📋 Ringkasan kelas', tanya('ring', '<ul><li>Jawaban siswa ditulis di buku, lalu siswa mencentang sendiri benar/salah. Jadi nilainya <b>nilai koreksi mandiri</b>.</li><li>Rata-rata memakai <b>nilai terbaik</b> tiap siswa pada materi itu.</li><li>Data diperbarui saat Anda menekan 🔃 Muat ulang.</li></ul>') +
+      '<div class="angka"><div><b>' + sudah.length + '</b>sudah mulai</div><div><b>' + belum.length + '</b>belum mulai</div>' +
+      '<div><b>' + (lemah ? namaMateri(lemah).split('. ')[0] : '-') + '</b>materi paling lemah' + (lemah ? '<br><small>' + esc(namaMateri(lemah)) + ' (' + d.rataMateri[lemah].persen + ')</small>' : '') + '</div></div>' +
+      '<div class="gulir" style="margin-top:10px"><table><tr><th class="kiri">Materi</th><th>Siswa sudah koreksi</th><th>Rata-rata (skala 100)</th></tr>' +
+      MATERI.map(function (m) { var r = d.rataMateri[m[0]]; return '<tr><td class="kiri">' + esc(namaMateri(m[0])) + '</td><td>' + (r ? r.jumlah : 0) + '</td><td>' + (r ? r.persen : '-') + '</td></tr>'; }).join('') + '</table></div>' +
+      (belum.length ? '<p class="hint"><b>Belum mulai:</b> ' + belum.map(function (s) { return esc(s.nama); }).join(', ') + '</p>' : ''), true);
+    // 2. Daftar siswa
+    var semua = st.daftar.map(function (s) { return { id: s.id, nama: s.nama, d: byId[s.id] }; });
+    d.siswa.forEach(function (s) { if (!st.daftar.some(function (x) { return x.id === s.id; })) semua.push({ id: s.id, nama: st.nama[s.id] || '(tidak di daftar kelas)', d: s }); });
+    h += bagian('👩‍🎓 Siswa (ketuk nama untuk detail)', tanya('siswa', '<ul><li>Kolom 1–6 = nilai terbaik tiap materi (benar/jumlah soal). ✔ = sudah membaca dan berlatih hafal, belum koreksi.</li><li><b>Sampai mana</b> = materi dan langkah terakhir yang dibuka siswa.</li><li>Ketuk baris siswa untuk melihat rincian, riwayat nilai, dan urutan kegiatan.</li></ul>') +
+      '<div class="gulir"><table><tr><th>No</th><th class="kiri">Nama</th>' + MATERI.map(function (m, i) { return '<th title="' + esc(m[1]) + '">' + (i + 1) + '</th>'; }).join('') + '<th>Simulasi</th><th class="kiri">Sampai mana</th><th>Terakhir aktif</th></tr>' +
+      semua.map(function (s, i) {
+        var x = s.d;
+        return '<tr class="klik" data-id="' + esc(s.id) + '"><td>' + (i + 1) + '</td><td class="kiri">' + esc(s.nama) + '</td>' + MATERI.map(function (m) {
+          var mm = x && x.materi[m[0]]; if (!mm) return '<td class="no">–</td>';
+          return '<td>' + (mm.best != null ? mm.best + '/' + mm.total : (mm.baca && mm.hafal ? '<span class="ok">✔</span>' : '<span class="no">…</span>')) + '</td>';
+        }).join('') + '<td>' + (x && x.sim.best != null ? x.sim.best + '/' + x.sim.total : '–') + '</td><td class="kiri">' + (x && x.posisi ? esc(namaMateri(x.posisi.materi)) + ' · ' + esc(x.posisi.langkah) : (x ? 'beranda' : '<span class="no">belum mulai</span>')) + '</td><td>' + (x ? esc(waktu(x.terakhir)) : '–') + '</td></tr>';
+      }).join('') + '</table></div><div id="detail"></div>', true);
+    // 3. Analisis butir
+    var butir = []; for (var n = 1; n <= 37; n++) { var b = d.butir[n] || { benar: 0, salah: 0 }; butir.push({ n: n, b: b, p: b.benar + b.salah ? Math.round(b.salah / (b.benar + b.salah) * 100) : null }); }
+    var urut = butir.filter(function (x) { return x.p != null; }).sort(function (a, b) { return b.p - a.p || b.b.salah - a.b.salah; });
+    h += bagian('🔎 Analisis butir soal (kisi-kisi 1–37)', tanya('butir', '<ul><li>Dihitung dari centang <b>Benar/Belum tepat</b> siswa pada setiap soal, dari latihan materi dan simulasi.</li><li>Urutan teratas = nomor kisi-kisi yang paling sering salah. Cocok untuk diulas bersama di kelas.</li></ul>') +
+      (urut.length ? '<div class="gulir"><table><tr><th>No. kisi-kisi</th><th>Salah</th><th>Benar</th><th style="min-width:140px">% salah</th></tr>' + urut.map(function (x) {
+        return '<tr><td><b>' + x.n + '</b></td><td>' + x.b.salah + '</td><td>' + x.b.benar + '</td><td><div class="batang"><i style="width:' + x.p + '%"></i></div>' + x.p + '%</td></tr>';
+      }).join('') + '</table></div>' : '<p class="hint">Belum ada soal yang dikoreksi.</p>'), false);
+    $('layar').innerHTML = h;
+    pasangTanya();
+    $('kelas').onchange = function () { st.kelas = Number(this.value); muat(); };
+    $('muat').onclick = muat;
+    $('keluar').onclick = function () { st.pin = ''; st.data = null; tampilMasuk(); };
+    $('csv').onclick = function () { unduh(semua); };
+    document.querySelectorAll('tr.klik').forEach(function (tr) { tr.onclick = function () { detail(tr.getAttribute('data-id')); }; });
+  }
+
+  function detail(id) {
+    var s = st.data.siswa.filter(function (x) { return x.id === id; })[0], nama = st.nama[id] || '';
+    var el = $('detail');
+    if (!s) { el.innerHTML = '<div class="kartu"><h2>' + esc(nama) + '</h2><p class="hint">Belum mulai belajar.</p></div>'; el.scrollIntoView({ behavior: 'smooth' }); return; }
+    var h = '<div class="kartu"><div style="display:flex;gap:8px;align-items:center"><h2>' + esc(nama) + ' · Kelas ' + s.kelas + '</h2><button class="btn ghost kecil" id="tutupDetail" style="margin-left:auto">✖ Tutup</button></div>' +
+      '<p class="hint" style="margin:4px 0 8px">Mulai ' + esc(waktu(s.mulai)) + ' · terakhir aktif ' + esc(waktu(s.terakhir)) + ' · ' + s.hari.length + ' hari belajar · total waktu ±' + menit(s.durasi) +
+      (s.posisi ? ' · sampai: <b>' + esc(namaMateri(s.posisi.materi)) + ' (' + esc(s.posisi.langkah) + ')</b>' : '') + '</p>' +
+      '<div class="gulir"><table><tr><th class="kiri">Materi</th><th>Dibuka</th><th>Baca</th><th>Hafal</th><th>Soal</th><th>Koreksi</th><th>Kartu</th><th>Riwayat nilai</th><th>Terbaik</th><th>Terakhir</th><th>No. salah (terakhir)</th></tr>' +
+      MATERI.map(function (m) {
+        var x = s.materi[m[0]]; if (!x) return '<tr><td class="kiri">' + esc(namaMateri(m[0])) + '</td><td colspan="10" class="no">belum dibuka</td></tr>';
+        var c = function (v) { return v ? '<span class="ok">✔</span>' : '<span class="no">–</span>'; };
+        return '<tr><td class="kiri">' + esc(namaMateri(m[0])) + '</td><td>' + x.buka + '×</td><td>' + c(x.baca) + '</td><td>' + c(x.hafal) + '</td><td>' + c(x.soal) + '</td><td>' + c(x.koreksi) + '</td><td>' + x.kartu + '×</td><td>' +
+          (x.riwayat.length ? x.riwayat.join(' → ') : '–') + '</td><td>' + (x.best != null ? x.best + '/' + x.total : '–') + '</td><td>' + (x.last != null ? x.last + '/' + x.total : '–') + '</td><td>' + (x.salah.length ? esc(x.salah.join(', ')) : '–') + '</td></tr>';
+      }).join('') + '</table></div>' +
+      '<p><b>Simulasi 37 soal:</b> ' + (s.sim.riwayat.length ? s.sim.riwayat.join(' → ') + ' (terbaik ' + s.sim.best + '/' + s.sim.total + ')' + (s.sim.salah.length ? '; nomor salah terakhir: ' + esc(s.sim.salah.join(', ')) : '') : 'belum dicoba') + '</p>' +
+      '<details><summary style="cursor:pointer;font-weight:800;color:var(--g)">🕘 Riwayat kegiatan (' + s.jejak.length + ')</summary><ol class="jejak">' + s.jejak.slice().reverse().map(function (j) {
+        var t = NAMA_EVENT[j.e] || j.e, dd = j.d || {};
+        var ket = dd.materi ? ' ' + namaMateri(dd.materi) : '';
+        if (j.e === 'selesai_soal' || j.e === 'selesai_simulasi') ket += ' ' + dd.skor + '/' + dd.total + (dd.percobaan ? ' (ke-' + dd.percobaan + ')' : '');
+        if (j.e === 'buka_kartu_hafalan') ket += ' ' + dd.jumlah + '×';
+        if (j.e === 'keluar') ket = ' di ' + namaMateri(dd.materi) + ' · ' + (dd.langkah || '');
+        return '<li><small class="hint">' + esc(waktu(j.w)) + '</small> ' + esc(t + ket) + '</li>';
+      }).join('') + '</ol></details></div>';
+    el.innerHTML = h;
+    $('tutupDetail').onclick = function () { el.innerHTML = ''; };
+    el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function unduh(semua) {
+    var q = function (v) { v = String(v == null ? '' : v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+    var kepala = ['No', 'Nama', 'Kelas'].concat(MATERI.map(function (m, i) { return 'Materi ' + (i + 1) + ' terbaik'; }), MATERI.map(function (m, i) { return 'Materi ' + (i + 1) + ' riwayat'; }),
+      ['Simulasi terbaik', 'Simulasi salah', 'Sampai mana', 'Hari belajar', 'Menit belajar', 'Terakhir aktif']);
+    var baris = semua.map(function (s, i) {
+      var x = s.d;
+      return [i + 1, s.nama, st.kelas].concat(MATERI.map(function (m) { var mm = x && x.materi[m[0]]; return mm && mm.best != null ? mm.best + '/' + mm.total : ''; }),
+        MATERI.map(function (m) { var mm = x && x.materi[m[0]]; return mm ? mm.riwayat.join(' > ') : ''; }),
+        [x && x.sim.best != null ? x.sim.best + '/' + x.sim.total : '', x ? x.sim.salah.join(' ') : '', x && x.posisi ? namaMateri(x.posisi.materi) + ' - ' + x.posisi.langkah : '',
+          x ? x.hari.length : '', x ? Math.round(x.durasi / 60) : '', x ? waktu(x.terakhir) : '']);
+    });
+    var csv = '\ufeff' + [kepala].concat(baris).map(function (r) { return r.map(q).join(';'); }).join('\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'PAI-Sumatif-Kelas-' + st.kelas + '.csv'; a.click();
+  }
+
+  tampilMasuk();
+  window.PAI_GURU = { st: st };
+})();
+</script>
+</body>
+</html>
