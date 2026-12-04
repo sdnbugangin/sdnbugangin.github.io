@@ -11,6 +11,7 @@ Situs statis GitHub Pages. Layanan yang butuh data berjalan sebagai aplikasi Goo
 | Persuratan | `15Mpx2pij8a_ICLDbyJVuaFwtLc6ga-QOre8WSePZCplAGYLhvRbRAb2D` | `AKfycbzYhvR7D-rcUx64s0navcLL4JZBtZ6e_PgQ1zEQSKcVDqqtWL9Z7hrASOd26_WRqchX` | spreadsheet dibuat oleh `setupAwal()` |
 | Update Nomor WA | `1UPX-pcnR8qEpkcUI0EqBqcRh1Bju3D_n5z8bp09h2UPZDWE5RlW69Kng` | `AKfycbxYn87T_TmCMIT30VdE7M_zNERwLIxMin_ILewdt2OT4_z4fu9MviA5mQmTmJ3szYHD` | — |
 | Pantau Belajar Anak | `15Zy0e4sRWSmcld2FV7Y_9PVoamAhmB7m3qjCZ2j_XGnQp-xZXs_x22YL` | `AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_` | spreadsheet DB Pantau Belajar SD N Bugangin (dibuat `setupAwal()`); membaca spreadsheet rapor sekolah |
+| Pendampingan Pengimbasan (`pengimbasan/pendampingan.html`) | `1lVU0xGtFvvvAJWGKwZYT60SyOyIUJbs24G5LvrlhI6-t-FTYCFgOEnT-` | `AKfycbwHX2UisnVP8LKwDJIykvd10W8Jz-Mma-Tw84mT3uPmBc78-zLQD3lsQEN7JsUtA8Wx` | spreadsheet Data Pendampingan Pengimbasan (terikat); kata sandi bersama di kode server (bukan di repo); aksi `ambilLaporan` untuk unduh laporan Word |
 
 ## Mengubah kode Apps Script lewat clasp
 
@@ -98,6 +99,7 @@ Perbarui tabel ini setiap kali memasang versi baru. Petugas Pemelihara membandin
 | Pantau Belajar Anak | @3 (dan @2, server lama untuk halaman lama) | 21/11/2026 |
 | Program Terintegrasi | @19 (Kirim kokurikuler selalu menulis 4 kegiatan dan 5 subdimensi, capaian hanya dari pengamatan; titik kembali @18) | 28/11/2026 |
 | RPP SUPER | @13 | 21/11/2026 |
+| Pendampingan Pengimbasan | @5 (unduh laporan Word per kunjungan; titik kembali @4) | 04/12/2026 |
 
 ## Arsip kode
 
