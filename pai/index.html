@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BELAJAR PAI SIAP SUMATIF AKHIR SEMESTER 1 · SD Negeri Bugangin</title>
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hangat, sabar, seperti guru ngaji yang ceria; kalimat pendek untuk anak kelas 3
+   IDEA: buku tulis bergaris + stabilo kuning; jawaban selalu ditemukan di bacaan (alur Si Raja)
+   PICTURE: pita hijau berpola bintang delapan, peta 6 pos belajar, ayat Arab besar
+   COLOUR and TYPE: hijau masjid dominan, pasir hangat pendukung, kuning stabilo aksen; Baloo 2 + Nunito + Scheherazade New
+   LAYOUT: bilah atas, kanvas slide di tengah, bilah kendali bawah (Kembali / Lanjut), tumpuk di HP */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ee,#0f1a17);--paper:light-dark(#ffffff,#16241f);--ink:light-dark(#1d2b27,#e8efe9);--soft:light-dark(#5b6b65,#a9bab3);
+--g:light-dark(#0e6b52,#3fbf93);--gd:light-dark(#0a4a39,#0b3b2e);--gl:light-dark(#e3f3ec,#173a30);
+--sand:light-dark(#f3e6c8,#3a3220);--hl:light-dark(#ffe45c,#8a7310);--hlink:light-dark(#3a2f00,#fff6c8);
+--red:light-dark(#c0392b,#ff8a7a);--line:light-dark(#e6dcc6,#2a3a34);--rule:light-dark(#e8eef7,#1d2c27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0 0 .4em;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.ar{font-family:"Scheherazade New",serif;direction:rtl;unicode-bidi:isolate;line-height:2.1}
+.top{background:var(--gd);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(3vw,16px);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;inset:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+.top b{font-family:"Baloo 2";font-size:20px;position:relative}.top small{opacity:.8;display:block;font-size:13px;line-height:1.2}
+.top .r{margin-left:auto;font-size:14px;opacity:.9;position:relative;text-align:right}
+.logo{width:38px;height:38px;flex:none;position:relative}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px);max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px);color:var(--g)}
+.hero p{color:var(--soft);max-width:60ch}
+.name{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.name input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:min(260px,100%)}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.flow span{background:var(--gl);color:var(--g);border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:18px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px;position:relative;
+  background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);transition:transform .15s}
+.card:hover{transform:translateY(-3px);border-color:var(--g)}
+.card .no{width:44px;height:44px;border-radius:14px;background:var(--g);color:#fff;font:800 22px "Baloo 2";display:grid;place-items:center}
+.card h3{font-size:22px;margin:0}.card p{margin:0;color:var(--soft);font-size:15px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.pill{font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:var(--sand);color:var(--ink)}
+.pill.ok{background:var(--g);color:#fff}
+.stars{color:#e0a800;font-size:18px;letter-spacing:2px}
+.sim{grid-column:1/-1;background:var(--g);color:#fff;border-color:var(--g);background-image:none;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap}
+.sim p{color:#e6fff5}.sim .no{background:#fff;color:var(--g)}
+details.ortu{background:var(--paper);border:2px dashed var(--line);border-radius:16px;padding:14px 18px;margin-top:22px}
+details.ortu summary{font-weight:800;cursor:pointer;min-height:32px}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+.scroll{overflow-x:auto}
+/* materi page */
+.mhead{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.mhead h1{font-size:clamp(30px,4.5vw,46px);color:var(--g);margin:0}
+.src{font-size:13px;font-weight:800;border-radius:8px;padding:3px 10px;background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.step{border:2px solid var(--line);background:var(--paper);border-radius:18px;padding:16px;text-align:left;color:var(--ink);min-height:120px;display:flex;flex-direction:column;gap:4px}
+.step b{font:800 20px "Baloo 2"}.step span{font-size:14px;color:var(--soft)}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-weight:800}
+.step.done .n{background:var(--g);color:#fff}
+.step[disabled]{opacity:.5;cursor:not-allowed}
+.btn{border:0;border-radius:14px;padding:11px 20px;min-height:46px;font-weight:800;background:var(--g);color:#fff}
+.btn.ghost{background:var(--gl);color:var(--g)}
+.btn[disabled]{opacity:.4;cursor:default}
+.link{background:none;border:0;color:var(--g);font-weight:800;text-decoration:underline;padding:6px 0}
+/* run */
+.run{min-height:calc(100dvh - 58px);display:flex;flex-direction:column}
+.stage{flex:1;padding:18px max(3vw,16px) 110px;max-width:1240px;width:100%;margin:0 auto}
+.tag{display:inline-block;font-size:13px;font-weight:800;background:var(--sand);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.tag.w{background:var(--hl);color:var(--hlink)}
+.sheet{background:var(--paper);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,2.5vw,30px);font-size:clamp(17px,1.8vw,21px);
+  background-image:repeating-linear-gradient(transparent 0 39px,var(--rule) 39px 40px);background-position:0 18px}
+.sheet h2{font-size:clamp(24px,3vw,34px);color:var(--g)}
+.sheet p{margin:.2em 0 .7em}.sheet ul,.sheet ol{margin:.2em 0 .7em;padding-left:1.3em}.sheet li{margin:.2em 0}
+.ayat{background:var(--gl);border-radius:16px;padding:10px 16px;margin:10px 0}
+.ayat .ar{font-size:clamp(28px,4vw,42px);text-align:right;display:block}
+.ayat .lt{font-style:italic;color:var(--soft);font-size:.9em}
+.ayat .ti{font-size:.95em}
+.arw{font-size:1.5em}
+mark{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.qcard{background:var(--paper);border:3px solid var(--g);border-radius:22px;padding:clamp(16px,2.5vw,28px)}
+.qno{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.qno i{font-style:normal;width:52px;height:52px;border-radius:50%;background:var(--g);color:#fff;font:800 26px "Baloo 2";display:grid;place-items:center;flex:none}
+.qno small{font-weight:800;font-size:12px;letter-spacing:.02em;color:var(--soft);line-height:1.3;display:block}
+.qtext{font-size:clamp(19px,2.2vw,26px);font-weight:800;line-height:1.4}
+.qar{font-size:clamp(28px,4vw,40px);text-align:center;background:var(--gl);border-radius:14px;padding:6px 12px;margin:10px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;padding:0;list-style:none}
+.opts li{border:2px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:clamp(16px,1.8vw,20px)}
+.opts li b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--sand);display:grid;place-items:center}
+.opts li .ar{font-size:1.45em;line-height:1.6}
+.opts li.right{border-color:var(--g);background:var(--gl)}.opts li.right b{background:var(--g);color:#fff}
+.blank{display:inline-block;min-width:120px;border-bottom:3px dotted var(--soft)}
+.qt td,.qt th{border:1px solid var(--line);text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"src q" "src a";grid-template-rows:auto 1fr;column-gap:18px;align-items:start}.sp-src{grid-area:src}.sp-q{grid-area:q}.sp-a{grid-area:a}.sp-a .ans:first-child{margin-top:14px}
+.split .sheet{font-size:clamp(16px,1.5vw,19px);max-height:calc(100dvh - 230px);overflow:auto}
+.ans{border:2px dashed #d4b400;background:light-dark(#fffbe6,#2b2610);border-radius:16px;padding:14px 16px;margin-top:14px}
+.ans .ar{font-size:1.5em}
+.self{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.self button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:800}
+.self button.on.y{background:var(--g);border-color:var(--g);color:#fff}.self button.on.n{background:var(--red);border-color:var(--red);color:#fff}
+.center{text-align:center;max-width:640px;margin:6vh auto 0}
+.center h2{font-size:clamp(30px,4vw,44px);color:var(--g)}
+.big{width:110px;height:110px;margin:0 auto 10px;display:block}
+.score{font:800 clamp(44px,8vw,72px) "Baloo 2";color:var(--g);line-height:1}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px max(2vw,12px);z-index:5}
+.bar .grow{flex:1;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:13px;color:var(--soft);font-weight:800}
+.prog{width:100%;max-width:340px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--g)}
+.bar .btn{padding:10px 16px}
+.bar .next{min-width:150px;font-size:18px}
+/* widgets */
+.trik{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.trik div{background:var(--gl);border-radius:16px;padding:12px 14px}
+.trik b{display:block;font-family:"Baloo 2";font-size:1.15em;color:var(--g)}
+.drill .line{font-size:clamp(28px,4vw,40px);text-align:right;padding:4px 0;border-bottom:1px dashed var(--line)}
+.drill .w{display:inline-block;margin:0 .12em;padding:0 .15em;border-radius:8px;cursor:pointer}
+.drill .w.h{color:transparent;background:var(--sand);text-shadow:none}
+.lv{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.lv button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:800}
+.lv button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.fc{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:16px;min-height:120px;padding:10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:2px}
+.fc .ar{font-size:30px;line-height:1.7}.fc small{color:var(--soft);font-size:14px}
+.fc.flip{background:var(--g);color:#fff;border-color:var(--g)}.fc.flip small{color:#dff}
+.pairs td{padding:6px}.pairs .ar{font-size:1.4em}
+.letters{font-size:1.6em;letter-spacing:.35em}
+.pair{display:flex;gap:12px;align-items:center;direction:ltr;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;color:#fff;text-align:left;padding:0;position:relative;min-height:44px}
+.mnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}.mnav .btn{width:100%}
+.step.here{border-color:var(--g);box-shadow:0 0 0 4px var(--gl)}.step.here::after{content:"Mulai di sini ▶";font-weight:800;font-size:13px;color:var(--g);margin-top:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:40px;font-weight:800;font-size:14px}
+.chips button.on{background:var(--g);border-color:var(--g);color:#fff}.chips button[disabled]{opacity:.45}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.ask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:20;padding:16px}
+.askbox{background:var(--paper);border-radius:22px;padding:22px;max-width:420px;text-align:center}.askbox h2{color:var(--g)}
+.resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--hl);color:var(--hlink);border:0;border-radius:18px;padding:14px 18px;margin-top:14px;text-align:left;font-weight:800;width:100%;max-width:520px}
+.resume b{font:800 20px "Baloo 2";display:block}
+.plus{font-size:.88em;color:var(--soft);border-left:4px solid var(--sand);padding-left:10px}
+.warn{background:light-dark(#fff1ee,#3a1d18);border-radius:14px;padding:10px 14px;margin:8px 0}
+.tl{list-style:none;padding:0;margin:10px 0;border-left:4px solid var(--g)}
+.tl li{position:relative;padding:4px 0 10px 22px}.tl li::before{content:"";position:absolute;left:-10px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--paper);border:4px solid var(--g)}
+.tl b{font-family:"Baloo 2";color:var(--g);font-size:1.15em}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr);grid-template-areas:"q" "src" "a";row-gap:14px}.sp-a .ans:first-child{margin-top:0}.split .sheet{max-height:none}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.opts{grid-template-columns:minmax(0,1fr)}.bar .hide{display:none}.bar .next{min-width:0}.top .r{display:none}table{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* Layar masuk siswa: pilih kelas → pilih nama (SD N Bugangin) */
+.gerbang h1{color:var(--g)}
+.pilih-kelas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.pilih-kelas button{border:3px solid var(--line);background:var(--paper);color:var(--ink);border-radius:18px;padding:18px 6px;font-family:"Baloo 2";font-size:26px;font-weight:800;min-height:84px}
+.pilih-kelas button small{display:block;font-family:Nunito;font-size:13px;font-weight:700;color:var(--soft)}
+.pilih-kelas button.ada{border-color:var(--g);background:var(--gl);color:var(--g)}
+.pilih-nama{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:14px 0}
+.pilih-nama button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:12px 14px;text-align:left;font-weight:800;min-height:52px}
+.pilih-nama button:hover{border-color:var(--g)}
+.siapa{margin:14px 0 0;padding:10px 14px;border-radius:14px;background:var(--gl)}
+.top b{font-size:clamp(15px,2.2vw,20px)}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" aria-label="Ke beranda"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="4" width="32" height="32" rx="9" fill="#ffe45c"/><path d="M11 13h8v16h-8zM21 13h8v16h-8z" fill="#0e6b52"/><path d="M20 12v18" stroke="#0a4a39" stroke-width="2"/></svg>
+  <div><b>BELAJAR PAI SIAP SUMATIF AKHIR SEMESTER 1</b><small>SD Negeri Bugangin · TA 2026/2027</small></div></button>
+  <div class="r" id="topr">Semester 1 · 2026/2027</div>
+</header>
+<main id="app"><p class="band">Memuat…</p></main>
+
+<script>
+{
+/* ============ TEKS ARAB (dipakai di bacaan, soal, dan sorotan jawaban) ============ */
+const BSM='بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ',K1='اِنَّآ اَعْطَيْنٰكَ الْكَوْثَرَۗ',K2='فَصَلِّ لِرَبِّكَ وَانْحَرْۗ',K3='اِنَّ شَانِئَكَ هُوَ الْاَبْتَرُ',KW='الْكَوْثَرَ';
+const QALA='قَالَ',QILA='قِيْلَ',YAQULU='يَقُوْلُ',SYANI='شَانِئَكَ',NAKA='اَعْطَيْنٰكَ';
+const AA='اَللّٰهُ اَكْبَرُ',AS1='اَشْهَدُ اَنْ لَّا اِلٰهَ اِلَّا اللّٰهُ',AS2='اَشْهَدُ اَنَّ مُحَمَّدًا رَّسُوْلُ اللّٰهِ',HS='حَيَّ عَلَى الصَّلٰوةِ',HF='حَيَّ عَلَى الْفَلَاحِ',LI='لَا اِلٰهَ اِلَّا اللّٰهُ',QQ='قَدْ قَامَتِ الصَّلٰوةُ',SN='اَلصَّلٰوةُ خَيْرٌ مِّنَ النَّوْمِ',LH='لَا حَوْلَ وَلَا قُوَّةَ اِلَّا بِاللّٰهِ',ILL='اِلَّا اللّٰهُ';
+const JAIZ='فِعْلُ كُلِّ مُمْكِنٍ اَوْ تَرْكُهُ',DOA='رَبِّ زِدْنِيْ عِلْمًا',JZK='جَزَاكَ اللّٰهُ خَيْرًا',JZKI='جَزَاكِ اللّٰهُ خَيْرًا',HMD='اَلْحَمْدُ لِلّٰهِ',HUS='حُسْنُ الظَّنِّ';
+const WAJIB=[['وُجُوْدٌ','Wujud','ada'],['قِدَمٌ','Qidam','terdahulu (tidak ada awalnya)'],['بَقَاءٌ','Baqa’','kekal (tidak ada akhirnya)'],['مُخَالَفَةٌ لِلْحَوَادِثِ','Mukhālafatu lil-ḥawādiṡi','berbeda dengan makhluk'],['قِيَامُهُ بِنَفْسِهِ','Qiyāmuhu binafsihi','berdiri sendiri'],['وَحْدَانِيَّةٌ','Waḥdāniyyah','Maha Esa'],['قُدْرَةٌ','Qudrah','Maha Kuasa'],['اِرَادَةٌ','Irādah','Maha Berkehendak'],['عِلْمٌ','\'Ilmun','Maha Mengetahui'],['حَيَاةٌ','Ḥayāh','Maha Hidup'],['سَمْعٌ','Sama\'','Maha Mendengar'],['بَصَرٌ','Baṣar','Maha Melihat'],['كَلَامٌ','Kalām','Maha Berfirman'],['قَادِرًا','Qādiran','keadaan-Nya Maha Kuasa'],['مُرِيْدًا','Murīdan','keadaan-Nya Maha Berkehendak'],['عَالِمًا','\'Āliman','keadaan-Nya Maha Mengetahui'],['حَيًّا','Ḥayyan','keadaan-Nya Maha Hidup'],['سَمِيْعًا','Samī\'an','keadaan-Nya Maha Mendengar'],['بَصِيْرًا','Baṣīran','keadaan-Nya Maha Melihat'],['مُتَكَلِّمًا','Mutakalliman','keadaan-Nya Maha Berfirman']];
+const MUST=[['عَدَمٌ','‘Adam','tidak ada'],['حُدُوْثٌ','Hudus','baru'],['فَنَاءٌ','Fana’','rusak/binasa'],['مُمَاثَلَةٌ لِلْحَوَادِثِ','Mumāṡalatu lil-ḥawādiṡi','sama dengan makhluk'],['قِيَامُهُ بِغَيْرِهِ','Qiyāmuhu bigairihi','berdiri dengan yang lain'],['تَعَدُّدٌ','Ta\'addud','berbilang (lebih dari satu)'],['عَجْزٌ','\'Ajzun','lemah'],['كَرَاهَةٌ','Karāhah','terpaksa'],['جَهْلٌ','Jahlun','bodoh'],['مَوْتٌ','Mautun','mati'],['صَمَمٌ','Ṣamamun','tuli'],['عُمْيٌ','\'Umyun','buta'],['بُكْمٌ','Bukmun','bisu'],['عَاجِزًا','\'Ājizan','keadaan-Nya lemah'],['كَارِهًا','Kārihan','keadaan-Nya terpaksa'],['جَاهِلًا','Jāhilan','keadaan-Nya bodoh'],['مَيِّتًا','Mayyitan','keadaan-Nya mati'],['اَصَمَّ','Aṣamma','keadaan-Nya tuli'],['اَعْمٰى','A\'mā','keadaan-Nya buta'],['اَبْكَمَ','Abkama','keadaan-Nya bisu']];
+
+const ar=(t,c='')=>`<bdi class="ar ${c}" lang="ar" dir="rtl">${t}</bdi>`;
+const ayat=(a,lt,ti)=>`<div class="ayat"><span class="ar" lang="ar">${a}</span>${lt?`<div class="lt">${lt}</div>`:''}${ti?`<div class="ti">${ti}</div>`:''}</div>`;
+const sifatTable=(L)=>`<div class="scroll"><table class="pairs"><thead><tr><th>No</th><th>Arab</th><th>Latin</th><th>Arti</th></tr></thead><tbody>${L.map((s,i)=>`<tr><td>${i+1}</td><td>${ar(s[0])}</td><td>${s[1]}</td><td>${s[2]}</td></tr>`).join('')}</tbody></table></div>`;
+
+/* ============ MATERI ============ */
+const M=[
+{id:'m1',judul:'Q.S. Al-Kausar',sub:'Surah tentang nikmat yang banyak dan cara bersyukur',src:'Rangkuman guru · Hal. 2',kisi:'1–6, 30, 36',
+bacaan:[
+{id:'k-a',h:'Mengenal Surah Al-Kausar',b:`<p>Surah Al-Kausar adalah surah yang sangat pendek. Surah ini terdiri dari 3 ayat.</p><p>Al-Kausar artinya “nikmat yang banyak”.</p><p class="plus">Tambahan: Al-Kausar adalah surah ke-108 dalam Al-Qur’an dan turun di Kota Mekah.</p>`},
+{id:'k-b',h:'Bacaan dan Artinya',b:`${ayat(BSM,'Bismillāhir-raḥmānir-raḥīm','Dengan nama Allah Yang Maha Pengasih lagi Maha Penyayang.')}
+${ayat(K1+' ﴿١﴾','Ayat 1: Inna a‘thainakal kautsar.','Artinya: Sungguh, Kami telah memberimu nikmat yang banyak.')}
+${ayat(K2+' ﴿٢﴾','Ayat 2: Fashalli lirabbika wanhar.','Artinya: Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah.')}
+${ayat(K3+' ﴿٣﴾','Ayat 3: Inna syani’aka huwal abtar.','Artinya: Sungguh, orang yang membencimu dialah yang terputus.')}`},
+{id:'k-c',h:'Pesan Pokok: Bersyukur',b:`<p>Allah Swt. sudah memberi kita banyak sekali nikmat. Ada tubuh yang sehat, keluarga yang menyayangi, makanan, dan teman. Karena itu kita harus bersyukur.</p><p>Bersyukur artinya berterima kasih kepada Allah atas nikmat-Nya.</p><p>Jadi, pesan pokok Q.S. Al-Kausar adalah bersyukur atas nikmat Allah Swt.</p>`},
+{id:'k-d',h:'Cara Bersyukur kepada Allah Swt.',b:`<ul><li>Mengucapkan “Alhamdulillah” ${ar(HMD,'arw')}.</li><li>Melaksanakan salat tepat waktu.</li><li>Berbagi dengan orang lain, misalnya berbagi makanan atau menolong teman.</li><li>Menjaga dan menggunakan nikmat dengan baik.</li></ul><p><b>Contoh:</b> Ani mendapat hadiah buku dari ayah. Ani mengucap “Alhamdulillah”, merawat bukunya, dan rajin membacanya. Itulah sikap bersyukur.</p>`},
+{id:'k-e',h:'Bacaan Panjang di Al-Kausar',b:`<p class="plus">Tambahan, untuk menyambung ke materi Mad:</p><ul><li>${ar(SYANI,'arw')} — huruf syin berharakat fathah diikuti alif, dibaca panjang: syaa.</li><li>${ar(NAKA,'arw')} — huruf nun berharakat fathah berdiri, dibaca panjang: naa.</li></ul>`}],
+hafal:[
+{h:'Trik 1 · Semua ayat berakhiran "-ar"',b:`<p>Dengarkan akhir setiap ayat. Semuanya berbunyi <b>-ar</b>, seperti lagu!</p><div class="trik"><div><b>Ayat 1</b>kaut<u>sar</u> ${ar('الْكَوْثَرَ','arw')}</div><div><b>Ayat 2</b>wanh<u>ar</u> ${ar('وَانْحَرْ','arw')}</div><div><b>Ayat 3</b>abt<u>ar</u> ${ar('الْاَبْتَرُ','arw')}</div></div><p>Kalau lupa akhir ayat, ingat saja: <b>Kautsar – Wanhar – Abtar</b>.</p>`},
+{h:'Trik 2 · Cerita 3 gerakan',b:`<p>Hafalkan dengan gerakan tangan sambil membaca:</p><div class="trik"><div><b>1. Menerima</b>Tangan terbuka seperti menerima hadiah. <i>Allah memberi nikmat yang banyak.</i></div><div><b>2. Takbir</b>Angkat tangan seperti mau salat. <i>Salatlah dan berkurbanlah.</i></div><div><b>3. Gunting</b>Jari seperti gunting memotong. <i>Pembenci Nabi terputus.</i></div></div><p>Urutannya: <b>Diberi → Bersyukur → Pembenci terputus.</b></p>`},
+{h:'Trik 3 · Tangga hafalan 3-3-gabung',b:`<ol><li>Baca ayat 1 sebanyak 3 kali sambil melihat.</li><li>Baca ayat 2 sebanyak 3 kali.</li><li>Gabungkan ayat 1 + 2, baca 3 kali tanpa melihat.</li><li>Baca ayat 3 sebanyak 3 kali.</li><li>Gabungkan semua ayat, baca 3 kali tanpa melihat.</li></ol><p>Sekarang uji hafalanmu. Pilih tingkat, lalu baca. Ketuk kotak untuk mengintip.</p><div class="drill" data-lines="${encodeURIComponent(JSON.stringify([K1,K2,K3]))}"></div>`},
+{h:'Trik 4 · Menulis Arabnya',b:`<p>Tulis pelan-pelan, huruf demi huruf:</p><div class="scroll"><table><tr><th>Kata</th><th>Huruf penyusun</th></tr><tr><td>${ar('الْكَوْثَرَ','arw')}</td><td>${ar('ا ل ك و ث ر','letters')}</td></tr><tr><td>${ar('وَانْحَرْ','arw')}</td><td>${ar('و ا ن ح ر','letters')}</td></tr><tr><td>${ar('الْاَبْتَرُ','arw')}</td><td>${ar('ا ل ا ب ت ر','letters')}</td></tr></table></div><div class="warn"><b>Awas tertukar!</b><br>${ar('ث','arw')} (tsa, titik tiga) di <i>kautsar</i>, bukan ${ar('س','arw')} (sin).<br>${ar('ح','arw')} (ha, tanpa titik) di <i>wanhar</i>, bukan ${ar('خ','arw')} (kha, titik satu).<br>${ar('ت','arw')} (ta, titik dua di atas) di <i>abtar</i>.</div>`},
+{h:'Ingat Ya! (dari rangkuman guru)',b:`<div class="trik"><div><b>3 ayat</b>Surah Al-Kausar terdiri dari 3 ayat.</div><div><b>Ayat pertama</b>Inna a‘thainakal kautsar.<br>${ar(K1,'arw')}</div><div><b>Pesan pokok</b>Bersyukur atas nikmat Allah Swt.</div></div>`}],
+soal:[
+{k:1,t:'pg',q:'Perhatikan potongan ayat berikut! Potongan ayat tersebut terdapat dalam surah …',qa:K1,o:['Al-Ikhlas','Al-Kausar','Al-Fātiḥah','An-Nās'],a:1,ref:'k-b',hl:[K1],bh:'“Inna a‘thainakal kautsar” adalah ayat pertama Q.S. Al-Kausar.'},
+{k:2,t:'pg',q:`Perhatikan potongan ayat berikut!<br>(1) ${ar(K2,'arw')}<br>(2) ${ar(K3,'arw')}<br>(3) ${ar(K1,'arw')}<br>Urutan ayat Q.S. Al-Kausar yang benar adalah …`,o:['(1) – (2) – (3)','(2) – (1) – (3)','(3) – (1) – (2)','(3) – (2) – (1)'],a:2,ref:'k-b',hl:[K1,K2,K3],bh:'Ayat 1: Inna a‘thainakal kautsar. Ayat 2: Fashalli lirabbika wanhar. Ayat 3: Inna syani’aka huwal abtar.'},
+{k:3,t:'pg',q:'Arti ayat di atas adalah …',qa:K1,o:['Sungguh, Kami telah memberimu nikmat yang banyak','Maka laksanakanlah salat karena Tuhanmu','Sungguh, orang yang membencimu dialah yang terputus','Dengan nama Allah Yang Maha Pengasih'],a:0,ref:'k-b',hl:['Artinya: Sungguh, Kami telah memberimu nikmat yang banyak.'],bh:'Ayat pertama artinya: Sungguh, Kami telah memberimu nikmat yang banyak.'},
+{t:'pg',q:'Surah Al-Kausar terdiri dari … ayat.',o:['3','4','5','6'],a:0,ref:'k-a',hl:['Surah ini terdiri dari 3 ayat.'],bh:'Al-Kausar terdiri dari 3 ayat.'},
+{t:'pg',q:'Kata “Al-Kausar” artinya …',o:['terputus','nikmat yang banyak','berkurban','salat'],a:1,ref:'k-a',hl:['Al-Kausar artinya “nikmat yang banyak”.'],bh:'Al-Kausar artinya nikmat yang banyak.'},
+{k:4,t:'pg',q:'Pesan pokok Q.S. Al-Kausar adalah …',o:['Kita harus rajin berolahraga','Bersyukur atas nikmat Allah Swt.','Kita boleh membenci orang lain','Kita harus pandai berdagang'],a:1,ref:'k-c',hl:['pesan pokok Q.S. Al-Kausar adalah bersyukur atas nikmat Allah Swt.'],bh:'Pesan pokoknya: bersyukur atas nikmat Allah Swt.'},
+{t:'pg',q:'Ayat kedua Q.S. Al-Kausar memerintahkan kita untuk …',qa:K2,o:['makan dan minum','bermain dan belajar','salat dan berkurban','tidur dan bangun'],a:2,ref:'k-b',hl:['Artinya: Maka laksanakanlah salat karena Tuhanmu, dan berkurbanlah.'],bh:'Fashalli = maka salatlah, wanhar = dan berkurbanlah.'},
+{k:5,t:'pg',q:'Contoh perilaku yang sesuai dengan pesan pokok Q.S. Al-Kausar adalah …',o:['Menyimpan makanan sendiri agar tidak diminta teman','Salat tepat waktu dan suka berbagi dengan orang lain','Pamer mainan baru kepada teman','Menunda salat karena asyik bermain'],a:1,ref:'k-d',hl:['Melaksanakan salat tepat waktu.','Berbagi dengan orang lain, misalnya berbagi makanan atau menolong teman.'],bh:'Bersyukur ditunjukkan dengan salat tepat waktu dan berbagi.'},
+{k:6,t:'pg',q:'Fatimah naik kelas. Ayah memberinya hadiah sepeda baru. Sikap Fatimah yang sesuai pesan Q.S. Al-Kausar adalah …',o:['Memamerkan sepedanya kepada semua teman','Membiarkan sepedanya kotor dan kehujanan','Mengucap alhamdulillah, berterima kasih kepada ayah, dan merawat sepedanya','Meminta hadiah yang lebih mahal'],a:2,ref:'k-d',hl:['Ani mengucap “Alhamdulillah”, merawat bukunya, dan rajin membacanya. Itulah sikap bersyukur.'],bh:'Sama seperti Ani: mengucap alhamdulillah dan merawat hadiahnya. Itulah sikap bersyukur.'},
+{k:30,t:'is',q:'Lengkapilah potongan ayat berikut!',qa:'اِنَّآ اَعْطَيْنٰكَ ……',a:KW,aa:1,lt:'al-kautsar',ref:'k-b',hl:[K1],bh:'Lanjutannya adalah الْكَوْثَرَ (al-kautsar).'},
+{t:'is',q:'Bersyukur artinya berterima kasih kepada … atas nikmat-Nya.',a:'Allah Swt.',ref:'k-c',hl:['Bersyukur artinya berterima kasih kepada Allah atas nikmat-Nya.'],bh:'Bersyukur = berterima kasih kepada Allah atas nikmat-Nya.'},
+{k:36,t:'ur',q:'Jelaskan satu pesan pokok Q.S. Al-Kausar! Berikan satu contoh penerapannya dalam kehidupan sehari-hari!',a:'Pesan pokok Q.S. Al-Kausar adalah bersyukur atas nikmat Allah Swt. Contohnya: aku mengucapkan alhamdulillah, salat tepat waktu, dan berbagi makanan dengan teman.',rub:['Menyebut pesan pokok: bersyukur atas nikmat Allah Swt.','Memberi satu contoh: mengucap alhamdulillah, salat tepat waktu, berbagi, atau menjaga nikmat dengan baik','Kalimatnya jelas dan lengkap'],ref:'k-d',hl:['Mengucapkan “Alhamdulillah”','Melaksanakan salat tepat waktu.','Berbagi dengan orang lain, misalnya berbagi makanan atau menolong teman.','Menjaga dan menggunakan nikmat dengan baik.'],bh:'Jawaban benar jika ada pesan pokok (bersyukur) dan satu contoh cara bersyukur.'}]},
+
+{id:'m2',judul:'Hukum Bacaan Mad',sub:'Mad thabi’i: bacaan panjang 2 harakat',src:'Rangkuman guru · Hal. 3',kisi:'7, 8, 29',
+bacaan:[
+{id:'d-a',h:'Apa itu Mad?',b:`<p>Mad artinya memanjangkan suara saat membaca huruf Al-Qur’an. Kalau ada huruf mad, kita tidak boleh membaca pendek.</p><p>Huruf mad ada tiga, yaitu alif ${ar('ا','arw')}, ya ${ar('ي','arw')}, dan wawu ${ar('و','arw')}.</p>`},
+{id:'d-b',h:'Mad Thabi’i',b:`<p>Mad thabi’i dibaca panjang 2 harakat (kira-kira 2 ketukan). Mad thabi’i terjadi jika ada:</p><div class="scroll"><table><tr><th>Tanda</th><th>Huruf mad</th><th>Contoh</th></tr><tr><td>Fathah diikuti alif</td><td>${ar('ا','arw')} alif</td><td>${ar('بَا','arw')} dibaca “baa”</td></tr><tr><td>Kasrah diikuti ya sukun</td><td>${ar('يْ','arw')} ya</td><td>${ar('بِيْ','arw')} dibaca “bii”</td></tr><tr><td>Dhammah diikuti wawu sukun</td><td>${ar('وْ','arw')} wawu</td><td>${ar('بُوْ','arw')} dibaca “buu”</td></tr></table></div><p><b>Contoh dalam Al-Qur’an:</b> ${ar(QALA,'arw')} (qaa-la), dibaca panjang pada huruf “qa” karena fathah diikuti alif.</p>`},
+{id:'d-c',h:'Mad dan Bukan Mad',b:`<p class="plus">Tambahan: bandingkan! Yang kiri dibaca panjang, yang kanan dibaca pendek.</p><div class="scroll"><table><tr><th>Mad thabi’i (panjang)</th><th>Bukan mad (pendek)</th></tr><tr><td>${ar(QALA,'arw')} qaa-la</td><td>${ar('قُلْ','arw')} qul</td></tr><tr><td>${ar(QILA,'arw')} qii-la</td><td>${ar('مِنْ','arw')} min</td></tr><tr><td>${ar(YAQULU,'arw')} ya-quu-lu</td><td>${ar('لَمْ','arw')} lam</td></tr></table></div><p>Di Q.S. Al-Kausar ada ${ar(SYANI,'arw')}: fathah diikuti alif, dibaca “syaa”.</p>`}],
+hafal:[
+{h:'Trik 1 · Tiga pasang sahabat',b:`<p>Setiap harakat punya sahabat. Kalau bertemu sahabatnya, bacaannya jadi panjang!</p><div class="trik"><div><b>Fathah ❤ Alif</b>${ar('بَا','arw')} baa</div><div><b>Kasrah ❤ Ya</b>${ar('بِيْ','arw')} bii</div><div><b>Dhammah ❤ Wawu</b>${ar('بُوْ','arw')} buu</div></div><p>Ingat urutan bunyi <b>A – I – U</b> → <b>Alif – Ya – Wawu</b>.</p>`},
+{h:'Trik 2 · Dua ketukan jari',b:`<p>Panjang mad thabi’i = <b>2 harakat</b>. Ketuk meja dua kali sambil membaca:</p><div class="trik"><div><b>qaa (tuk tuk) – la</b>${ar(QALA,'arw')}</div><div><b>baa (tuk tuk)</b>${ar('بَا','arw')}</div><div><b>buu (tuk tuk)</b>${ar('بُوْ','arw')}</div></div><p>Kata kunci: <b>Mad = Memanjangkan</b>. Huruf M untuk M!</p><p>Kalau ada alif setelah fathah, bacalah panjang!</p>`},
+{h:'Trik 3 · Tebak: mad atau bukan?',b:`<p>Lihat kartu, tebak dulu dalam hati, lalu ketuk untuk melihat jawabannya.</p><div class="deck" data-cards="${encodeURIComponent(JSON.stringify([[QALA,'Mad thabi’i: fathah + alif'],['قُلْ','Bukan mad: lam sukun'],['بَا','Mad thabi’i: fathah + alif'],['مِنْ','Bukan mad: nun sukun'],['بُوْ','Mad thabi’i: dhammah + wawu sukun'],[SYANI,'Mad thabi’i: fathah + alif'],['لَمْ','Bukan mad: mim sukun'],['بِيْ','Mad thabi’i: kasrah + ya sukun']]))}"></div>`},
+{h:'Ingat Ya! (dari rangkuman guru)',b:`<div class="trik"><div><b>Mad</b>artinya memanjangkan suara.</div><div><b>Mad thabi’i</b>fathah diikuti alif dibaca panjang 2 harakat.</div><div><b>Ingat!</b>Kalau ada alif setelah fathah, bacalah panjang!</div></div>`}],
+soal:[
+{k:7,t:'pg',q:'Pengertian hukum bacaan mad adalah …',o:['memanjangkan suara saat membaca huruf Al-Qur’an','memantulkan suara saat membaca','mendengungkan suara saat membaca','membaca dengan cepat sekali'],a:0,ref:'d-a',hl:['Mad artinya memanjangkan suara saat membaca huruf Al-Qur’an.'],bh:'Mad artinya memanjangkan suara.'},
+{t:'pg',q:'Kalau ada huruf mad, kita …',o:['membacanya pendek','tidak boleh membaca pendek','tidak usah membacanya','membacanya dengan berdengung'],a:1,ref:'d-a',hl:['Kalau ada huruf mad, kita tidak boleh membaca pendek.'],bh:'Huruf mad dibaca panjang, tidak boleh pendek.'},
+{k:8,t:'pg',q:'Lafaz berikut yang termasuk bacaan mad thabi’i (fathah diikuti alif) adalah …',o:['@قُلْ','@'+QALA,'@مِنْ','@لَمْ'],a:1,ref:'d-b',hl:[QALA],bh:'قَالَ (qaa-la): qaf berharakat fathah diikuti alif, dibaca panjang.'},
+{t:'pg',q:'Bacaan yang benar untuk بَا adalah …',o:['ba (pendek)','baa (panjang 2 harakat)','bi','bu'],a:1,ref:'d-b',hl:['dibaca “baa”'],bh:'Fathah diikuti alif dibaca panjang: baa.'},
+{t:'pg',q:'Bacaan mad thabi’i dibaca panjang … harakat.',o:['1','2','4','6'],a:1,ref:'d-b',hl:['dibaca panjang 2 harakat (kira-kira 2 ketukan)'],bh:'Mad thabi’i dibaca panjang 2 harakat atau kira-kira 2 ketukan.'},
+{t:'pg',q:'Kasrah diikuti ya sukun, contohnya …',o:['@بَا','@بِيْ','@بُوْ','@قُلْ'],a:1,ref:'d-b',hl:['Kasrah diikuti ya sukun'],bh:'بِيْ dibaca “bii”.'},
+{k:29,t:'is',q:'Hukum bacaan Al-Qur’an yang berarti memanjangkan suara disebut …',a:'Mad',ref:'d-a',hl:['Mad artinya memanjangkan suara saat membaca huruf Al-Qur’an.'],bh:'Jawabannya: mad.'},
+{t:'is',q:'Mad thabi’i terjadi jika fathah diikuti huruf …',a:'alif',ref:'d-b',hl:['Fathah diikuti alif'],bh:'Fathah diikuti alif dibaca panjang.'}]},
+
+{id:'m3',judul:'Sifat Wajib, Mustahil, dan Jaiz bagi Allah',sub:'Mengenal Allah melalui sifat-sifat-Nya',src:'Rangkuman guru · Hal. 4 + Buku SIBI Bab II',kisi:'9–12, 14, 31, 32',
+bacaan:[
+{id:'s-a',h:'Tiga Kelompok Sifat Allah',b:`<p>Allah Swt. memiliki sifat-sifat yang sempurna. Kita belajar tiga kelompok sifat Allah:</p><div class="scroll"><table><tr><th>Kelompok</th><th>Artinya</th><th>Contoh</th></tr><tr><td><b>Wajib</b></td><td>Pasti ada pada Allah Swt.</td><td>Wujud (ada), Qidam (terdahulu), Baqa’ (kekal)</td></tr><tr><td><b>Mustahil</b></td><td>Tidak mungkin ada pada Allah Swt.</td><td>‘Adam (tidak ada), Hudus (baru), Fana’ (rusak/binasa)</td></tr><tr><td><b>Jaiz</b></td><td>Boleh bagi Allah: boleh melakukan atau tidak melakukan sesuatu</td><td>Allah menurunkan hujan atau tidak, memberi rezeki atau tidak</td></tr></table></div><p class="plus">Tambahan dari buku: sifat wajib ada 20, sifat mustahil ada 20, sifat jaiz ada 1.</p>`},
+{id:'s-b',h:'Sifat Wajib: Wujud',b:`<p>${ar('وُجُوْدٌ','arw')} <b>Wujud</b> artinya ada. Allah Swt. pasti ada.</p><p>Kita tidak bisa melihat Allah, tetapi kita bisa melihat ciptaan-Nya: langit, bumi, matahari, hewan, dan tumbuhan.</p>`},
+{id:'s-c',h:'Sifat Mustahil: ‘Adam',b:`<p>${ar('عَدَمٌ','arw')} <b>‘Adam</b> artinya tidak ada.</p><p>Sifat ini mustahil bagi Allah Swt., karena Allah pasti ada. ‘Adam adalah kebalikan dari Wujud.</p>`},
+{id:'s-d',h:'Sifat Jaiz',b:`<p>Allah Maha Berkuasa. Allah boleh melakukan sesuatu atau tidak melakukannya, sesuai kehendak-Nya. Tidak ada yang bisa memaksa Allah.</p><p>Contoh: Allah menurunkan hujan atau tidak, memberi rezeki atau tidak.</p><p class="plus">Tambahan dari buku, lafaz sifat jaiz:</p>${ayat(JAIZ,'Fi’lu kulli mumkinin au tarkuhu','Berbuat sesuatu atau tidak berbuat sesuatu.')}`},
+{id:'s-e',h:'Pasangan Sifat Wajib dan Mustahil',b:`<div class="scroll"><table class="pairs"><tr><th>Sifat wajib</th><th>Artinya</th><th>Sifat mustahil (kebalikannya)</th></tr><tr><td>${ar('وُجُوْدٌ')} Wujud</td><td>Ada</td><td>${ar('عَدَمٌ')} ‘Adam (tidak ada)</td></tr><tr><td>${ar('قِدَمٌ')} Qidam</td><td>Terdahulu (tidak ada awalnya)</td><td>${ar('حُدُوْثٌ')} Hudus (baru)</td></tr><tr><td>${ar('بَقَاءٌ')} Baqa’</td><td>Kekal (tidak ada akhirnya)</td><td>${ar('فَنَاءٌ')} Fana’ (rusak/binasa)</td></tr></table></div>`},
+{id:'s-f',h:'Pengayaan: 20 Sifat Wajib (Buku SIBI)',b:`<p class="plus">Bacaan tambahan dari buku. Yang wajib dikuasai untuk tes adalah halaman sebelumnya.</p>${sifatTable(WAJIB)}`},
+{id:'s-g',h:'Pengayaan: 20 Sifat Mustahil (Buku SIBI)',b:`<p class="plus">Bacaan tambahan dari buku.</p>${sifatTable(MUST)}`}],
+hafal:[
+{h:'Trik 1 · Rumus W-M-J',b:`<div class="trik"><div><b>W = Wajib</b>Pasti ada pada Allah</div><div><b>M = Mustahil</b>Tidak mungkin ada pada Allah</div><div><b>J = Jaiz</b>Boleh bagi Allah (melakukan atau tidak)</div></div><p>Cara ingat: <b>Wajib = Wajib ada</b>, <b>Mustahil = Mustahil ada</b>, <b>Jaiz = Juga boleh tidak</b>.</p>`},
+{h:'Trik 2 · Tiga pasang lawan kata',b:`<p>Sifat mustahil adalah kebalikan sifat wajib. Hafalkan berpasangan sambil menunjuk ke atas (wajib) lalu ke bawah (mustahil):</p><div class="trik"><div><b>Wujud ⇄ ‘Adam</b>ada ⇄ tidak ada<br><span class="pair">${ar('وُجُوْدٌ','arw')}<span>⇄</span>${ar('عَدَمٌ','arw')}</span></div><div><b>Qidam ⇄ Hudus</b>terdahulu ⇄ baru<br><span class="pair">${ar('قِدَمٌ','arw')}<span>⇄</span>${ar('حُدُوْثٌ','arw')}</span></div><div><b>Baqa’ ⇄ Fana’</b>kekal ⇄ rusak/binasa<br><span class="pair">${ar('بَقَاءٌ','arw')}<span>⇄</span>${ar('فَنَاءٌ','arw')}</span></div></div><p>Ucapkan berirama: <b>“Wu-Qi-Ba … ‘A-Hu-Fa!”</b></p>`},
+{h:'Trik 3 · Jangan tertukar!',b:`<div class="warn"><b>‘Adam</b> ${ar('عَدَمٌ','arw')} diawali huruf ‘ain ${ar('ع','arw')}, artinya <b>tidak ada</b>. Ini bukan nama Nabi Adam ${ar('اٰدَمُ','arw')}.</div><p>Qidam ${ar('قِدَمٌ','arw')} dan ‘Adam ${ar('عَدَمٌ','arw')} sama-sama berakhiran ${ar('دَمٌ','arw')}. Bedanya hanya huruf depan: ${ar('ق','arw')} (Qidam, wajib) atau ${ar('ع','arw')} (‘Adam, mustahil).</p><div class="scroll"><table><tr><th>Kata</th><th>Huruf penyusun</th></tr><tr><td>${ar('وُجُوْدٌ','arw')} Wujud</td><td>${ar('و ج و د','letters')}</td></tr><tr><td>${ar('قِدَمٌ','arw')} Qidam</td><td>${ar('ق د م','letters')}</td></tr><tr><td>${ar('عَدَمٌ','arw')} ‘Adam</td><td>${ar('ع د م','letters')}</td></tr><tr><td>${ar('فَنَاءٌ','arw')} Fana’</td><td>${ar('ف ن ا ء','letters')}</td></tr></table></div>`},
+{h:'Trik 4 · Kartu 6 sifat utama',b:`<p>Baca tulisan Arabnya, sebutkan nama dan artinya, lalu ketuk kartu.</p><div class="deck" data-cards="${encodeURIComponent(JSON.stringify([...WAJIB.slice(0,3).map(w=>[w[0],'Wajib: '+w[1]+' = '+w[2]]),...MUST.slice(0,3).map(w=>[w[0],'Mustahil: '+w[1]+' = '+w[2]])]))}"></div>`},
+{h:'Bonus · Tiga gerbong 20 sifat wajib',b:`<p class="plus">Bonus untuk yang ingin hafal semua 20 sifat wajib dari buku.</p><div class="trik"><div><b>Gerbong 1 (6)</b>Wu – Qi – Ba – Mu – Qi – Wa<br><small>Wujud, Qidam, Baqa’, Mukhālafatu lil-ḥawādiṡi, Qiyāmuhu binafsihi, Waḥdāniyyah</small></div><div><b>Gerbong 2 (7)</b>Qu – I – I – Ha – Sa – Ba – Ka<br><small>Qudrah, Irādah, ‘Ilmun, Ḥayāh, Sama’, Baṣar, Kalām</small></div><div><b>Gerbong 3 (7)</b>Gerbong 2 + akhiran “-an”<br><small>Qādiran, Murīdan, ‘Āliman, Ḥayyan, Samī’an, Baṣīran, Mutakalliman</small></div></div><div class="deck" data-cards="${encodeURIComponent(JSON.stringify(WAJIB.map(w=>[w[0],w[1]+' = '+w[2]])))}"></div>`},
+{h:'Ingat Ya! (dari rangkuman guru)',b:`<div class="trik"><div><b>Wajib</b>pasti ada pada Allah</div><div><b>Mustahil</b>tidak mungkin ada pada Allah</div><div><b>Jaiz</b>boleh bagi Allah</div><div><b>Wujud</b>artinya ada. Kebalikannya ‘Adam, artinya tidak ada.</div></div>`}],
+soal:[
+{k:9,t:'pg',q:'Pernyataan yang benar tentang sifat-sifat Allah Swt. adalah …',o:['Sifat wajib adalah sifat yang tidak mungkin ada pada Allah','Sifat mustahil adalah sifat yang pasti ada pada Allah','Sifat wajib pasti ada pada Allah, sifat mustahil tidak mungkin ada pada Allah','Sifat jaiz adalah sifat yang tidak boleh bagi Allah'],a:2,ref:'s-a',hl:['Pasti ada pada Allah Swt.','Tidak mungkin ada pada Allah Swt.'],bh:'Wajib = pasti ada, mustahil = tidak mungkin ada, jaiz = boleh bagi Allah.'},
+{k:10,t:'pg',q:'Sifat wajib Allah Swt. yang artinya “ada” adalah …',o:['Qidam','Wujud','Baqa’','Hudus'],a:1,ref:'s-b',hl:['Wujud'],bh:'Wujud artinya ada. Qidam = terdahulu, Baqa’ = kekal, Hudus = baru.'},
+{k:11,t:'pg',q:'Sifat mustahil Allah Swt. ‘Adam artinya …',o:['tidak ada','baru','rusak','kekal'],a:0,ref:'s-c',hl:['artinya tidak ada.'],bh:'‘Adam artinya tidak ada, kebalikan dari Wujud.'},
+{k:12,t:'pg',q:'Makna sifat jaiz bagi Allah Swt. adalah …',o:['Allah pasti ada','Allah boleh melakukan sesuatu atau tidak melakukannya, sesuai kehendak-Nya','Allah tidak mungkin tidak ada','Allah kekal selamanya'],a:1,ref:'s-d',hl:['Allah boleh melakukan sesuatu atau tidak melakukannya, sesuai kehendak-Nya.'],bh:'Jaiz: Allah boleh melakukan atau tidak melakukan sesuatu, contohnya menurunkan hujan atau tidak.'},
+{k:14,t:'pg',q:`Perhatikan tabel berikut!<div class="scroll"><table class="qt"><tr><th>Pilihan</th><th>Nama sifat</th><th>Kelompok sifat</th></tr><tr><td>A</td><td>Qidam</td><td>Sifat mustahil</td></tr><tr><td>B</td><td>Fana’</td><td>Sifat wajib</td></tr><tr><td>C</td><td>Wujud</td><td>Sifat wajib</td></tr><tr><td>D</td><td>‘Adam</td><td>Sifat wajib</td></tr></table></div>Pasangan nama sifat dan kelompoknya yang benar adalah …`,o:['A','B','C','D'],a:2,ref:'s-a',hl:['Wujud (ada), Qidam (terdahulu), Baqa’ (kekal)'],bh:'Wujud dan Qidam termasuk sifat wajib. Fana’ dan ‘Adam termasuk sifat mustahil.'},
+{t:'pg',q:'Kebalikan dari sifat Baqa’ (kekal) adalah …',o:['Hudus','‘Adam','Fana’','Wujud'],a:2,ref:'s-e',hl:['Fana’ (rusak/binasa)'],bh:'Baqa’ = kekal, kebalikannya Fana’ = rusak/binasa.'},
+{t:'pg',q:'Sifat mustahil Hudus artinya …',o:['ada','baru','kekal','terdahulu'],a:1,ref:'s-e',hl:['Hudus (baru)'],bh:'Hudus artinya baru, kebalikan dari Qidam (terdahulu).'},
+{t:'pg',q:'Kita tidak bisa melihat Allah, tetapi kita yakin Allah ada karena …',o:['ada yang bercerita','kita bisa melihat ciptaan-Nya: langit, bumi, matahari, hewan, dan tumbuhan','kita pernah bermimpi','Allah sama dengan makhluk'],a:1,ref:'s-b',hl:['kita bisa melihat ciptaan-Nya: langit, bumi, matahari, hewan, dan tumbuhan.'],bh:'Ciptaan Allah menjadi bukti bahwa Allah pasti ada (Wujud).'},
+{k:31,t:'is',q:'Sifat wajib Allah Swt. yang berarti “ada” adalah …',a:'Wujud',ref:'s-b',hl:['Wujud'],bh:'Wujud artinya ada.'},
+{k:32,t:'is',q:'Sifat mustahil Allah Swt. yang merupakan kebalikan dari sifat Wujud adalah …',a:'‘Adam (tidak ada)',ref:'s-c',hl:['‘Adam adalah kebalikan dari Wujud.'],bh:'Wujud (ada) ⇄ ‘Adam (tidak ada).'},
+{t:'is',q:'Sifat wajib Qidam artinya …',a:'terdahulu (tidak ada awalnya)',ref:'s-e',hl:['Terdahulu (tidak ada awalnya)'],bh:'Qidam artinya terdahulu, tidak ada awalnya.'}]},
+
+{id:'m4',judul:'Perilaku Terpuji',sub:'Jujur, husnuzan, berdoa dan ikhtiar, berterima kasih',src:'Rangkuman guru · Hal. 5',kisi:'13, 15–20, 33, 34, 37',
+bacaan:[
+{id:'p-a',h:'Jujur karena Yakin kepada Allah Swt.',b:`<p>Perilaku terpuji adalah sikap baik yang disukai Allah Swt. dan disukai banyak orang.</p><p>Jujur artinya berkata dan berbuat sesuai kenyataan. Orang yang yakin bahwa Allah Maha Melihat akan tetap jujur walaupun tidak ada yang melihat.</p><ul><li>Tidak menyontek saat ulangan.</li><li>Mengembalikan barang atau uang yang bukan milik kita.</li><li>Berkata benar walaupun takut dimarahi.</li></ul><p><b>Contoh:</b> Budi menemukan uang di lantai kelas. Budi tidak mengambilnya. Ia menyerahkan uang itu kepada Bu Guru, karena ia yakin Allah Maha Melihat. Dengan begitu, pemilik uang bisa menemukan uangnya kembali dan Budi mendapat pahala.</p>`},
+{id:'p-b',h:'Husnuzan kepada Allah Swt.',b:`<p>Husnuzan artinya berprasangka baik kepada Allah Swt. Kita percaya bahwa apa pun yang Allah berikan pasti yang terbaik untuk kita.</p><p><b>Contoh:</b> Rina meraih juara kedua dalam lomba. Rina tidak sedih berlebihan. Ia berkata, “Alhamdulillah, ini yang terbaik dari Allah.” Rina juga tetap belajar agar lebih baik lagi.</p>`},
+{id:'p-c',h:'Berdoa dan Ikhtiar',b:`<ul><li><b>Berdoa</b> artinya memohon kepada Allah Swt.</li><li><b>Ikhtiar</b> artinya usaha yang sungguh-sungguh untuk mencapai tujuan.</li></ul><p>Doa dan ikhtiar harus dilakukan bersama-sama, lalu ditambah husnuzan kepada Allah.</p><p><b>Contoh:</b> Dani belum paham pelajaran. Dani berdoa, bertanya kepada guru, dan belajar lagi. Ia yakin Allah akan membantunya.</p><p class="plus">Tambahan, doa sebelum belajar:</p>${ayat(DOA,'Rabbi zidnī ‘ilmā','Ya Tuhanku, tambahkanlah ilmu kepadaku.')}`},
+{id:'p-d',h:'Hubungan Doa, Ikhtiar, dan Husnuzan',b:`<ul><li>Berdoa tanpa berusaha: belum lengkap.</li><li>Berusaha tanpa berdoa: juga belum lengkap.</li><li>Berdoa + berusaha + berprasangka baik kepada Allah = sikap yang benar.</li></ul><p>Ingat rumus <b>3B</b>: <b>Berdoa – Berusaha – Baik sangka</b>.</p>`},
+{id:'p-e',h:'Berterima Kasih',b:`<p>Saat ditolong orang lain, kita harus berterima kasih. Ini adalah bagian dari bersyukur.</p><p><b>Contoh:</b> Tono terjatuh dari sepeda dan ditolong temannya. Tono mengucapkan “Terima kasih” atau “Jazakallahu khairan” (semoga Allah membalasmu dengan kebaikan), lalu tersenyum dengan ramah.</p>${ayat(JZK,'Jazakallahu khairan','Semoga Allah membalasmu dengan kebaikan.')}`}],
+hafal:[
+{h:'Trik 1 · Rumus 3B',b:`<div class="trik"><div><b>1. Berdoa</b>Memohon kepada Allah Swt.</div><div><b>2. Berusaha</b>Ikhtiar: usaha sungguh-sungguh.</div><div><b>3. Baik sangka</b>Husnuzan: yang Allah berikan pasti terbaik.</div></div><p>Ucapkan sambil mengacungkan jari satu, dua, tiga: <b>“Berdoa, berusaha, baik sangka!”</b> Kalau hanya satu atau dua: belum lengkap!</p>`},
+{h:'Trik 2 · Kamus kata sulit',b:`<div class="scroll"><table><tr><th>Kata</th><th>Arti</th><th>Cara ingat</th></tr><tr><td><b>Husnuzan</b> ${ar(HUS,'arw')}</td><td>berprasangka baik kepada Allah</td><td>Husnu = baik, zan = sangka → baik sangka</td></tr><tr><td><b>Ikhtiar</b></td><td>usaha sungguh-sungguh</td><td>Ikhtiar = Ikhlas berusaha, tidak menyerah</td></tr><tr><td><b>Berdoa</b></td><td>memohon kepada Allah Swt.</td><td>Doa = Dekat dengan Allah</td></tr><tr><td><b>Jujur</b></td><td>berkata dan berbuat sesuai kenyataan</td><td>Allah Maha Melihat</td></tr></table></div>`},
+{h:'Trik 3 · Lima tokoh, lima sikap',b:`<p>Ingat tokoh-tokoh di rangkuman. Tiap tokoh satu sikap:</p><div class="trik"><div><b>Budi = Jujur</b>Uang di lantai kelas diserahkan ke Bu Guru.</div><div><b>Rina = Husnuzan</b>Juara dua: “Alhamdulillah, ini yang terbaik dari Allah.”</div><div><b>Dani = Doa + Ikhtiar</b>Belum paham: berdoa, bertanya, belajar lagi.</div><div><b>Tono = Terima kasih</b>Ditolong saat jatuh dari sepeda.</div><div><b>Ani = Bersyukur</b>Hadiah buku dirawat dan dibaca.</div></div>`},
+{h:'Trik 4 · Ucapan-ucapan baik',b:`${ayat(HMD,'Alhamdulillah','Segala puji bagi Allah. Diucapkan saat mendapat nikmat.')}${ayat(JZK,'Jazakallahu khairan','Semoga Allah membalasmu dengan kebaikan. Diucapkan saat ditolong.')}<div class="drill" data-lines="${encodeURIComponent(JSON.stringify([HMD,JZK]))}"></div>`},
+{h:'Trik 5 · Apa yang harus kulakukan?',b:`<p>Baca kejadiannya, pikirkan sikapmu, lalu ketuk kartu.</p><div class="deck" data-plain="1" data-cards="${encodeURIComponent(JSON.stringify([['Ditolong teman saat jatuh','Ucapkan terima kasih / jazakallahu khairan'],['Juara kedua lomba','Alhamdulillah, ini yang terbaik dari Allah. Tetap belajar'],['Belum paham pelajaran','Berdoa, bertanya kepada guru, belajar lagi'],['Guru keluar saat ulangan','Tetap jujur, Allah Maha Melihat'],['Menemukan uang di kelas','Serahkan kepada Bu Guru'],['Takut dimarahi','Tetap berkata benar']]))}"></div>`},
+{h:'Ingat Ya! (dari rangkuman guru)',b:`<div class="trik"><div><b>Jujur</b>Allah Maha Melihat.</div><div><b>Husnuzan</b>berprasangka baik kepada Allah.</div><div><b>Ikhtiar</b>usaha sungguh-sungguh.</div><div><b>Ditolong?</b>Ucapkan terima kasih.</div></div>`}],
+soal:[
+{k:13,t:'pg',q:'Saat ulangan, guru keluar kelas sebentar. Beberapa teman membuka buku. Dani tetap mengerjakan sendiri tanpa menyontek. Dani bersikap begitu karena …',o:['yakin Allah Maha Melihat sehingga ia tetap jujur','takut ketahuan teman','tidak membawa buku','ingin dipuji guru saja'],a:0,ref:'p-a',hl:['Orang yang yakin bahwa Allah Maha Melihat akan tetap jujur walaupun tidak ada yang melihat.'],bh:'Orang yang yakin Allah Maha Melihat tetap jujur walaupun tidak ada yang melihat.'},
+{k:15,t:'pg',q:'Arti sikap husnuzan kepada Allah Swt. adalah …',o:['berprasangka buruk kepada Allah','berprasangka baik kepada Allah','berusaha sungguh-sungguh','memohon kepada Allah'],a:1,ref:'p-b',hl:['Husnuzan artinya berprasangka baik kepada Allah Swt.'],bh:'Husnuzan artinya berprasangka baik kepada Allah Swt.'},
+{k:16,t:'pg',q:'Salsa sudah belajar perkalian, tetapi belum juga paham. Sikap Salsa yang tepat adalah …',o:['Berhenti belajar karena merasa bodoh','Menyalahkan guru','Berdoa, bertanya kepada guru, belajar lagi, dan yakin Allah akan membantunya','Menyontek pekerjaan teman'],a:2,ref:'p-c',hl:['Dani berdoa, bertanya kepada guru, dan belajar lagi. Ia yakin Allah akan membantunya.'],bh:'Sama seperti Dani: berdoa, berikhtiar, dan husnuzan kepada Allah.'},
+{k:17,t:'pg',q:'Contoh perilaku berdoa dan berikhtiar yang benar adalah …',o:['Ingin nilai bagus, berdoa saja tanpa belajar','Ingin pandai, berdoa lalu rajin belajar dan bertanya kepada guru','Ingin juara, berlatih keras tetapi tidak mau berdoa','Ingin pandai, tidur sepanjang hari'],a:1,ref:'p-c',hl:['Doa dan ikhtiar harus dilakukan bersama-sama'],bh:'Doa dan ikhtiar harus dilakukan bersama-sama.'},
+{k:18,t:'pg',q:'Raka terjatuh dari sepeda. Bima segera menolongnya. Sikap Raka yang tepat setelah ditolong adalah …',o:['Diam saja lalu pergi','Mengucapkan terima kasih atau jazakallahu khairan, lalu tersenyum ramah','Marah karena malu','Menyalahkan Bima'],a:1,ref:'p-e',hl:['Tono mengucapkan “Terima kasih” atau “Jazakallahu khairan” (semoga Allah membalasmu dengan kebaikan), lalu tersenyum dengan ramah.'],bh:'Saat ditolong orang lain, kita harus berterima kasih.'},
+{k:19,t:'pg',q:'Aisyah meraih juara kedua dalam lomba mewarnai. Sikap husnuzan yang tepat adalah …',o:['Menangis dan tidak mau ikut lomba lagi','Menuduh juri tidak adil','Mengucap alhamdulillah, yakin ini yang terbaik dari Allah, dan tetap berlatih','Merobek hasil gambarnya'],a:2,ref:'p-b',hl:['Ia berkata, “Alhamdulillah, ini yang terbaik dari Allah.” Rina juga tetap belajar agar lebih baik lagi.'],bh:'Sama seperti Rina: tidak sedih berlebihan, husnuzan, dan tetap berusaha.'},
+{k:20,t:'pg',q:'Hubungan yang benar antara doa, ikhtiar, dan husnuzan adalah …',o:['Cukup berdoa saja, tidak perlu berusaha','Cukup berusaha saja, tidak perlu berdoa','Berdoa, berusaha, dan berprasangka baik kepada Allah','Husnuzan saja tanpa berdoa dan berusaha'],a:2,ref:'p-d',hl:['Berdoa + berusaha + berprasangka baik kepada Allah = sikap yang benar.'],bh:'Berdoa tanpa berusaha belum lengkap. Berusaha tanpa berdoa juga belum lengkap.'},
+{t:'pg',q:'Ucapan “Jazakallahu khairan” artinya …',o:['Segala puji bagi Allah','Semoga Allah membalasmu dengan kebaikan','Allah Mahabesar','Dengan nama Allah'],a:1,ref:'p-e',hl:['semoga Allah membalasmu dengan kebaikan'],bh:'Jazakallahu khairan = semoga Allah membalasmu dengan kebaikan.'},
+{k:33,t:'is',q:'Sikap berprasangka baik kepada Allah Swt. disebut …',a:'Husnuzan',ref:'p-b',hl:['Husnuzan artinya berprasangka baik kepada Allah Swt.'],bh:'Husnuzan = berprasangka baik kepada Allah.'},
+{k:34,t:'is',q:'Usaha sungguh-sungguh untuk mencapai tujuan disebut …',a:'Ikhtiar',ref:'p-c',hl:['artinya usaha yang sungguh-sungguh untuk mencapai tujuan.'],bh:'Ikhtiar = usaha sungguh-sungguh.'},
+{t:'is',q:'Berdoa artinya memohon kepada …',a:'Allah Swt.',ref:'p-c',hl:['artinya memohon kepada Allah Swt.'],bh:'Berdoa artinya memohon kepada Allah Swt.'},
+{k:37,t:'ur',q:'Saat piket pagi, kamu menemukan uang di lantai kelas. Tidak ada orang yang melihat. Apa yang akan kamu lakukan? Jelaskan alasannya yang menunjukkan keyakinan kepada Allah Swt.!',a:'Aku tidak mengambil uang itu. Aku menyerahkannya kepada Bu Guru agar pemiliknya bisa menemukan uangnya kembali. Alasannya, aku yakin Allah Maha Melihat walaupun tidak ada orang yang melihat. Dengan jujur, aku juga mendapat pahala.',rub:['Tindakan: tidak mengambil uang, lalu menyerahkannya kepada guru','Alasan keyakinan: Allah Maha Melihat walaupun tidak ada yang melihat','Nilai tambah: pemilik bisa menemukan uangnya kembali, mendapat pahala, jujur disukai Allah'],ref:'p-a',hl:['Budi tidak mengambilnya. Ia menyerahkan uang itu kepada Bu Guru, karena ia yakin Allah Maha Melihat.'],bh:'Jawaban lengkap memuat tindakan (menyerahkan ke guru) dan alasan (Allah Maha Melihat).'}]},
+
+{id:'m5',judul:'Azan dan Ikamah',sub:'Lafaz, arti, adab mendengar, dan urutan salat berjamaah',src:'Rangkuman guru · Hal. 6',kisi:'21–24, 35',
+bacaan:[
+{id:'a-a',h:'Azan',b:`<p>Azan adalah panggilan untuk mengajak orang melaksanakan salat wajib. Azan dibaca saat waktu salat sudah masuk. Azan dikumandangkan oleh muazin.</p>${ayat(AA+' '+AA,'Allahu akbar, Allahu akbar','Artinya: Allah Mahabesar, Allah Mahabesar.')}${ayat(AS1,'Asyhadu an laa ilaaha illallaah','Artinya: Aku bersaksi bahwa tidak ada tuhan selain Allah.')}<p><b>Allahu Akbar</b> artinya Allah Mahabesar. Lafaz ini dibaca pertama kali dalam azan.</p>`},
+{id:'a-b',h:'Lafaz Azan Lengkap',b:`<p class="plus">Tambahan: seluruh lafaz azan.</p><div class="scroll"><table class="pairs"><tr><th>Lafaz</th><th>Arti</th><th>Dibaca</th></tr>
+<tr><td>${ar(AA)}<br><i>Allahu akbar</i></td><td>Allah Mahabesar</td><td>4×</td></tr>
+<tr><td>${ar(AS1)}<br><i>Asyhadu an laa ilaaha illallaah</i></td><td>Aku bersaksi bahwa tidak ada tuhan selain Allah</td><td>2×</td></tr>
+<tr><td>${ar(AS2)}<br><i>Asyhadu anna Muhammadar rasuulullaah</i></td><td>Aku bersaksi bahwa Nabi Muhammad utusan Allah</td><td>2×</td></tr>
+<tr><td>${ar(HS)}<br><i>Hayya ‘alash-shalaah</i></td><td>Marilah salat</td><td>2×</td></tr>
+<tr><td>${ar(HF)}<br><i>Hayya ‘alal-falaah</i></td><td>Marilah menuju kemenangan</td><td>2×</td></tr>
+<tr><td>${ar(AA)}<br><i>Allahu akbar</i></td><td>Allah Mahabesar</td><td>2×</td></tr>
+<tr><td>${ar(LI)}<br><i>Laa ilaaha illallaah</i></td><td>Tidak ada tuhan selain Allah</td><td>1×</td></tr></table></div>`},
+{id:'a-c',h:'Ikamah',b:`<p>Ikamah adalah tanda bahwa salat berjamaah akan segera dimulai. Ikamah dibaca setelah azan. Bacaan ikamah mirip azan, tetapi lebih singkat dan lebih cepat.</p><p><b>Lafaz khas ikamah (tidak ada dalam azan):</b></p>${ayat(QQ,'Qad qāmatiṣ-ṣalāh','Artinya: Salat sudah akan didirikan.')}`},
+{id:'a-d',h:'Adab Mendengar Azan',b:`<ul><li>Berhenti bermain atau berhenti berbicara.</li><li>Mendengarkan azan dengan tenang.</li><li>Menjawab azan dalam hati atau pelan.</li><li>Berdoa setelah azan selesai.</li><li>Bersiap-siap untuk salat.</li></ul>`},
+{id:'a-e',h:'Urutan Salat Berjamaah',b:`<ol><li>Azan dikumandangkan oleh muazin.</li><li>Berdoa setelah azan.</li><li>Ikamah dibaca.</li><li>Salat berjamaah dimulai, dipimpin oleh imam.</li></ol><p>Singkatnya: <b>azan → berdoa → ikamah → salat berjamaah</b>.</p>`}],
+hafal:[
+{h:'Trik 1 · Azan memanggil, ikamah memulai',b:`<div class="trik"><div><b>Azan = Ajakan</b>Panggilan salat, saat waktu salat masuk. Huruf A untuk A!</div><div><b>Ikamah = Imam siap</b>Tanda salat berjamaah akan dimulai. Huruf I untuk I!</div></div><p>Urutan: <b>Azan → Berdoa → Ikamah → Imam memimpin salat.</b> Ingat “A-B-I-I”.</p>`},
+{h:'Trik 2 · Ciri khas ikamah',b:`${ayat(QQ,'Qad qāmatiṣ-ṣalāh','Salat sudah akan didirikan')}<p>Kata <b>qāmat</b> mirip kata <b>iqāmah</b> (ikamah). Jadi “qad qāmat” pasti milik ikamah!</p><p>Ikamah = azan yang lebih singkat dan lebih cepat + <b>qad qāmatiṣ-ṣalāh</b>.</p>`},
+{h:'Trik 3 · Hitungan azan 4-2-2-2-2-2-1',b:`<p>Hafalkan jumlah ucapannya seperti nomor telepon: <b>4 – 2 – 2 – 2 – 2 – 2 – 1</b></p><div class="trik"><div><b>4×</b>Allahu akbar</div><div><b>2×</b>Asyhadu an laa ilaaha illallaah</div><div><b>2×</b>Asyhadu anna Muhammadar rasuulullaah</div><div><b>2×</b>Hayya ‘alash-shalaah</div><div><b>2×</b>Hayya ‘alal-falaah</div><div><b>2×</b>Allahu akbar</div><div><b>1×</b>Laa ilaaha illallaah</div></div><p>Kalimat pertama selalu <b>Allahu akbar</b> = Allah Mahabesar.</p>`},
+{h:'Trik 4 · Uji hafalan lafaz azan',b:`<p>Pilih tingkat, lalu lafalkan. Ketuk kotak untuk mengintip.</p><div class="drill" data-lines="${encodeURIComponent(JSON.stringify([AA+' '+AA,AS1,AS2,HS,HF,AA,LI]))}"></div>`},
+{h:'Trik 5 · Menulis Arabnya',b:`<div class="scroll"><table><tr><th>Kata</th><th>Huruf penyusun</th></tr><tr><td>${ar('اَكْبَرُ','arw')} akbar</td><td>${ar('ا ك ب ر','letters')}</td></tr><tr><td>${ar('اَشْهَدُ','arw')} asyhadu</td><td>${ar('ا ش ه د','letters')}</td></tr><tr><td>${ar('اِلَّا اللّٰهُ','arw')} illallaah</td><td>${ar('ا ل ا ا ل ل ه','letters')}</td></tr><tr><td>${ar('قَامَتِ','arw')} qaamat</td><td>${ar('ق ا م ت','letters')}</td></tr></table></div><div class="warn"><b>Awas!</b> ${ar('قَدْ قَامَتِ','arw')} memakai huruf qaf ${ar('ق','arw')} (titik dua), bukan fa ${ar('ف','arw')} (titik satu).</div>`},
+{h:'Ingat Ya! (dari rangkuman guru)',b:`<div class="trik"><div><b>Azan</b>panggilan salat. <b>Ikamah</b>: tanda salat akan dimulai.</div><div><b>Allahu Akbar</b>artinya Allah Mahabesar.</div><div><b>Qad qāmatiṣ-ṣalāh</b>hanya ada dalam ikamah.</div><div><b>Mendengar azan?</b>Berhentilah bermain!</div></div>`}],
+soal:[
+{k:21,t:'pg',q:'Lafaz azan yang artinya “Allah Mahabesar” adalah …',o:['@'+AA,'@'+HS,'@'+QQ,'@'+LI],a:0,ref:'a-a',hl:[AA+' '+AA],bh:'اَللّٰهُ اَكْبَرُ (Allahu akbar) artinya Allah Mahabesar.'},
+{k:22,t:'pg',q:'Lafaz yang hanya dibaca dalam ikamah dan tidak ada dalam azan adalah …',o:['@'+AA,'@'+HF,'@'+QQ,'@'+AS1],a:2,ref:'a-c',hl:[QQ],bh:'Qad qāmatiṣ-ṣalāh hanya ada dalam ikamah.'},
+{k:23,t:'pg',q:'Umar dan teman-temannya sedang bermain bola. Tiba-tiba terdengar azan asar. Sikap yang tepat adalah …',o:['Terus bermain sampai pertandingan selesai','Berhenti bermain, mendengarkan azan dengan tenang, lalu bersiap salat','Bermain sambil berteriak lebih keras','Pulang lalu menonton televisi'],a:1,ref:'a-d',hl:['Berhenti bermain atau berhenti berbicara.','Mendengarkan azan dengan tenang.','Bersiap-siap untuk salat.'],bh:'Mendengar azan? Berhentilah bermain, dengarkan, lalu bersiap salat.'},
+{k:24,t:'pg',q:'Perhatikan kegiatan berikut!<br>(1) ikamah dibaca<br>(2) salat berjamaah dipimpin imam<br>(3) azan dikumandangkan<br>(4) berdoa setelah azan<br>Urutan yang benar adalah …',o:['(1) – (3) – (4) – (2)','(3) – (4) – (1) – (2)','(3) – (1) – (2) – (4)','(4) – (3) – (1) – (2)'],a:1,ref:'a-e',hl:['Azan dikumandangkan oleh muazin.','Berdoa setelah azan.','Ikamah dibaca.','Salat berjamaah dimulai, dipimpin oleh imam.'],bh:'Azan → berdoa setelah azan → ikamah → salat berjamaah.'},
+{t:'pg',q:'Azan adalah …',o:['tanda salat berjamaah akan dimulai','panggilan untuk mengajak orang melaksanakan salat wajib','doa setelah salat','bacaan saat sujud'],a:1,ref:'a-a',hl:['Azan adalah panggilan untuk mengajak orang melaksanakan salat wajib.'],bh:'Azan = panggilan salat. Ikamah = tanda salat akan dimulai.'},
+{t:'pg',q:'Ikamah dibaca …',o:['sebelum azan','setelah azan','setelah salat','saat tidur'],a:1,ref:'a-c',hl:['Ikamah dibaca setelah azan.'],bh:'Ikamah dibaca setelah azan, lebih singkat dan lebih cepat.'},
+{t:'pg',q:'Salah satu adab ketika mendengar azan adalah …',o:['menjawab azan dalam hati atau pelan','berteriak memanggil teman','menyalakan musik','tetap mengobrol'],a:0,ref:'a-d',hl:['Menjawab azan dalam hati atau pelan.'],bh:'Kita menjawab azan dalam hati atau pelan.'},
+{k:35,t:'is',q:'Lengkapilah lafaz azan berikut!',qa:'اَشْهَدُ اَنْ لَّا اِلٰهَ ……',a:ILL,aa:1,lt:'illallaah',ref:'a-a',hl:[AS1],bh:'Lafaz lengkapnya: Asyhadu an laa ilaaha illallaah.'},
+{t:'is',q:'Orang yang mengumandangkan azan disebut …',a:'Muazin',ref:'a-e',hl:['Azan dikumandangkan oleh muazin.'],bh:'Muazin = orang yang mengumandangkan azan.'}]},
+
+{id:'m6',judul:'Kisah Nabi Muhammad saw.',sub:'Kelahiran dan masa kecil Nabi Muhammad saw.',src:'Rangkuman guru · Hal. 7 + Buku SIBI Bab V',kisi:'25–28',
+bacaan:[
+{id:'n-a',h:'Kelahiran Nabi Muhammad saw.',b:`<ul><li><b>Nama lengkap:</b> Muhammad bin Abdullah.</li><li><b>Tempat lahir:</b> Kota Mekah.</li><li><b>Hari lahir:</b> Senin, 12 Rabiulawal.</li><li><b>Tahun lahir:</b> Tahun Gajah (Amul Fil). Disebut begitu karena pada tahun itu pasukan bergajah yang dipimpin Abrahah ingin menghancurkan Ka’bah, tetapi digagalkan oleh Allah Swt.</li><li><b>Ayah:</b> Abdullah. Ayah beliau wafat sebelum beliau lahir.</li><li><b>Ibu:</b> Aminah.</li></ul><p class="plus">Tambahan dari buku: Tahun Gajah bertepatan dengan tahun 571 Masehi.</p>`},
+{id:'n-b',h:'Masa Kecil Nabi Muhammad saw.',b:`<p>Setelah ibunya, Aminah, wafat, Nabi Muhammad saw. diasuh oleh kakeknya yang bernama Abdul Muttalib. Ketika kakeknya wafat, beliau diasuh oleh pamannya, Abu Thalib.</p><p>Sejak kecil, Nabi Muhammad saw. dikenal sebagai anak yang jujur, baik, dan dapat dipercaya. Beliau dijuluki Al-Amin, artinya orang yang dapat dipercaya.</p><p class="plus">Tambahan dari buku: waktu bayi, Nabi disusui Halimah Sa’diyah selama empat tahun. Ibu beliau wafat saat Nabi berusia enam tahun. Kakek beliau wafat dua tahun kemudian.</p>`},
+{id:'n-c',h:'Siapa Mereka?',b:`<div class="scroll"><table><tr><th>Siapa</th><th>Hubungan dengan Nabi Muhammad saw.</th></tr><tr><td>Abdullah</td><td>Ayah</td></tr><tr><td>Aminah</td><td>Ibu</td></tr><tr><td>Abdul Muttalib</td><td>Kakek</td></tr><tr><td>Abu Thalib</td><td>Paman</td></tr></table></div>`}],
+hafal:[
+{h:'Trik 1 · Pantun kelahiran Nabi',b:`<div class="sheet" style="background-image:none;font-size:1.05em"><p>Hari Senin dua belas Rabiulawal,<br>lahirlah Nabi di Kota Mekah;<br>Tahun Gajah tahun yang dikenal,<br>ibunda tercinta bernama Aminah.</p></div><p>Pantun ini memuat 4 jawaban sekaligus: hari, kota, nama tahun, dan nama ibu!</p>`},
+{h:'Trik 2 · Estafet pengasuh',b:`<p>Bayangkan lomba lari estafet. Tongkat berpindah tangan:</p><div class="trik"><div><b>1. Ibu Aminah</b>mengasuh sejak lahir</div><div><b>2. Kakek Abdul Muttalib</b>setelah ibu wafat</div><div><b>3. Paman Abu Thalib</b>setelah kakek wafat</div></div><p>Urutan: <b>Ibu → Kakek → Paman.</b> Dari yang paling dekat, ke yang lebih tua, lalu ke paman.</p><p>Beda nama: Kakek = <b>Abdul Muttalib</b> (nama lebih panjang, karena kakek lebih tua). Paman = <b>Abu Thalib</b>.</p>`},
+{h:'Trik 3 · Huruf A semua!',b:`<p>Semua keluarga Nabi di rangkuman namanya diawali huruf <b>A</b>:</p><div class="trik"><div><b>A</b>bdullah = Ayah</div><div><b>A</b>minah = Ibu</div><div><b>A</b>bdul Muttalib = Kakek</div><div><b>A</b>bu Thalib = Paman</div><div><b>A</b>l-Amin = gelar Nabi, dapat dipercaya</div><div><b>A</b>mul Fil = Tahun Gajah</div></div><p>Cara ingat: <b>Ayah–Ibu</b> = Abdullah–Aminah (sama-sama “A…h”). <b>Kakek–Paman</b> = Abdul–Abu.</p>`},
+{h:'Trik 4 · Kartu tokoh',b:`<div class="deck" data-plain="1" data-cards="${encodeURIComponent(JSON.stringify([['Aminah','Ibu Nabi'],['Abdullah','Ayah Nabi, wafat sebelum Nabi lahir'],['Abdul Muttalib','Kakek, mengasuh setelah ibu wafat'],['Abu Thalib','Paman, mengasuh setelah kakek wafat'],['Abrahah','Pemimpin pasukan bergajah'],['Mekah','Kota kelahiran Nabi'],['Tahun Gajah','Tahun kelahiran Nabi (Amul Fil)'],['Al-Amin','Orang yang dapat dipercaya']]))}"></div>`},
+{h:'Ingat Ya! (dari rangkuman guru)',b:`<div class="trik"><div><b>Lahir</b>di Mekah pada Tahun Gajah.</div><div><b>Ibu</b>Aminah. <b>Kakek yang mengasuh</b>: Abdul Muttalib.</div><div><b>Teladan kita</b>jujur dan dapat dipercaya (Al-Amin).</div></div>`}],
+soal:[
+{k:25,t:'pg',q:'Nabi Muhammad saw. lahir pada tahun yang disebut …',o:['Tahun Duka','Tahun Gajah','Tahun Baru','Tahun Hijriah'],a:1,ref:'n-a',hl:['Tahun Gajah (Amul Fil).'],bh:'Nabi lahir pada Tahun Gajah (Amul Fil).'},
+{t:'pg',q:'Tahun kelahiran Nabi disebut Tahun Gajah karena …',o:['banyak gajah lahir di Mekah','pasukan bergajah yang dipimpin Abrahah ingin menghancurkan Ka’bah','Nabi suka menggembala gajah','gajah menjadi hewan kurban'],a:1,ref:'n-a',hl:['pasukan bergajah yang dipimpin Abrahah ingin menghancurkan Ka’bah, tetapi digagalkan oleh Allah Swt.'],bh:'Pasukan bergajah pimpinan Abrahah ingin menghancurkan Ka’bah, tetapi digagalkan oleh Allah.'},
+{t:'pg',q:'Nabi Muhammad saw. lahir pada hari …',o:['Jumat, 1 Muharam','Senin, 12 Rabiulawal','Kamis, 27 Rajab','Ahad, 17 Ramadan'],a:1,ref:'n-a',hl:['Senin, 12 Rabiulawal.'],bh:'Nabi lahir hari Senin, 12 Rabiulawal.'},
+{t:'pg',q:'Nabi Muhammad saw. dijuluki Al-Amin. Artinya …',o:['orang yang pemberani','orang yang dapat dipercaya','orang yang kaya','orang yang kuat'],a:1,ref:'n-b',hl:['Beliau dijuluki Al-Amin, artinya orang yang dapat dipercaya.'],bh:'Al-Amin artinya orang yang dapat dipercaya.'},
+{t:'pg',q:'Setelah kakeknya wafat, Nabi Muhammad saw. diasuh oleh …',o:['ayahnya, Abdullah','pamannya, Abu Thalib','ibunya, Aminah','Abrahah'],a:1,ref:'n-b',hl:['Ketika kakeknya wafat, beliau diasuh oleh pamannya, Abu Thalib.'],bh:'Ibu → Kakek Abdul Muttalib → Paman Abu Thalib.'},
+{k:26,t:'is',q:'Setelah ibunya wafat, Nabi Muhammad saw. diasuh oleh kakeknya yang bernama …',a:'Abdul Muttalib',ref:'n-b',hl:['diasuh oleh kakeknya yang bernama Abdul Muttalib.'],bh:'Kakek Nabi: Abdul Muttalib (ada juga yang menulis Abdul Muthalib).'},
+{k:27,t:'is',q:'Nabi Muhammad saw. dilahirkan di Kota …',a:'Mekah (Makkah)',ref:'n-a',hl:['Kota Mekah.'],bh:'Nabi lahir di Kota Mekah.'},
+{k:28,t:'is',q:'Ibu kandung Nabi Muhammad saw. bernama …',a:'Aminah',ref:'n-a',hl:['Aminah.'],bh:'Ibu Nabi bernama Aminah (sering disebut Siti Aminah).'},
+{t:'is',q:'Nama lengkap Nabi Muhammad saw. adalah Muhammad bin …',a:'Abdullah',ref:'n-a',hl:['Muhammad bin Abdullah.'],bh:'Nama lengkap beliau: Muhammad bin Abdullah.'}]}
+];
+
+
+const ICON=['<path d="M8 10h11v22H8zM21 10h11v22H21z" fill="#fff" opacity=".9"/><path d="M20 9v24" stroke="#0a4a39" stroke-width="2"/>',
+'<path d="M6 22c4-8 8-8 12 0s8 8 12 0" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="34" cy="14" r="3" fill="#ffe45c"/>',
+'<path d="M20 6l3.5 9.5H33l-7.7 5.7 3 9.8L20 25l-8.3 6 3-9.8L7 15.5h9.5z" fill="#ffe45c"/>',
+'<path d="M20 32s-11-6.5-11-14a6 6 0 0 1 11-3.3A6 6 0 0 1 31 18c0 7.5-11 14-11 14z" fill="#fff"/>',
+'<path d="M14 34V18l6-8 6 8v16z" fill="#fff"/><circle cx="20" cy="8" r="2" fill="#ffe45c"/><rect x="18" y="24" width="4" height="10" fill="#0e6b52"/>',
+'<path d="M11 32V16l9-6 9 6v16z" fill="#1d2b27"/><path d="M11 21h18" stroke="#ffe45c" stroke-width="3"/>'];
+const icon=(i,c='#0e6b52')=>`<svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true"><rect width="40" height="40" rx="12" fill="${c}"/>${ICON[i]}</svg>`;
+
+/* ============ SIMPAN ============ */
+/* Siswa yang masuk diingat di perangkat. Kemajuan disimpan per siswa (beberapa anak bisa memakai HP yang sama). */
+const PAI_API='https://script.google.com/macros/s/AKfycbzJVE9r_dDAVKHdfHTfTjTAGECWeT2RhPSiz7QUgIICLnEHkGXty14K7AVazQNN-E__/exec';      // alamat server Belajar PAI (Apps Script /exec). Kosong = catatan disimpan dulu di perangkat.
+const PANTAU_API='https://script.google.com/macros/s/AKfycbxY8_LcuMcMR4Tv9zPraZJGduHPDOKtwOzHUpwhLiAx4wnzdLlkDdTmrAjWwbxMpuB_/exec';
+const KELAS_ADA=[3];    // kelas yang materinya sudah tersedia
+let SISWA=null;try{SISWA=JSON.parse(localStorage.getItem('paiSiswa')||'null')}catch(e){SISWA=null}
+let KEY='paiK3v1:tamu',DB={};
+function muatDB(){KEY='paiK3v1:'+(SISWA?SISWA.id:'tamu');try{DB=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){DB={}}if(SISWA)DB.nama=SISWA.panggil}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const st=id=>DB[id]||(DB[id]={});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const app=document.getElementById('app');
+let R=null; // run state
+
+/* ============ BERANDA ============ */
+function home(){
+  R=null;LASTM=null;document.getElementById('topr').textContent='Semester 1 · 2026/2027';
+  const nm=DB.nama||'';
+  app.innerHTML=`<section class="band hero"><div><h1>Assalamu'alaikum${nm?', '+esc(nm):''}!</h1><p>Ada <b>6 materi</b> untuk asesmen semester ini. Setiap materi punya 4 langkah, persis seperti bermain Si Raja.</p>
+  <div class="flow"><span>1 Baca</span><span>2 Trik hafal</span><span>3 Jawab di buku</span><span>4 Koreksi sendiri</span></div>
+  ${(()=>{const i=M.findIndex((m,k)=>nextStep(k));if(i<0)return `<button class="resume" data-sim="1"><span>${crown().replace('class="big"','width="44" height="44"')}</span><span><b>Semua materi selesai!</b>Coba Simulasi Asesmen 37 soal ▶</span></button>`;const n=nextStep(i);
+   return `<button class="resume" id="resume" data-i="${i}" data-g="${n}">${icon(i)}<span><b>${Object.keys(DB).some(k=>k[0]==='m')?'Lanjutkan belajar':'Mulai belajar'} ▶</b>Materi ${i+1}: ${M[i].judul} · ${({baca:'Baca',hafal:'Trik Hafal',soal:'Jawab di Buku'})[n]}</span></button>`})()}
+  <p class="siapa">Masuk sebagai <b>${esc(SISWA?SISWA.nama:'')}</b> · Kelas ${SISWA?SISWA.kelas:''} <button type="button" class="link" id="ganti">Bukan aku? Ganti nama</button></p></div>
+  <svg viewBox="0 0 360 230" role="img" aria-label="Peta enam pos belajar" style="width:100%;max-height:260px">
+   <path d="M30 190 C90 190 80 120 150 120 S220 190 280 160 S330 60 250 50 S120 70 90 40" fill="none" stroke="var(--g)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+   ${[[30,190],[150,120],[280,160],[318,92],[250,50],[90,40]].map((p,i)=>{const d=st(M[i].id);const ok=d.best!=null;return `<g><circle cx="${p[0]}" cy="${p[1]}" r="22" fill="${ok?'var(--g)':'var(--paper)'}" stroke="var(--g)" stroke-width="4"/><text x="${p[0]}" y="${p[1]+7}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="20" fill="${ok?'#fff':'var(--g)'}">${i+1}</text></g>`}).join('')}
+   <path d="M60 205h40l-6 10H66z" fill="var(--hl)"/><text x="80" y="200" text-anchor="middle" font-size="11" font-weight="800" fill="var(--soft)">mulai</text>
+  </svg></section>
+  <section class="band" style="padding-top:0"><div class="grid">${M.map((m,i)=>{const d=st(m.id);const s=d.best!=null?Math.round(d.best/d.total*100):null;
+   return `<button class="card" data-m="${i}"><div style="display:flex;gap:10px;align-items:center">${icon(i)}<span class="pill">${m.soal.length} soal</span></div><h3>${i+1}. ${m.judul}</h3><p>${m.sub}</p>
+   <div class="pills"><span class="pill ${d.baca?'ok':''}">Baca</span><span class="pill ${d.hafal?'ok':''}">Hafal</span><span class="pill ${d.best!=null?'ok':''}">Soal${d.best!=null?' '+d.best+'/'+d.total:''}</span>${s!=null?`<span class="stars" aria-label="bintang">${'★'.repeat(s>=90?3:s>=70?2:1)}</span>`:''}</div></button>`}).join('')}
+   <button class="card sim" data-sim="1"><div class="no">37</div><div style="flex:1;min-width:200px"><h3>Simulasi Asesmen Sumatif</h3><p>37 soal persis urutan kisi-kisi: 25 pilihan ganda, 10 isian, 2 uraian. Kerjakan setelah semua materi selesai.</p></div><span class="pill">${DB.sim?'Terakhir '+DB.sim.best+'/'+DB.sim.total:'Belum dicoba'}</span></button></div>
+  <details class="ortu"><summary>Untuk Ayah dan Bunda: peta kisi-kisi dan cara pakai</summary>
+   <p>Anak membaca materi, berlatih trik hafalan, lalu menulis jawaban di buku tulis. Setelah semua soal selesai, layar pembahasan menyorot jawaban dengan warna kuning di bacaan, dan anak mencentang sendiri jawaban yang benar. Kendali: tombol Lanjut, panah kanan atau spasi; Kembali atau panah kiri; huruf F untuk layar penuh di PID.</p>
+   <div class="scroll"><table><tr><th>Materi</th><th>Nomor soal kisi-kisi</th><th>Sumber bacaan</th></tr>${M.map((m,i)=>`<tr><td>${i+1}. ${m.judul}</td><td>${m.kisi}</td><td>${m.src}</td></tr>`).join('')}</table></div>
+   <p style="font-size:15px;color:var(--soft)">Catatan: bacaan utama mengikuti Rangkuman Materi PAI Kelas III dari guru kelas (kalimat, istilah, dan contoh tokohnya sama). Bagian bertanda “Tambahan” atau “Pengayaan” diambil dari buku SIBI PAI Kelas III edisi 2022 (Bab II dan Bab V) atau teks Al-Qur’an standar, sebagai pelengkap saja. Kisi-kisi nomor 3–5 menyebut halaman 2 naskah tidak terlampir, jadi soal nomor itu dibuat dari indikatornya. Murattal Al-Kausar bisa didengar di <a href="https://quran.com/108">quran.com/108</a>.</p>
+   <button class="link" id="reset">Hapus semua catatan kemajuan di perangkat ini</button></details></section>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>materi(+b.dataset.m));
+  app.querySelectorAll('[data-sim]').forEach(b=>b.onclick=()=>startSim());
+  const rs=document.getElementById('resume');if(rs)rs.onclick=()=>start(+rs.dataset.i,rs.dataset.g);
+  document.getElementById('ganti').onclick=gantiSiswa;
+  document.getElementById('reset').onclick=e=>{const b=e.target;if(b.dataset.c){DB={nama:DB.nama};save();home()}else{b.dataset.c=1;b.textContent='Yakin? Ketuk sekali lagi untuk menghapus'}};
+  window.scrollTo(0,0);
+}
+
+/* ============ HALAMAN MATERI ============ */
+function materi(i){
+  R=null;const m=M[i],d=st(m.id);if(LASTM!==i)lapor('buka_materi',{materi:m.id});LASTM=i;document.getElementById('topr').textContent='Materi '+(i+1)+' dari 6';
+  const canSoal=d.baca&&d.hafal,nx=nextStep(i);
+  app.innerHTML=`<section class="band"><button class="link" id="back">← Beranda (semua materi)</button>
+  <div class="mhead">${icon(i)}<div><h1>${m.judul}</h1><p style="margin:.2em 0;color:var(--soft)">${m.sub}</p><span class="src">${m.src}</span> <span class="src">Kisi-kisi no. ${m.kisi}</span></div></div>
+  <div class="steps">
+   <button class="step ${d.baca?'done':''} ${nx==='baca'?'here':''}" data-go="baca"><span class="n">1</span><b>Baca</b><span>${m.bacaan.length} halaman bacaan</span></button>
+   <button class="step ${d.hafal?'done':''} ${nx==='hafal'?'here':''}" data-go="hafal"><span class="n">2</span><b>Trik Hafal</b><span>${m.hafal.length} trik + tulisan Arab</span></button>
+   <button class="step ${d.best!=null?'done':''} ${nx==='soal'?'here':''}" data-go="soal" ${canSoal?'':'disabled'}><span class="n">3</span><b>Jawab di Buku</b><span>${canSoal?m.soal.length+' soal, satu per satu':'🔒 Selesaikan langkah 1 dan 2 dulu'}</span></button>
+   <button class="step" data-go="koreksi" ${d.soal?'':'disabled'}><span class="n">4</span><b>Koreksi</b><span>${d.best!=null?'Nilai terbaik '+d.best+'/'+d.total:d.soal?'Cari jawaban di bacaan':'🔒 Setelah mengerjakan soal'}</span></button>
+  </div>
+  ${canSoal?'':'<p style="color:var(--soft)">Soal terbuka setelah kamu selesai membaca dan berlatih trik hafal. <button class="link" id="force">Orang tua: buka sekarang</button></p>'}
+  <nav class="mnav">${i>0?`<button class="btn ghost" data-mm="${i-1}">◀ Materi ${i}</button>`:'<span></span>'}<button class="btn ghost" id="home2">⌂ Beranda</button>${i<5?`<button class="btn ghost" data-mm="${i+1}">Materi ${i+2} ▶</button>`:'<span></span>'}</nav>
+  </section>`;
+  document.getElementById('back').onclick=home;
+  app.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>materi(+b.dataset.mm));
+  document.getElementById('home2').onclick=home;
+  const f=document.getElementById('force');if(f)f.onclick=()=>{d.baca=d.hafal=true;save();materi(i)};
+  app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(!b.disabled)start(i,b.dataset.go)});
+  window.scrollTo(0,0);
+}
+
+/* ============ PEMUTAR SLIDE ============ */
+function start(mi,mode){
+  const m=M[mi];let sl=[];
+  if(mode==='baca'){sl=m.bacaan.map((b,j)=>({k:'baca',b,j}));sl.push({k:'endBaca'})}
+  else if(mode==='hafal'){sl=m.hafal.map((h,j)=>({k:'hafal',h,j}));sl.push({k:'endHafal'})}
+  else{sl=buildQuiz(m.soal.map(q=>({q,m})),m.judul)}
+  R={mi,mode,sl,i:mode==='koreksi'?sl.findIndex(s=>s.k==='gap'):0,rev:{},mark:{},sim:false};
+  if(mode==='koreksi')R.mode='soal';
+  R.t0=Date.now();R.sent={};R.nk=0;if(mode==='soal')lapor('mulai_soal',{materi:m.id});
+  draw();
+}
+function startSim(){
+  const list=[];M.forEach(m=>m.soal.forEach(q=>{if(q.k)list.push({q,m})}));list.sort((a,b)=>a.q.k-b.q.k);
+  R={mi:-1,mode:'soal',sl:buildQuiz(list,'Simulasi Asesmen Sumatif',true),i:0,rev:{},mark:{},sim:true};R.t0=Date.now();R.sent={};lapor('mulai_soal',{materi:'simulasi'});draw();
+}
+function buildQuiz(list,title,sim){
+  const sl=[{k:'intro',title,n:list.length,sim}];
+  list.forEach((x,j)=>sl.push({k:'q',x,j,n:list.length,sim}));
+  sl.push({k:'gap'});
+  list.forEach((x,j)=>sl.push({k:'bahas',x,j,n:list.length,sim}));
+  sl.push({k:'end',n:list.length});return sl;
+}
+const L='ABCD';
+const opt=o=>o[0]==='@'?ar(o.slice(1)):esc(o);
+const num=(s)=>s.sim?s.x.q.k:s.j+1;
+function qHTML(s,show){
+  const q=s.x.q,no=num(s);const typ={pg:'Pilihan ganda',is:'Isian singkat',ur:'Uraian'}[q.t];
+  return `<div class="qcard"><div class="qno"><i>${no}</i><div><small>SOAL ${s.j+1} DARI ${s.n} · ${typ.toUpperCase()}${s.sim?' · '+esc(s.x.m.judul.toUpperCase()):''}</small></div></div>
+  <div class="qtext">${q.q}</div>${q.qa?`<div class="qar ar" lang="ar">${q.qa}</div>`:''}
+  ${q.t==='pg'?`<ul class="opts">${q.o.map((o,k)=>`<li class="${show&&k===q.a?'right':''}"><b>${L[k]}</b><span>${opt(o)}</span></li>`).join('')}</ul>`:''}
+  ${q.t==='is'&&!show?'<p style="margin-top:12px">Jawab: <span class="blank"></span></p>':''}
+  ${q.t==='ur'&&!show?'<p style="margin-top:12px;color:var(--soft)">Tulis jawabanmu di buku dengan kalimat lengkap.</p>':''}</div>`;
+}
+function ansHTML(s,key){
+  const q=s.x.q;let a='';
+  if(q.t==='pg')a=`<b>${L[q.a]}. </b>${opt(q.o[q.a])}`;
+  else if(q.aa)a=`${ar(q.a)} <i>(${q.lt})</i>`;else a=`<b>${esc(q.a)}</b>`;
+  const m=R.mark[key];
+  return `<div class="ans">${q.t==='ur'?'Contoh jawaban:':'Jawaban:'} ${q.t==='ur'?`<p style="margin:.3em 0">${esc(q.a)}</p>`:a}
+  ${q.rub?`<p style="margin:.5em 0 .2em"><b>Jawabanmu benar jika ada:</b></p><ul style="margin:0;padding-left:1.2em">${q.rub.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+  <p style="margin:.6em 0 0;font-size:.95em">Penjelasan: ${q.bh}</p><p style="margin:.3em 0 0;font-size:.9em;color:var(--soft)">Jawabannya ada di bacaan, pada tulisan berwarna kuning.</p></div>
+  <div class="self" role="group" aria-label="Centang jawabanmu"><button data-y="1" class="y ${m===true?'on':''}">Jawabanku benar</button><button data-y="0" class="n ${m===false?'on':''}">Belum tepat</button></div>`;
+}
+function highlight(root,phr){
+  let found=0;
+  phr.forEach(p=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+    while(n=w.nextNode()){if(n.parentNode.nodeName==='MARK')continue;const i=n.data.indexOf(p);if(i<0)continue;
+      const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+p.length);const mk=document.createElement('mark');r.surroundContents(mk);found++;break}});
+  const f=root.querySelector('mark');if(f)f.scrollIntoView({block:'center',behavior:'smooth'});
+  return found;
+}
+const acts=L=>`<div class="acts">${L.map(a=>`<button class="btn ${a[2]?'':'ghost'}" data-act="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+function bacaHTML(b){return `<div class="sheet"><h2>${b.h}</h2>${b.b}</div>`}
+
+function draw(){
+  const s=R.sl[R.i],m=R.mi>=0?M[R.mi]:null,tot=R.sl.length;
+  document.getElementById('topr').textContent=R.sim?'Simulasi Asesmen':((R.mode==='baca'?'Baca':R.mode==='hafal'?'Trik Hafal':'Soal')+' · '+m.judul);
+  let body='',nextTxt='Lanjut ▶';
+  if(s.k==='baca'){body=`<span class="tag">Halaman ${s.j+1} dari ${m.bacaan.length} · baca pelan-pelan, keras-keras</span>${bacaHTML(s.b)}`}
+  else if(s.k==='hafal'){body=`<span class="tag">Trik ${s.j+1} dari ${m.hafal.length}</span><div class="sheet"><h2>${s.h.h}</h2>${s.h.b}</div>`}
+  else if(s.k==='endBaca'){st(m.id).baca=true;save();sekali('baca',()=>lapor('selesai_baca',{materi:m.id,durasi:durasi()}));body=`<div class="center">${crown()}<h2>Bacaan selesai!</h2><p>Kamu sudah membaca semua halaman. Sekarang kita latih hafalannya dengan trik seru.</p>${acts([['hafal','Lanjut Trik Hafal ▶',1],['baca','Baca lagi dari awal'],['materi','Halaman materi']])}</div>`;nextTxt='Trik Hafal ▶'}
+  else if(s.k==='endHafal'){st(m.id).hafal=true;save();sekali('hafal',()=>{kirimKartu();lapor('selesai_hafal',{materi:m.id,durasi:durasi()})});body=`<div class="center">${crown()}<h2>Trik hafal selesai!</h2><p>Siapkan buku tulis dan pensil. Saatnya mengerjakan soal.</p>${acts([['soal','Kerjakan soal ▶',1],['hafal','Ulangi trik hafal'],['baca','Baca lagi']])}</div>`;nextTxt='Kerjakan soal ▶'}
+  else if(s.k==='intro'){body=`<div class="center">${pencil()}<h2>${esc(s.title)}</h2><p>Siapkan buku tulis. Tulis judul <b>${esc(s.title)}</b> dan tanggal hari ini.</p><p>Ada <b>${s.n} soal</b>. Soal tampil satu per satu. Tulis <b>nomor soal</b>, lalu jawabannya. Untuk pilihan ganda, cukup tulis hurufnya.</p>${s.sim?'<p>Nomor 1–25 pilihan ganda, 26–35 isian, 36–37 uraian.</p>':''}<p style="color:var(--soft)">Bacaan tidak ditampilkan saat menjawab. Ingat-ingat ya!</p></div>`}
+  else if(s.k==='q'){body=`<span class="tag w">✍ Jawab di buku, tulis nomornya dulu</span>${qHTML(s,false)}`}
+  else if(s.k==='gap'){if(!R.sim){st(m.id).soal=true;save()}body=`<div class="center">${glass()}<h2>Saatnya pembahasan</h2><p>Kita cari jawabannya bersama di dalam bacaan. Jawaban yang benar selalu ada di bacaan.</p><p>Setelah melihat jawaban, centang <b>Jawabanku benar</b> atau <b>Belum tepat</b> sesuai tulisan di bukumu.</p></div>`}
+  else if(s.k==='bahas'){const q=s.x.q,b=s.x.m.bacaan.find(x=>x.id===q.ref),key=R.i,rv=R.rev[key];
+    body=`<span class="tag">🔍 Pembahasan soal ${num(s)}${R.sim?' · '+esc(s.x.m.judul):''}</span><div class="split"><div id="src" class="sp-src">${bacaHTML(b)}</div><div class="sp-q">${qHTML(s,rv)}</div><div class="sp-a">${rv?ansHTML(s,key):`<div class="ans">Cari dulu di bacaan, lalu tekan <b>Lihat jawaban ▶</b>.</div>`}</div></div>`;
+    if(!rv)nextTxt='Lihat jawaban ▶'}
+  else if(s.k==='end'){const v=Object.values(R.mark),b=v.filter(x=>x).length,nm=DB.nama;
+    if(v.length){if(R.sim){if(!DB.sim||b>=DB.sim.best)DB.sim={best:b,total:s.n}}else{const d=st(m.id);if(d.best==null||b>=d.best){d.best=b;d.total=s.n}}save();sekali('akhir',()=>laporAkhir(s,b))}
+    body=`<div class="center">${crown()}<h2>Hebat, ${nm?esc(nm):'Si Raja'}!</h2><p>Kamu sudah membaca, menghafal, menjawab, dan mengoreksi sendiri.</p>
+    ${v.length?`<div class="score">${b}<span style="font-size:.45em;color:var(--soft)"> / ${s.n}</span></div><p>jawaban benar${v.length<s.n?` (${s.n-v.length} soal belum dicentang)`:''}</p><p>${b/s.n>=.9?'Masya Allah, luar biasa!':b/s.n>=.7?'Bagus sekali! Ulangi trik hafal untuk soal yang belum tepat.':'Tidak apa-apa. Baca lagi bacaannya, lalu coba sekali lagi. Ingat 3B!'}</p>`:'<p>Hitung jawaban yang benar di bukumu masing-masing.</p>'}
+    ${R.sim?acts([['sim','Ulangi simulasi'],['home','⌂ Beranda',1]]):acts([...(R.mi<5?[['next','Materi '+(R.mi+2)+' ▶',1]]:[['simgo','Simulasi 37 soal ▶',1]]),['soal','Ulangi soal'],['hafal','Lihat trik hafal lagi'],['home','⌂ Beranda']])}</div>`;nextTxt=R.sim?'⌂ Beranda':'Halaman materi'}
+  const pct=Math.round(R.i/(tot-1)*100);
+  let label=s.k==='q'?`Soal ${s.j+1}/${s.n}`:s.k==='bahas'?`Pembahasan ${s.j+1}/${s.n}`:`${R.i+1}/${tot}`;
+  let chips='';
+  if(!R.sim){const d=st(m.id),cur=s.k==='bahas'||s.k==='gap'||s.k==='end'?'koreksi':R.mode;
+    chips=`<div class="chips" aria-label="Langkah belajar">${[['baca','1 Baca',1],['hafal','2 Hafal',1],['soal','3 Soal',d.baca&&d.hafal],['koreksi','4 Koreksi',d.soal]].map(c=>`<button data-step="${c[0]}" class="${c[0]===cur?'on':''}" ${c[2]?'':'disabled'}>${c[1]}</button>`).join('')}</div>`}
+  app.innerHTML=`<div class="run"><div class="stage" id="stage">${chips}${body}</div>
+  <nav class="bar"><button class="btn ghost" id="exit">⌂ ${R.sim?'Beranda':'Materi'}</button><button class="btn ghost hide" id="fs">Layar penuh</button>
+  <div class="grow"><span>${label}</span><div class="prog"><i style="width:${pct}%"></i></div></div>
+  <button class="btn ghost" id="prev" ${R.i?'':'disabled'}>◀<span class="hide"> Kembali</span></button><button class="btn next" id="next">${nextTxt}</button></nav></div>`;
+  document.getElementById('exit').onclick=leave;
+  app.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{const mi=R.mi,g=b.dataset.step;askLeave(()=>start(mi,g))});
+  app.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const mi=R.mi,a=b.dataset.act;
+    const go={hafal:()=>start(mi,'hafal'),baca:()=>start(mi,'baca'),soal:()=>start(mi,'soal'),materi:()=>materi(mi),next:()=>materi(mi+1),home,sim:startSim,simgo:startSim}[a];quit(go)});
+  document.getElementById('fs').onclick=fullscreen;
+  document.getElementById('prev').onclick=prev;document.getElementById('next').onclick=next;
+  if(s.k==='bahas'&&R.rev[R.i]){highlight(document.getElementById('src'),s.x.q.hl);
+    app.querySelectorAll('.self button').forEach(b=>b.onclick=()=>{R.mark[R.i]=b.dataset.y==='1';app.querySelectorAll('.self button').forEach(x=>x.classList.toggle('on',x===b))})}
+  widgets(document.getElementById('stage'));
+  window.scrollTo(0,0);
+}
+function next(){const s=R.sl[R.i];
+  if(s.k==='bahas'&&!R.rev[R.i]){R.rev[R.i]=1;draw();return}
+  if(R.i<R.sl.length-1){R.i++;draw();return}
+  if(s.k==='endBaca')return start(R.mi,'hafal');
+  if(s.k==='endHafal')return start(R.mi,'soal');
+  leave();
+}
+function prev(){if(R.i>0){R.i--;draw()}}
+function quit(fn){if(R&&R.mode==='hafal')kirimKartu();R=null;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});fn()}
+function askLeave(fn){
+  const busy=R&&R.mode==='soal'&&R.i>0&&R.sl[R.i].k!=='end';
+  if(!busy)return quit(fn);
+  const o=document.createElement('div');o.className='ask';
+  o.innerHTML=`<div class="askbox" role="dialog" aria-modal="true" aria-labelledby="askt"><h2 id="askt">Mau keluar dulu?</h2><p>Jawaban di bukumu tetap aman. Kalau keluar sekarang, nanti soal dimulai lagi dari awal.</p><div class="acts"><button class="btn ghost" data-a="stay">Tetap di sini</button><button class="btn" data-a="go">Ya, keluar</button></div></div>`;
+  document.body.appendChild(o);o.querySelector('[data-a="stay"]').focus();
+  o.onclick=e=>{const a=e.target.dataset.a;if(a==='go'){o.remove();quit(fn)}else if(a==='stay'||e.target===o)o.remove()};
+}
+function leave(){const mi=R.mi,sim=R.sim;askLeave(()=>sim||mi<0?home():materi(mi))}
+function nextStep(i){const d=st(M[i].id);return !d.baca?'baca':!d.hafal?'hafal':d.best==null?'soal':null}
+document.getElementById('homeBtn').onclick=()=>R?askLeave(home):home();
+function fullscreen(){try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+document.addEventListener('keydown',e=>{if(!R||e.target.tagName==='INPUT')return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();next()}else if(e.key==='ArrowLeft'){prev()}else if(e.key==='f'||e.key==='F'){fullscreen()}});
+
+/* ============ WIDGET HAFALAN ============ */
+function widgets(root){
+  root.querySelectorAll('.drill').forEach(el=>{const lines=JSON.parse(decodeURIComponent(el.dataset.lines));
+    const lv=['Lihat semua','Tutup kata akhir','Tutup separuh','Tutup semua'];let cur=0;
+    const paint=()=>{el.innerHTML=`<div class="lv">${lv.map((t,i)=>`<button data-l="${i}" class="${i===cur?'on':''}">${t}</button>`).join('')}</div>`+
+      lines.map(l=>{const w=l.split(' ');return `<div class="line ar" lang="ar">${w.map((x,i)=>{const h=cur===3||(cur===1&&i===w.length-1)||(cur===2&&i%2===1);return `<span class="w ${h?'h':''}">${x}</span>`}).join(' ')}</div>`}).join('');
+      el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{cur=+b.dataset.l;paint()});
+      el.querySelectorAll('.w').forEach(w=>w.onclick=()=>w.classList.toggle('h'))};paint()});
+  root.querySelectorAll('.deck').forEach(el=>{const c=JSON.parse(decodeURIComponent(el.dataset.cards).replace(/&quot;/g,'"'));const plain=el.dataset.plain;
+    el.innerHTML=c.map((x,i)=>`<button class="fc" data-i="${i}">${plain?`<b>${esc(x[0])}</b>`:ar(x[0])}<small>ketuk untuk melihat</small></button>`).join('');
+    el.querySelectorAll('.fc').forEach(b=>b.onclick=()=>{const x=c[b.dataset.i],f=b.classList.toggle('flip');if(f&&R)R.nk=(R.nk||0)+1;
+      b.innerHTML=f?`${plain?`<small>${esc(x[0])}</small>`:ar(x[0])}<b>${esc(x[1])}</b>`:`${plain?`<b>${esc(x[0])}</b>`:ar(x[0])}<small>ketuk untuk melihat</small>`})});
+}
+function crown(){return `<svg class="big" viewBox="0 0 110 110" aria-hidden="true"><path d="M15 80 L22 35 L42 55 L55 25 L68 55 L88 35 L95 80Z" fill="#ffd23f" stroke="#c99a00" stroke-width="3" stroke-linejoin="round"/><rect x="15" y="80" width="80" height="12" rx="4" fill="#e0a800"/><circle cx="55" cy="66" r="7" fill="#0e6b52"/><circle cx="33" cy="70" r="5" fill="#c0392b"/><circle cx="77" cy="70" r="5" fill="#c0392b"/></svg>`}
+function pencil(){return `<svg class="big" viewBox="0 0 110 110" aria-hidden="true"><rect x="18" y="20" width="62" height="78" rx="6" fill="var(--paper)" stroke="var(--g)" stroke-width="3"/>${[38,50,62,74].map(y=>`<path d="M28 ${y}h42" stroke="var(--line)" stroke-width="3"/>`).join('')}<path d="M66 82 L92 30 L102 35 L76 87 L64 92Z" fill="#ffd23f" stroke="#c99a00" stroke-width="2"/></svg>`}
+function glass(){return `<svg class="big" viewBox="0 0 110 110" aria-hidden="true"><circle cx="48" cy="46" r="26" fill="var(--gl)" stroke="var(--g)" stroke-width="7"/><path d="M68 66 L92 90" stroke="#7a4fa3" stroke-width="12" stroke-linecap="round"/><path d="M36 40h22" stroke="var(--hl)" stroke-width="8" stroke-linecap="round"/></svg>`}
+
+/* cek otomatis: setiap sorotan jawaban harus ada di bacaannya */
+window.__cekSorotan=()=>{const bad=[];const box=document.createElement('div');M.forEach(m=>m.soal.forEach((q,i)=>{const b=m.bacaan.find(x=>x.id===q.ref);if(!b){bad.push(m.id+' #'+(i+1)+' ref?');return}box.innerHTML=bacaHTML(b);const t=box.textContent;q.hl.forEach(h=>{if(!t.includes(h))bad.push(m.id+' #'+(i+1)+': '+h)})}));return bad};
+/* ============ CATATAN BELAJAR (dikirim ke server sekolah untuk Dashboard Guru PAI) ============
+   Hanya kegiatan penting. Bila belum tersambung/gagal, antre di perangkat lalu dikirim ulang saat online. */
+var LASTM=null;
+function antre(){try{return JSON.parse(localStorage.getItem('paiAntre')||'[]')}catch(e){return[]}}
+function simpanAntre(a){try{localStorage.setItem('paiAntre',JSON.stringify(a.slice(-800)))}catch(e){}}
+function lapor(event,data){if(!SISWA)return;const a=antre();a.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),s:SISWA.id,k:SISWA.kelas,event,data:data||{},waktu:new Date().toISOString()});simpanAntre(a);jadwalKirim()}
+let kirimJalan=false,kirimTunda=null;
+function jadwalKirim(){clearTimeout(kirimTunda);kirimTunda=setTimeout(()=>kirim(false),1500)}
+function kirim(akhir){
+  if(!PAI_API||kirimJalan||!navigator.onLine)return;
+  const a=antre();if(!a.length)return;
+  const s=a[0].s,k=a[0].k,isi=a.filter(x=>x.s===s).slice(0,60);
+  kirimJalan=true;
+  fetch(PAI_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},keepalive:!!akhir,
+    body:JSON.stringify({aksi:'catat',siswa:s,kelas:k,events:isi.map(x=>({event:x.event,data:x.data,waktu:x.waktu}))})})
+   .then(r=>r.json()).then(j=>{kirimJalan=false;if(j&&j.ok){const sudah={};isi.forEach(x=>sudah[x.id]=1);const sisa=antre().filter(x=>!sudah[x.id]);simpanAntre(sisa);if(sisa.length)jadwalKirim()}})
+   .catch(()=>{kirimJalan=false});
+}
+window.addEventListener('online',()=>kirim(false));
+setInterval(()=>kirim(false),30000);
+function sekali(nama,fn){if(R&&R.sent&&!R.sent[nama]){R.sent[nama]=1;fn()}}
+function durasi(){return R&&R.t0?Math.round((Date.now()-R.t0)/1000):0}
+function kirimKartu(){if(R&&R.nk&&R.mi>=0){lapor('buka_kartu_hafalan',{materi:M[R.mi].id,jumlah:R.nk});R.nk=0}}
+function laporAkhir(s,b){
+  const isi=Object.keys(R.mark).map(i=>({x:R.sl[i].x,j:R.sl[i].j,benar:R.mark[i]}));
+  isi.forEach(z=>lapor('koreksi_soal',{materi:z.x.m.id,k:z.x.q.k||null,benar:z.benar}));
+  const salah=isi.filter(z=>!z.benar).map(z=>R.sim?z.x.q.k:(z.x.q.k||'#'+(z.j+1)));
+  if(R.sim){DB.simCoba=(DB.simCoba||0)+1;save();lapor('selesai_simulasi',{skor:b,total:s.n,salah,percobaan:DB.simCoba,durasi:durasi()})}
+  else{const m=M[R.mi],d=st(m.id);d.coba=(d.coba||0)+1;save();lapor('selesai_soal',{materi:m.id,skor:b,total:s.n,percobaan:d.coba,salah,durasi:durasi()})}
+}
+function posisi(){if(R)return{materi:R.sim?'simulasi':M[R.mi].id,langkah:R.mode};return LASTM!=null?{materi:M[LASTM].id,langkah:'halaman materi'}:{materi:'',langkah:'beranda'}}
+let keluarTerkirim=false;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(!keluarTerkirim&&SISWA){keluarTerkirim=true;lapor('keluar',posisi())}clearTimeout(kirimTunda);kirim(true)}else keluarTerkirim=false});
+
+/* ============ MASUK SISWA: pilih kelas → pilih nama ============ */
+function panggilan(nama){const w=String(nama).trim().split(/\s+/),abai=/^(muhammad|muhamad|mohammad|mohamad|moh|moch|mochammad|muh|m)\.?$/i;
+  const p=(w.length>1&&abai.test(w[0]))?w[1]:w[0];return p.charAt(0).toUpperCase()+p.slice(1).toLowerCase()}
+function pilihKelas(){
+  R=null;document.getElementById('topr').textContent='Selamat datang';
+  app.innerHTML=`<section class="band gerbang"><h1>Assalamu'alaikum!</h1><p>Ayo belajar PAI untuk Sumatif Akhir Semester 1. <b>Ketuk kelasmu.</b></p>
+  <div class="pilih-kelas">${[1,2,3,4,5,6].map(k=>`<button type="button" data-k="${k}" class="${KELAS_ADA.includes(k)?'ada':''}">Kelas ${k}<small>${KELAS_ADA.includes(k)?'Siap dipelajari':'Segera hadir'}</small></button>`).join('')}</div></section>`;
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;KELAS_ADA.includes(k)?pilihNama(k):segera(k)});
+  window.scrollTo(0,0);
+}
+function segera(k){
+  app.innerHTML=`<section class="band gerbang"><div class="center">${crown()}<h2>Materi Kelas ${k} segera hadir</h2><p>Bapak/Ibu guru sedang menyiapkannya. Sabar ya!</p><div class="acts"><button class="btn" id="kembali">← Pilih kelas lagi</button></div></div></section>`;
+  document.getElementById('kembali').onclick=pilihKelas;
+}
+function ambilKelas(){
+  try{const c=JSON.parse(sessionStorage.getItem('paiKelas')||'null');if(c)return Promise.resolve(c)}catch(e){}
+  return fetch(PANTAU_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({aksi:'daftarKelas'})})
+    .then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.pesan||'gagal');try{sessionStorage.setItem('paiKelas',JSON.stringify(j.kelas))}catch(e){}return j.kelas});
+}
+function pilihNama(k,rombel){
+  app.innerHTML=`<section class="band gerbang"><button class="link" id="kembali">← Pilih kelas lagi</button><h1>Kelas ${k}</h1><p id="isiNama">Memuat daftar nama…</p></section>`;
+  document.getElementById('kembali').onclick=pilihKelas;
+  ambilKelas().then(daftar=>{
+    const cocok=daftar.filter(r=>(String(r.nama).match(/\d+/)||[])[0]===String(k));
+    const el=document.getElementById('isiNama');if(!el)return;
+    if(!cocok.length){el.textContent='Daftar nama kelas ini belum ada. Tanyakan kepada Bapak/Ibu guru.';return}
+    if(cocok.length>1&&rombel==null){el.outerHTML=`<p><b>Pilih rombelmu.</b></p><div class="pilih-kelas">${cocok.map((r,i)=>`<button type="button" data-r="${i}" class="ada">${esc(r.nama)}</button>`).join('')}</div>`;
+      app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>pilihNama(k,+b.dataset.r));return}
+    const r=cocok[rombel||0];
+    el.outerHTML=`<p><b>Ketuk namamu.</b></p><div class="pilih-nama">${r.siswa.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.nama)}</button>`).join('')}</div>`;
+    app.querySelectorAll('.pilih-nama [data-i]').forEach(b=>b.onclick=()=>yakin(r.siswa[+b.dataset.i],k,r.nama));
+  }).catch(()=>{const el=document.getElementById('isiNama');if(el)el.innerHTML='Daftar nama belum bisa dimuat. Periksa internet, lalu <button class="link" id="ulang">coba lagi</button>.';const u=document.getElementById('ulang');if(u)u.onclick=()=>pilihNama(k,rombel)});
+}
+function yakin(x,k,rombel){
+  const o=document.createElement('div');o.className='ask';
+  o.innerHTML=`<div class="askbox" role="dialog" aria-modal="true" aria-labelledby="askt"><h2 id="askt">Kamu ${esc(x.nama)}?</h2><p>Pastikan ini namamu, bukan nama temanmu.</p><div class="acts"><button class="btn ghost" data-a="tidak">Bukan</button><button class="btn" data-a="ya">Ya, ini aku</button></div></div>`;
+  document.body.appendChild(o);o.querySelector('[data-a="ya"]').focus();
+  o.onclick=e=>{const a=e.target.dataset.a;if(a==='ya'){o.remove();SISWA={id:x.id,nama:x.nama,panggil:panggilan(x.nama),kelas:k,rombel};try{localStorage.setItem('paiSiswa',JSON.stringify(SISWA))}catch(er){}
+    muatDB();save();try{sessionStorage.setItem('paiMasuk',SISWA.id)}catch(er){}lapor('masuk',{rombel});home()}else if(a==='tidak'||e.target===o)o.remove()};
+}
+function gantiSiswa(){kirim(true);SISWA=null;try{localStorage.removeItem('paiSiswa')}catch(e){}muatDB();pilihKelas()}
+function mulaiApp(){
+  if(!SISWA||!KELAS_ADA.includes(SISWA.kelas))return pilihKelas();
+  muatDB();
+  let sudah='';try{sudah=sessionStorage.getItem('paiMasuk')||''}catch(e){}
+  if(sudah!==SISWA.id){try{sessionStorage.setItem('paiMasuk',SISWA.id)}catch(e){}lapor('masuk',{rombel:SISWA.rombel})}
+  home();kirim(false);
+}
+document.getElementById('homeBtn').onclick=()=>!SISWA?pilihKelas():R?askLeave(home):home();
+
+mulaiApp();
+}
+</script>
+</body>
+</html>
