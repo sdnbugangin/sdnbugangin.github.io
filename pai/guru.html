@@ -144,6 +144,14 @@
     document.querySelectorAll('tr.klik').forEach(function (tr) { tr.onclick = function () { detail(tr.getAttribute('data-id')); }; });
   }
 
+  /* Jawaban terakhir per materi (dari kegiatan "selesai soal"): 1:B✓ = soal 1 menjawab B, benar. */
+  function jawabTerakhir(s) {
+    var akhir = {};
+    s.jejak.forEach(function (j) { var d = j.d || {}; if ((j.e === 'selesai_soal' || j.e === 'selesai_simulasi') && Array.isArray(d.jawab)) akhir[j.e === 'selesai_simulasi' ? 'simulasi' : d.materi] = d; });
+    var k = Object.keys(akhir); if (!k.length) return '';
+    return '<div class="kartu" style="background:#f8fafc"><b>📝 Jawaban terakhir siswa</b> <span class="hint">(huruf yang diketuk; ✓ benar, ✗ belum tepat, – tidak dijawab, buku = uraian)</span>' +
+      k.map(function (m) { var d = akhir[m]; return '<p style="margin:6px 0"><b>' + esc(namaMateri(m)) + '</b> · ' + d.skor + '/' + d.total + '<br><span style="font-family:monospace;word-break:break-word">' + esc(d.jawab.join('  ')) + '</span></p>'; }).join('') + '</div>';
+  }
   function detail(id) {
     var s = st.data.siswa.filter(function (x) { return x.id === id; })[0], nama = st.nama[id] || '';
     var el = $('detail');
@@ -158,11 +166,13 @@
         return '<tr><td class="kiri">' + esc(namaMateri(m[0])) + '</td><td>' + x.buka + '×</td><td>' + c(x.baca) + '</td><td>' + c(x.hafal) + '</td><td>' + c(x.soal) + '</td><td>' + c(x.koreksi) + '</td><td>' + x.kartu + '×</td><td>' +
           (x.riwayat.length ? x.riwayat.join(' → ') : '–') + '</td><td>' + (x.best != null ? x.best + '/' + x.total : '–') + '</td><td>' + (x.last != null ? x.last + '/' + x.total : '–') + '</td><td>' + (x.salah.length ? esc(x.salah.join(', ')) : '–') + '</td></tr>';
       }).join('') + '</table></div>' +
+      jawabTerakhir(s) +
       '<p><b>Simulasi 37 soal:</b> ' + (s.sim.riwayat.length ? s.sim.riwayat.join(' → ') + ' (terbaik ' + s.sim.best + '/' + s.sim.total + ')' + (s.sim.salah.length ? '; nomor salah terakhir: ' + esc(s.sim.salah.join(', ')) : '') : 'belum dicoba') + '</p>' +
       '<details><summary style="cursor:pointer;font-weight:800;color:var(--g)">🕘 Riwayat kegiatan (' + s.jejak.length + ')</summary><ol class="jejak">' + s.jejak.slice().reverse().map(function (j) {
         var t = NAMA_EVENT[j.e] || j.e, dd = j.d || {};
         var ket = dd.materi ? ' ' + namaMateri(dd.materi) : '';
         if (j.e === 'selesai_soal' || j.e === 'selesai_simulasi') ket += ' ' + dd.skor + '/' + dd.total + (dd.percobaan ? ' (ke-' + dd.percobaan + ')' : '');
+        if (Array.isArray(dd.jawab) && dd.jawab.length) ket += ' · jawaban: ' + dd.jawab.join(' ');
         if (j.e === 'buka_kartu_hafalan') ket += ' ' + dd.jumlah + '×';
         if (j.e === 'keluar') ket = ' di ' + namaMateri(dd.materi) + ' · ' + (dd.langkah || '');
         return '<li><small class="hint">' + esc(waktu(j.w)) + '</small> ' + esc(t + ket) + '</li>';
