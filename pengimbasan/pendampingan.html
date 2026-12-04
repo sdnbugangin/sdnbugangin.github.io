@@ -283,6 +283,7 @@ const ITEMS = {   // [kunci, judul, petunjuk, pilihan tambahan, tahap]
       ['f4','Bukti penerapan di kelas','Lembar Observasi dan Laporan Refleksi terisi','','2']],
 };
 
+window.ITEMS_LAPORAN = ITEMS;   // dipakai laporan.js
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
@@ -512,14 +513,21 @@ function kunjungan(label, p){
       <span>Digitalisasi</span><span>${chip(p.digital)}${tag('digital')}</span>
       <span>MPI jadi / praktik</span><span><b>${esc(p.mpiJadi||0)}</b> / <b>${esc(p.praktik||0)}</b> guru</span>
       ${label === 'Pendampingan 2' ? `<span>Target benahi</span><span>${chip(p.capai)}</span>` : ''}
-    </div>${p.berikut ? `<div class="small" style="margin-top:6px">Pendampingan berikutnya: ${fmtTgl(p.berikut)}</div>`:''}</div>`;
+    </div>${p.berikut ? `<div class="small" style="margin-top:6px">Pendampingan berikutnya: ${fmtTgl(p.berikut)}</div>`:''}${tombolUnduh(label, sekolahKartu)}</div>`;
+}
+let sekolahKartu = '';
+function tombolUnduh(label, sek){
+  const ke = label.slice(-1);
+  return `<button type="button" class="btn ghost kecil" data-unduh-ke="${ke}" data-sekolah="${esc(sek)}">⬇️ Unduh laporan ${esc(label)} (Word)</button>
+    <div data-unduh-sandi hidden style="margin-top:6px"><input type="password" data-unduh-pin placeholder="Kata sandi pendampingan" autocomplete="current-password"></div>
+    <div class="msg" data-unduh-msg></div>`;
 }
 function render(data){
   $('#indikator').innerHTML = data.indikator.map(ind => {
     const b = (p,cls) => `<span>${cls.toUpperCase()}</span><div class="bar ${cls}"><i style="width:${p.jumlah/5*100}%"></i></div><span class="val">${p.jumlah}/5 · ${Math.round(p.jumlah/5*100)}%</span>`;
     return `<div class="ind-row"><div class="ind-name">${esc(ind.nama)}</div><div class="bars">${b(ind.p1,'p1')}${b(ind.p2,'p2')}</div></div>`;
   }).join('');
-  $('#schools').innerHTML = data.sekolah.map(s => `<div class="card school"><h3>${esc(s.nama)}</h3>${kunjungan('Pendampingan 1', s.p1)}${kunjungan('Pendampingan 2', s.p2)}</div>`).join('');
+  $('#schools').innerHTML = data.sekolah.map(s => { sekolahKartu = s.nama; return `<div class="card school"><h3>${esc(s.nama)}</h3>${kunjungan('Pendampingan 1', s.p1)}${kunjungan('Pendampingan 2', s.p2)}</div>`; }).join('');
   const t = new Date(data.diperbarui);
   const terdata = data.sekolah.filter(s => s.p1).length;
   $('#updated').textContent = `${terdata} dari 5 sekolah sudah didampingi (Pendampingan 1). Data diambil ${t.toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})}.`;
@@ -534,5 +542,6 @@ if (location.hash === '#input') bukaTab('input');
 terapkanTahap();
 muatProgres();
 </script>
+<script src="laporan.js?v=2"></script>
 </body>
 </html>
